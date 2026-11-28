@@ -1,0 +1,8 @@
+BaryBind code : /leonardo_work/AIFAC_S07_041/barybind @ f2e0554
+BaryBind ckpt : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt   task override: ret%tva
+FATAL: /leonardo_work/AIFAC_S07_041/barybind has local modifications:
+?? model/__pycache__/__init__.cpython-310.pyc
+?? model/__pycache__/barybind.cpython-310.pyc
+?? model/__pycache__/general_module.cpython-310.pyc
+?? model/__pycache__/potentials.cpython-310.pyc
+?? utils/__pycache__/__init__.cpython-310.pyc

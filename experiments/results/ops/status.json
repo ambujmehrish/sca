@@ -26,21 +26,28 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 101,
+   "PENDING": 100,
    "RUNNING": 1
   },
-  "ended_24h": [],
-  "squeue": [
+  "ended_24h": [
    {
-    "elapsed": "0:00",
-    "jobid": "65304851_[0-1]",
+    "elapsed": "00:00:14",
+    "end": "2026-11-28T23:33:08",
+    "exit": "2:0",
+    "jobid": "65304851_0",
     "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-29T00:06:57",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
+    "state": "FAILED"
    },
+   {
+    "elapsed": "00:00:14",
+    "end": "2026-11-28T23:33:08",
+    "exit": "2:0",
+    "jobid": "65304851_1",
+    "name": "bbauth",
+    "state": "FAILED"
+   }
+  ],
+  "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "65336250",
@@ -1032,7 +1039,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:04:45",
+    "elapsed": "14:50:08",
     "jobid": "65246936",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1427,14 +1434,14 @@
    "waiting_for": null
   },
   "2026-11-26-barybind-tva": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-28T23:33:35",
+   "finished": "2026-11-28T23:33:35",
    "invalid": null,
    "jobid": "65304851",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM and BaryBind keep their own recipes' checkpoint selection on MSR-VTT test)\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nSCALAR [8 frames]                      MISSING      MISSING      MISSING      MISSING      MISSING\nGRAM [8 frames]                        ",
+   "post_output_tail": "MISSING      MISSING      MISSING\nGRAM reranks SCALAR top-50                MISSING      MISSING      MISSING      MISSING      MISSING\nSCALAR reranks GRAM top-50                MISSING      MISSING      MISSING      MISSING      MISSING\nVAST init reranks SCALAR top-50           MISSING      MISSING      MISSING      MISSING      MISSING\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced             MISSING      MISSING      MISSING      MISSING      MISSING\nSCALAR own result reproduced           MISSING      MISSING      MISSING      MISSING      MISSING\nVAST init own result reproduced        MISSING      MISSING      MISSING      MISSING      MISSING\n\n",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-11-26T16:45:24",
@@ -1623,5 +1630,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-28T22:48:12"
+ "updated": "2026-11-28T23:33:35"
 }

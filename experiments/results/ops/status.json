@@ -29,32 +29,7 @@
    "PENDING": 101,
    "RUNNING": 1
   },
-  "ended_24h": [
-   {
-    "elapsed": "1-00:03:26",
-    "end": "2026-11-27T19:54:28",
-    "exit": "0:0",
-    "jobid": "65239327",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
-   },
-   {
-    "elapsed": "1-00:03:24",
-    "end": "2026-11-27T20:06:04",
-    "exit": "0:0",
-    "jobid": "65239335",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
-   },
-   {
-    "elapsed": "1-00:03:04",
-    "end": "2026-11-27T20:06:04",
-    "exit": "0:0",
-    "jobid": "65239588",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
-   }
-  ],
+  "ended_24h": [],
   "squeue": [
    {
     "elapsed": "0:00",
@@ -62,7 +37,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-28T23:47:33",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -1057,7 +1032,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "11:03:07",
+    "elapsed": "12:03:43",
     "jobid": "65246936",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1648,5 +1623,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-28T19:46:34"
+ "updated": "2026-11-28T20:47:08"
 }

@@ -1039,7 +1039,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:50:08",
+    "elapsed": "15:05:18",
     "jobid": "65246936",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1630,5 +1630,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-28T23:33:35"
+ "updated": "2026-11-28T23:48:45"
 }

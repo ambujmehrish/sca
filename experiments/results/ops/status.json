@@ -53,14 +53,6 @@
     "jobid": "65239588",
     "name": "fact-wavedec",
     "state": "TIMEOUT"
-   },
-   {
-    "elapsed": "23:22:23",
-    "end": "2026-11-27T19:25:23",
-    "exit": "1:0",
-    "jobid": "65239594",
-    "name": "fact-wavedec",
-    "state": "FAILED"
    }
   ],
   "squeue": [
@@ -1065,7 +1057,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:01:21",
+    "elapsed": "11:03:07",
     "jobid": "65246936",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1656,5 +1648,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-28T18:44:48"
+ "updated": "2026-11-28T19:46:34"
 }

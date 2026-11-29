@@ -120,12 +120,16 @@ echo "bench  : $BENCH"
 echo "START=$(date +%T)"
 
 NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
-( cd "$HG_ROOT" && srun --chdir="$HG_ROOT" python3 -m torch.distributed.launch --nnodes 1 \
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
+# their run.py can hang at shutdown after printing the results: end it once they are logged
+exit_watch "$OUT/run.log" 'evaluation--.*ret_itm' 180 -- \
+  bash -c 'cd "$0" && exec "$@"' "$HG_ROOT" srun --chdir="$HG_ROOT" python3 -m torch.distributed.launch --nnodes 1 \
     --node_rank 0 --nproc_per_node 4 --master_port $((9600 + IDX)) \
     "$CODE_DIR/scripts/run_with_forkserver.py" ./run.py \
-    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT" 2>&1 ) \
-  | tee "$OUT/run.log" | { grep -v --line-buffered -E "$NOISE" || true; }
-rc=${PIPESTATUS[0]}
+    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT"
+rc=$?
+{ grep -v -E "$NOISE" "$OUT/run.log" || true; } | tail -40
 echo "EXIT=$rc DONE $(date +%T)"
 if [ $rc -ne 0 ]; then
   echo "[$BENCH] their run.py exited $rc -- the real error is above this line." >&2

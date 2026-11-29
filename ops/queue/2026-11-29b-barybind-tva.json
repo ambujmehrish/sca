@@ -1,0 +1,17 @@
+{
+ "id": "2026-11-29b-barybind-tva",
+ "what": "BaryBind released T-VA checkpoint, rerun after ignoring our own bytecode in the clean check; T-VA, 8 frames and BaryBind frames (rerun: processes now exit after the results)",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

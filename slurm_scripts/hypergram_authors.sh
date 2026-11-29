@@ -234,12 +234,18 @@ echo "START=$(date +%T)"
 # path their code hardcodes (./pretrained_weights/..., ./configs/...) is resolved inside the
 # ranks. The `cd` stays because $CFG_REL is passed relative.
 NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
-( cd "$HG_ROOT" && srun --chdir="$HG_ROOT" python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
+# their run.py can hang at shutdown once training is over; the logging client's end-of-run
+# line comes after the final checkpoint, so allow 15 minutes after it and then end the run
+exit_watch "$OUT/train_run.log" 'You can sync this run to the cloud' 900 -- \
+  bash -c 'cd "$0" && exec "$@"' "$HG_ROOT" srun --chdir="$HG_ROOT" python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
     --nproc_per_node 4 --master_port $((9800 + IDX)) \
     "$CODE_DIR/scripts/run_with_forkserver.py" ./run.py \
-    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT" --checkpointing true 2>&1 ) \
-  | { grep -v --line-buffered -E "$NOISE" || true; }
-rc=${PIPESTATUS[0]}
+    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT" --checkpointing true
+rc=$?
+{ grep -v -E "$NOISE" "$OUT/train_run.log" || true; } | tail -60
+ls -la "$OUT/ckpt" 2>&1 | tail -8
 echo "EXIT=$rc DONE $(date +%T)"
 if [ $rc -ne 0 ]; then
   echo "[$MODE] failed. Their trunk expects the same VAST checkpoint and encoder weights we" >&2

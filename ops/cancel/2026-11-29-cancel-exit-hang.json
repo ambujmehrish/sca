@@ -1,0 +1,18 @@
+{
+ "id": "2026-11-29-cancel-exit-hang",
+ "what": "eight evals finished their first cell at 03:09 and hung at process exit; pending BaryBind/HyperGRAM jobs carry the pre-watchdog scripts",
+ "requests": [
+  "2026-11-27-eval-t9-seeds",
+  "2026-11-27-rrswap-dump",
+  "2026-11-27-rrswap-swap",
+  "2026-11-27-fsparity",
+  "2026-11-27-tva-parity",
+  "2026-11-27-audit-vatex-gallery",
+  "2026-11-29-barybind-tva",
+  "2026-11-29-train-hypergram",
+  "2026-11-29-hgeval-e1",
+  "2026-11-29-hgeval-fsbb",
+  "2026-11-29-hgeval-tva-fs8",
+  "2026-11-29-hgeval-tva-fsbb"
+ ]
+}

@@ -86,5 +86,20 @@ def main():
         raise NotImplementedError
 
 
+def _exit_now():
+    """Leave once every rank has finished: since the Nov-2026 maintenance the interpreter hangs
+    at shutdown after the final checkpoint is written, so skip the shutdown hooks."""
+    import sys
+    from utils.logger import LOGGER
+    if dist.is_available() and dist.is_initialized():
+        dist.barrier()
+    for h in LOGGER.handlers:
+        h.flush()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
+
+
 if __name__ == "__main__":
     main()
+    _exit_now()

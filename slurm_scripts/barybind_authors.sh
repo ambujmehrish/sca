@@ -36,6 +36,8 @@ export WANDB_MODE=offline GRAM_MP_CTX=forkserver PYTHONUNBUFFERED=1
 HELPER="${CODE_DIR:-.}/scripts/cell_done.sh"
 # shellcheck source=/dev/null
 source "$HELPER" || { echo "FATAL: cannot source $HELPER" >&2; exit 2; }
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
 command -v cell_is_done >/dev/null || {
   echo "FATAL: sourced scripts/cell_done.sh but cell_is_done is not defined." >&2; exit 2; }
 mkdir -p slurm_scripts/logs
@@ -98,11 +100,13 @@ for bench in msrvtt didemo activitynet vatex audiocaps; do
   cell_is_done "$out" "$cfg" && { echo "== [barybind/$FS/$bench] already done, skip"; continue; }
   mkdir -p "$out"
   echo "== [barybind/$FS/$bench] START $(date +%T)  cfg=$cfg"
-  ( cd "$BB_ROOT" && srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
+  # their run.py can hang at shutdown after printing the results: end it once they are logged
+  exit_watch "$out/run.log" 'evaluation--.*ret_itm' 180 -- \
+    bash -c 'cd "$0" && exec "$@"' "$BB_ROOT" srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
       --nproc_per_node "${SLURM_GPUS_ON_NODE:-4}" --master_port $((9400 + IDX * 10 + ${SLURM_JOB_ID:-$$} % 10)) \
-      ./run.py --config "$cfg" --checkpoint "$BB_CKPT" --output_dir "$out" --mode testing ) 2>&1 \
-    | { grep -v --line-buffered -E "$NOISE" || true; } | tee "$out/run.log"
-  rc=${PIPESTATUS[0]}
+      ./run.py --config "$cfg" --checkpoint "$BB_CKPT" --output_dir "$out" --mode testing
+  rc=$?
+  { grep -v -E "$NOISE" "$out/run.log" || true; } | tail -40
   # strict=False loading: any missing key means weights left at their random initialization
   miss=$(python3 - "$out/run.log" "$out"/log/log*.txt <<'PY'
 import ast, os, sys

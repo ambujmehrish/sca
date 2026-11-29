@@ -897,7 +897,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "20:07:50",
+    "elapsed": "21:08:16",
     "jobid": "65246936",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -907,7 +907,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:51:52",
+    "elapsed": "2:52:18",
     "jobid": "65336225",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -917,7 +917,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:51:52",
+    "elapsed": "2:52:18",
     "jobid": "65336250",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -927,7 +927,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340183",
     "name": "fs_eval",
     "nodes": "1",
@@ -937,7 +937,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340185_0",
     "name": "fsparity",
     "nodes": "1",
@@ -947,7 +947,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340187_0",
     "name": "rrswap",
     "nodes": "1",
@@ -957,7 +957,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340191_0",
     "name": "tvaparity",
     "nodes": "1",
@@ -967,7 +967,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340185_1",
     "name": "fsparity",
     "nodes": "1",
@@ -977,7 +977,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340187_1",
     "name": "rrswap",
     "nodes": "1",
@@ -987,7 +987,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340187_2",
     "name": "rrswap",
     "nodes": "1",
@@ -997,7 +997,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:47:53",
+    "elapsed": "2:48:19",
     "jobid": "65340191_1",
     "name": "tvaparity",
     "nodes": "1",
@@ -1007,7 +1007,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:04:20",
+    "elapsed": "2:04:46",
     "jobid": "65239595",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1017,7 +1017,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "58:08",
+    "elapsed": "1:58:34",
     "jobid": "65239328",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1027,7 +1027,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "56:27",
+    "elapsed": "1:56:53",
     "jobid": "65239336",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1037,7 +1037,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "56:27",
+    "elapsed": "1:56:53",
     "jobid": "65239589",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1628,5 +1628,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-29T04:51:18"
+ "updated": "2026-11-29T05:51:43"
 }

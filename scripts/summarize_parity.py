@@ -148,7 +148,7 @@ def main():
         rows.append(('%s recall@50' % NAME[m],
                      [fmt(recall_at_k(os.path.join(swp, 'dumps', '%s_%s' % (m, b))))
                       for b in BENCHES]))
-    table('STAGE 1 at 8 frames: own aggregator R@1 and candidate recall@50', hdr, rows, lines)
+    table('DIAGNOSTIC ONLY, not a result (final results are the two-stage tables): stage-1 R@1 and candidate recall@50 at 8 frames', hdr, rows, lines)
 
     rows = []
     for rr, cand in (('sca', 'sca'), ('gram', 'gram'), ('vast', 'vast'),

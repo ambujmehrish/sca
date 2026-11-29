@@ -95,3 +95,29 @@
 11/29/2026 03:04:27 - INFO - __main__ -   Create Dataset msrvtt_ret Success. Len 1000
 11/29/2026 03:04:28 - INFO - __main__ -   evaluate on ret%tvas--msrvtt_ret task
 11/29/2026 03:04:28 - INFO - __main__ -   start running ret%tvas validation...
+11/29/2026 03:06:46 - INFO - __main__ -   [SCORE] task=tvas mode=volume over T+VAS = 4-modal
+11/29/2026 03:09:36 - INFO - __main__ -   [DUMP] rerank matrices -> /leonardo_work/AIFAC_S07_041/sca/workdir/rerank_swap/dumps/vast_msrvtt/rerank_tvas_step0.pt
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_gramian_value========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'value': 0.9386327266693115}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_forward========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'volume_T2D_r1': 23.1, 'volume_T2D_recall': '23.1/42.2/49.6', 'volume_T2D_ravg': 38.3}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_backard========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 33.2, 'forward_recall': '33.2/62.4/73.7', 'forward_ravg': 56.4}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_itm_area========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'volume_ITM_T2D_r1': 48.0, 'volume_ITM_T2D_recall': '48.0/66.3/72.1', 'volume_ITM_T2D_ravg': 62.1, 'volume_ITM_D2T_r1': 47.2, 'volume_ITM_D2T_recall': '47.2/70.0/77.5', 'volume_ITM_D2T_ravg': 64.9}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TV========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 44.9, 'forward_recall': '44.9/71.0/80.0', 'forward_ravg': 65.3}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_VT========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 32.4, 'forward_recall': '32.4/61.0/74.0', 'forward_ravg': 55.8}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TA========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 5.6, 'forward_recall': '5.6/15.8/22.2', 'forward_ravg': 14.5}
+11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_AT========
+
+11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 5.0, 'forward_recall': '5.0/14.7/21.1', 'forward_ravg': 13.6}

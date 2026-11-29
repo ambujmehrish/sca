@@ -131,3 +131,28 @@
 11/29/2026 03:04:24 - INFO - __main__ -   Create Dataset msrvtt_ret Success. Len 1000
 11/29/2026 03:04:26 - INFO - __main__ -   evaluate on ret%tva--msrvtt_ret task
 11/29/2026 03:04:26 - INFO - __main__ -   start running ret%tva validation...
+11/29/2026 03:06:44 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_gramian_value========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'value': 0.5052461624145508}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_ret_area_forward========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'volume_T2D_r1': 42.2, 'volume_T2D_recall': '42.2/71.0/79.7', 'volume_T2D_ravg': 64.3}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_ret_area_backard========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'forward_r1': 30.8, 'forward_recall': '30.8/58.7/68.5', 'forward_ravg': 52.7}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_ret_itm_area========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'volume_ITM_T2D_r1': 51.9, 'volume_ITM_T2D_recall': '51.9/74.2/83.5', 'volume_ITM_T2D_ravg': 69.9, 'volume_ITM_D2T_r1': 47.2, 'volume_ITM_D2T_recall': '47.2/71.1/79.0', 'volume_ITM_D2T_ravg': 65.8}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_cosine_TV========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'forward_r1': 41.5, 'forward_recall': '41.5/70.4/80.4', 'forward_ravg': 64.1}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_cosine_VT========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'forward_r1': 31.2, 'forward_recall': '31.2/57.5/68.7', 'forward_ravg': 52.5}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_cosine_TA========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'forward_r1': 5.4, 'forward_recall': '5.4/13.8/19.8', 'forward_ravg': 13.0}
+11/29/2026 03:09:31 - INFO - __main__ -   ==== evaluation--ret%tva--msrvtt_ret_cosine_AT========
+
+11/29/2026 03:09:31 - INFO - __main__ -   {'forward_r1': 4.3, 'forward_recall': '4.3/14.3/22.4', 'forward_ravg': 13.7}

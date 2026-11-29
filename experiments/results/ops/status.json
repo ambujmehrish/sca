@@ -420,21 +420,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "65499176_[0-1]",
-    "name": "tvaparity",
+    "jobid": "65499172_[0-1]",
+    "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65499175_[0]",
-    "name": "hgauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-29T23:36:42",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -444,17 +434,27 @@
     "name": "rrswap",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-29T23:36:42",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "65499172_[0-1]",
-    "name": "fsparity",
+    "jobid": "65499175_[0]",
+    "name": "hgauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-29T23:36:42",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65499176_[0-1]",
+    "name": "tvaparity",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-11-29T23:36:42",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -464,7 +464,7 @@
     "name": "fs_eval",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-29T23:36:25",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -474,7 +474,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-29T23:24:46",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -949,7 +949,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "19:03:02",
+    "elapsed": "20:03:40",
     "jobid": "65336225",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -959,7 +959,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "19:03:02",
+    "elapsed": "20:03:40",
     "jobid": "65336250",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -969,7 +969,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:51:20",
+    "elapsed": "2:51:58",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1830,5 +1830,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-29T22:02:26"
+ "updated": "2026-11-29T23:03:06"
 }

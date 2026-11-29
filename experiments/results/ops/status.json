@@ -44,8 +44,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 55,
-   "RUNNING": 2
+   "PENDING": 54,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -418,16 +418,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "65246938",
-    "name": "fact-stage-a",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "65499176_[0-1]",
@@ -959,7 +949,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "17:01:32",
+    "elapsed": "18:02:16",
     "jobid": "65336225",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -969,12 +959,22 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "17:01:32",
+    "elapsed": "18:02:16",
     "jobid": "65336250",
     "name": "fact-stage-a",
     "nodes": "1",
     "reason_or_nodelist": "lrdn0504",
     "start": "2026-11-29T02:59:26",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "50:34",
+    "jobid": "65246938",
+    "name": "fact-stage-a",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn2952",
+    "start": "2026-11-29T20:11:08",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
@@ -1830,5 +1830,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-29T20:00:56"
+ "updated": "2026-11-29T21:01:40"
 }

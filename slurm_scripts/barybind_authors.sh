@@ -79,12 +79,12 @@ for f in clip/EVA01_CLIP_g_14_psz14_s11B.pt beats/BEATs_iter3_plus_AS2M.pt bert/
   [ -e "$BB_ROOT/pretrained_weights/$f" ] || { echo "FATAL: encoder weight $f missing under pretrained_weights" >&2; exit 2; }
 done
 export PYTHONPATH="$BB_ROOT${PYTHONPATH:+:$PYTHONPATH}"
-( cd "$BB_ROOT" && python3 -c "import evaluation_tools; from model import model_registry; assert 'barybind' in model_registry" ) \
+( cd "$BB_ROOT" && PYTHONDONTWRITEBYTECODE=1 python3 -c "import evaluation_tools; from model import model_registry; assert 'barybind' in model_registry" ) \
   || { echo "FATAL: BaryBind's model package does not import in this environment" >&2; exit 2; }
 
 # their checkout must be pristine apart from the links and their own run outputs
 DIRTY=$(git -C "$BB_ROOT" status --porcelain -- ':!evaluation_tools' ':!pretrained_weights' \
-          ':!results' ':!wandb' ':!output' 2>/dev/null | head -5)
+          ':!results' ':!wandb' ':!output' ':!*__pycache__*' 2>/dev/null | head -5)
 [ -z "$DIRTY" ] || { echo "FATAL: $BB_ROOT has local modifications:" >&2; echo "$DIRTY" >&2; exit 2; }
 
 CFG_DIR="$CODE_DIR/workdir/barybind_cfg"

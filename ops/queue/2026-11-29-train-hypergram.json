@@ -1,0 +1,9 @@
+{
+ "id": "2026-11-29-train-hypergram",
+ "what": "retrain HyperGRAM from its authors' code at their published recipe, their own checkpoint selection; rerun after ignoring our datasets link in the clean check",
+ "script": "hypergram_authors.sh",
+ "sbatch": {
+  "array": "0"
+ },
+ "collect": true
+}

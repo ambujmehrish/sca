@@ -264,3 +264,11 @@ EVAL (testing) MODE
 11/29/2026 03:09:35 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_AT========
 
 11/29/2026 03:09:35 - INFO - __main__ -   {'forward_r1': 4.3, 'forward_recall': '4.3/14.3/22.4', 'forward_ravg': 13.7}
+[2026-11-29T13:56:00.448] error: *** JOB 65465089 ON lrdn0836 CANCELLED AT 2026-11-29T13:56:00 DUE to SIGNAL Terminated ***
+[2026-11-29T13:56:00.448] error: *** STEP 65465089.0 ON lrdn0836 CANCELLED AT 2026-11-29T13:56:00 DUE to SIGNAL Terminated ***
+[2026-11-29 13:56:00,448] torch.distributed.elastic.agent.server.api: [WARNING] Received Signals.SIGTERM death signal, shutting down workers
+[2026-11-29 13:56:00,448] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 1113800 closing signal SIGTERM
+srun: Job step aborted: Waiting up to 182 seconds for job step to finish.
+[2026-11-29 13:56:00,448] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 1113801 closing signal SIGTERM
+[2026-11-29 13:56:00,448] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 1113802 closing signal SIGTERM
+[2026-11-29 13:56:00,449] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 1113803 closing signal SIGTERM

@@ -230,3 +230,5 @@ EVAL (testing) MODE
 11/29/2026 03:09:36 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_AT========
 
 11/29/2026 03:09:36 - INFO - __main__ -   {'forward_r1': 5.0, 'forward_recall': '5.0/14.7/21.1', 'forward_ravg': 13.6}
+[2026-11-29T13:56:00.446] error: *** JOB 65340187 ON lrdn1954 CANCELLED AT 2026-11-29T13:56:00 DUE to SIGNAL Terminated ***
+[2026-11-29T13:56:00.534] error: *** STEP 65340187.0 ON lrdn1954 CANCELLED AT 2026-11-29T13:56:00 DUE to SIGNAL Terminated ***

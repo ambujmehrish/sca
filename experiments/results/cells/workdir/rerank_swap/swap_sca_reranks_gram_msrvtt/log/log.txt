@@ -131,3 +131,36 @@
 11/30/2026 07:08:33 - INFO - __main__ -   Create Dataset msrvtt_ret Success. Len 1000
 11/30/2026 07:08:34 - INFO - __main__ -   evaluate on ret%tvas--msrvtt_ret task
 11/30/2026 07:08:34 - INFO - __main__ -   start running ret%tvas validation...
+11/30/2026 07:10:51 - INFO - __main__ -   [SCORE] task=tvas mode=centroid over T+VAS = 4-modal
+11/30/2026 07:13:42 - INFO - __main__ -   [EXT] reranking external candidates from /leonardo_work/AIFAC_S07_041/sca/workdir/rerank_swap/dumps/gram_msrvtt/rerank_tvas_step0.pt
+11/30/2026 07:15:15 - INFO - __main__ -   [EXT] own-candidates ITM T2D R@1 54.4 | external-candidates ITM T2D R@1 54.0
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_gramian_value========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'value': 0.4945310950279236}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_forward========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'volume_T2D_r1': 44.6, 'volume_T2D_recall': '44.6/71.8/79.8', 'volume_T2D_ravg': 65.4}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_backard========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'forward_r1': 31.3, 'forward_recall': '31.3/56.3/67.1', 'forward_ravg': 51.6}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_itm_area========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'volume_ITM_T2D_r1': 54.4, 'volume_ITM_T2D_recall': '54.4/76.9/85.0', 'volume_ITM_T2D_ravg': 72.1, 'volume_ITM_D2T_r1': 51.0, 'volume_ITM_D2T_recall': '51.0/72.8/79.0', 'volume_ITM_D2T_ravg': 67.6}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_itm_ext========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'volume_ITM_T2D_r1': 54.0, 'volume_ITM_T2D_recall': '54.0/75.8/82.9', 'volume_ITM_T2D_ravg': 70.9}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_ext_candidates========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'volume_T2D_r1': 38.7, 'volume_T2D_recall': '38.7/65.3/74.4', 'volume_T2D_ravg': 59.5}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TV========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'forward_r1': 41.5, 'forward_recall': '41.5/70.4/80.4', 'forward_ravg': 64.1}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_VT========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'forward_r1': 31.2, 'forward_recall': '31.2/57.5/68.7', 'forward_ravg': 52.5}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TA========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'forward_r1': 5.4, 'forward_recall': '5.4/13.8/19.8', 'forward_ravg': 13.0}
+11/30/2026 07:15:15 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_AT========
+
+11/30/2026 07:15:15 - INFO - __main__ -   {'forward_r1': 4.3, 'forward_recall': '4.3/14.3/22.4', 'forward_ravg': 13.7}

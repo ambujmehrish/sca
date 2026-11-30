@@ -3,6 +3,7 @@ sbatch / sacct / squeue is ever called."""
 
 import fcntl
 import json
+import re
 import os
 import sys
 
@@ -557,13 +558,50 @@ def test_serial_partition_time_override_is_capped_at_four_hours(repo):
     assert any("at most 4:00:00" in e for e in errs), errs
 
 
-def test_account_is_fixed_and_not_requestable(repo):
+def test_account_defaults_to_aifac_and_only_hymiss_may_be_named(repo):
     errs = q.validate(dict(GOOD, account="IscrC_RHYME_0"), "r1", repo)
-    assert any("unknown" in e and "account" in e for e in errs), errs
+    assert any("only 'IscrC_HYMISS'" in e for e in errs), errs
     put(repo, "a", script="eval_baselines.sh")
     fake = FakeSlurm()
     do_tick(repo, fake)
     assert f"--account={q.ACCOUNT}" in fake.sbatch()[0]["cmd"]
+
+
+def _eval_repo(repo):
+    (repo / "slurm_scripts" / "frames_parity.sh").write_text(HEADER)
+    (repo / "slurm_scripts" / "run_pretrain.sh").write_text(HEADER)
+    return repo
+
+
+def test_hymiss_runs_an_eval_script_with_a_short_time_limit(repo):
+    _eval_repo(repo)
+    req = {"id": "r1", "what": "x", "script": "frames_parity.sh", "account": "IscrC_HYMISS",
+           "sbatch": {"time": "02:00:00"}}
+    assert q.validate(req, "r1", repo) == []
+    put(repo, "h", script="frames_parity.sh", account="IscrC_HYMISS", sbatch={"time": "02:00:00"})
+    fake = FakeSlurm()
+    do_tick(repo, fake)
+    cmd = fake.sbatch()[0]["cmd"]
+    assert "--account=IscrC_HYMISS" in cmd and f"--account={q.ACCOUNT}" not in cmd
+
+
+@pytest.mark.parametrize("fields, why", [
+    ({"script": "run_pretrain.sh", "sbatch": {"time": "02:00:00"}}, "evaluation only"),
+    ({"script": "frames_parity.sh"}, "must set sbatch.time"),
+    ({"script": "frames_parity.sh", "sbatch": {"time": "07:00:00"}}, "at most 6:00:00"),
+])
+def test_hymiss_refuses_training_and_long_or_open_ended_jobs(repo, fields, why):
+    _eval_repo(repo)
+    req = {"id": "r1", "what": "x", "account": "IscrC_HYMISS"} | fields
+    errs = q.validate(req, "r1", repo)
+    assert any(why in e for e in errs), errs
+
+
+def test_hymiss_eval_scripts_never_train():
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    for name in sorted(q.EVAL_SCRIPTS):
+        src = open(os.path.join(root, "slurm_scripts", name)).read()
+        assert not re.search(r"run_pretrain|--mode training|run_config\.sh", src), name
 
 
 def test_every_queueable_repo_script_respects_the_limits():

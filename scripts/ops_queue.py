@@ -13,7 +13,8 @@ Request forms (see ops/README.md):
   submit:     {"id", "what", "script": "<name>.sh", "env": {...},
                "sbatch": {"time", "qos", "array"}, "after": [<request ids>],
                "after_mode": "afterok" (default) | "afterany",
-               "post": {"script", "args"}, "collect": bool}
+               "post": {"script", "args"}, "collect": bool,
+               "account": "IscrC_HYMISS" (evaluation scripts only, sbatch.time <= 6 h)}
   watch-only: {"id", "what", "after_jobs": ["<job id>", ...], "post", "collect"}
 
 The state file lives outside the repo ($SCA_OPS_BASE/ops_state/state.json), so a restarted
@@ -34,7 +35,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-ACCOUNT = "AIFAC_S07_041"           # the only account; never taken from a request
+ACCOUNT = "AIFAC_S07_041"           # default account: everything, training included
+# Small ISCRA-C budget, for short evaluation jobs only: a request opts in with "account", and
+# only with a script from EVAL_SCRIPTS (checked to never train) and an explicit sbatch.time of
+# at most EVAL_MAX_S, so a hung job cannot burn a day of a 6,000 h/month budget.
+EVAL_ACCOUNT = "IscrC_HYMISS"
+EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
+                "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh"}
+EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600
 PARTITION_MAX_S = {"lrd_all_serial": 4 * 3600}   # partitions with a tighter wall-time limit
@@ -58,7 +66,7 @@ _PH = "|".join(PLACEHOLDERS)
 PLACEHOLDER_RE = re.compile(r"\$\{(" + _PH + r")\}|\$(" + _PH + r")(?![A-Za-z0-9_])")
 
 ALLOWED_KEYS = {"id", "what", "script", "env", "sbatch", "after", "after_mode", "after_jobs",
-                "post", "collect"}
+                "post", "collect", "account"}
 AFTER_MODES = ("afterok", "afterany")  # afterany: training chains that resume after TIMEOUT
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
 SCRIPT_RE = re.compile(r"^[a-z0-9_]+\.sh$")
@@ -255,6 +263,20 @@ def validate(req, stem: str, repo: Path, known_ids: Optional[set] = None) -> lis
                 limit = max_time_s(sp) if sp is not None and sp.is_file() else MAX_TIME_S
                 if time_seconds(v) > limit:
                     errs.append(f"sbatch.time: at most {limit // 3600}:00:00 for this script's partition")
+
+    if "account" in req:
+        acc, sb_ = req["account"], req.get("sbatch", {})
+        if acc != EVAL_ACCOUNT:
+            errs.append(f"account: only {EVAL_ACCOUNT!r} may be named (default {ACCOUNT})")
+        elif req.get("script") not in EVAL_SCRIPTS:
+            errs.append(f"account: {EVAL_ACCOUNT} is for evaluation only; script must be one of "
+                        f"{sorted(EVAL_SCRIPTS)}")
+        elif not isinstance(sb_, dict) or not isinstance(sb_.get("time"), str) \
+                or not SBATCH_RULES["time"].match(sb_["time"]):
+            errs.append(f"account: {EVAL_ACCOUNT} requests must set sbatch.time")
+        elif time_seconds(sb_["time"]) > EVAL_MAX_S:
+            errs.append(f"account: {EVAL_ACCOUNT} requests may ask for at most "
+                        f"{EVAL_MAX_S // 3600}:00:00")
 
     after = req.get("after", [])
     if not isinstance(after, list):
@@ -518,7 +540,7 @@ def _submit(req: dict, dep_ids: list[str], repo: Path, run: Run, environ) -> tup
         env = dict(environ) | {k: expand(v, environ) for k, v in req.get("env", {}).items()}
     except ValueError as e:
         return None, str(e)[:300]
-    cmd = ["sbatch", "--parsable", f"--account={ACCOUNT}"]
+    cmd = ["sbatch", "--parsable", f"--account={req.get('account', ACCOUNT)}"]
     sb = req.get("sbatch", {})
     for k in ("time", "qos", "array"):
         if k in sb:

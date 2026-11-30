@@ -93,3 +93,4 @@
 11/30/2026 03:57:54 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4917
 11/30/2026 03:57:54 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
 11/30/2026 03:57:54 - INFO - __main__ -   start running ret%tva validation...
+11/30/2026 04:03:54 - INFO - __main__ -   [SCORE] task=tva mode=volume over T+VA = 3-modal

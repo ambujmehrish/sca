@@ -1051,3 +1051,249 @@ EVAL (testing) MODE
 EVAL (testing) MODE
 11/30/2026 03:57:29 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
 11/30/2026 03:57:29 - INFO - __main__ -   start running ret%tva validation...
+ 73%|███████▎  | 56/77 [04:02<01:16,  3.62s/it] 73%|███████▎  | 56/77 [04:04<01:15,  3.62s/it] 73%|███████▎  | 56/77 [04:04<01:16,  3.62s/it] 73%|███████▎  | 56/77 [04:04<01:15,  3.62s/it] 74%|███████▍  | 57/77 [04:06<01:12,  3.62s/it] 74%|███████▍  | 57/77 [04:07<01:12,  3.62s/it] 74%|███████▍  | 57/77 [04:08<01:12,  3.62s/it] 74%|███████▍  | 57/77 [04:08<01:12,  3.62s/it] 75%|███████▌  | 58/77 [04:10<01:08,  3.63s/it] 75%|███████▌  | 58/77 [04:11<01:08,  3.62s/it] 75%|███████▌  | 58/77 [04:11<01:08,  3.62s/it] 75%|███████▌  | 58/77 [04:11<01:08,  3.62s/it] 77%|███████▋  | 59/77 [04:13<01:05,  3.63s/it] 77%|███████▋  | 59/77 [04:15<01:05,  3.62s/it] 77%|███████▋  | 59/77 [04:15<01:05,  3.62s/it]11/30/2026 04:01:44 - INFO - __main__ -   current idx v_0dkIbKXXFzI from activitynet_ret returns wrong image/video,!!!!!!!!!!!!!!!!!!!!!!!! use 4434 instead.
+ 77%|███████▋  | 59/77 [04:15<01:05,  3.62s/it] 78%|███████▊  | 60/77 [04:17<01:01,  3.63s/it] 78%|███████▊  | 60/77 [04:18<01:01,  3.62s/it] 78%|███████▊  | 60/77 [04:18<01:01,  3.62s/it] 78%|███████▊  | 60/77 [04:19<01:01,  3.62s/it] 79%|███████▉  | 61/77 [04:21<00:58,  3.63s/it] 79%|███████▉  | 61/77 [04:22<00:57,  3.62s/it] 79%|███████▉  | 61/77 [04:22<00:57,  3.62s/it] 79%|███████▉  | 61/77 [04:22<00:57,  3.62s/it] 81%|████████  | 62/77 [04:24<00:54,  3.63s/it] 81%|████████  | 62/77 [04:26<00:54,  3.62s/it] 81%|████████  | 62/77 [04:26<00:54,  3.62s/it] 81%|████████  | 62/77 [04:26<00:54,  3.62s/it] 82%|████████▏ | 63/77 [04:28<00:50,  3.64s/it] 82%|████████▏ | 63/77 [04:29<00:50,  3.62s/it] 82%|████████▏ | 63/77 [04:29<00:50,  3.62s/it] 82%|████████▏ | 63/77 [04:29<00:50,  3.62s/it] 83%|████████▎ | 64/77 [04:32<00:47,  3.64s/it] 83%|████████▎ | 64/77 [04:33<00:47,  3.62s/it] 83%|████████▎ | 64/77 [04:33<00:47,  3.62s/it] 83%|████████▎ | 64/77 [04:33<00:47,  3.62s/it] 84%|████████▍ | 65/77 [04:35<00:43,  3.64s/it] 84%|████████▍ | 65/77 [04:36<00:43,  3.62s/it] 84%|████████▍ | 65/77 [04:36<00:43,  3.62s/it] 84%|████████▍ | 65/77 [04:37<00:43,  3.62s/it] 86%|████████▌ | 66/77 [04:39<00:39,  3.64s/it] 86%|████████▌ | 66/77 [04:40<00:39,  3.62s/it] 86%|████████▌ | 66/77 [04:40<00:39,  3.62s/it] 86%|████████▌ | 66/77 [04:40<00:39,  3.62s/it] 87%|████████▋ | 67/77 [04:42<00:36,  3.64s/it] 87%|████████▋ | 67/77 [04:44<00:36,  3.62s/it] 87%|████████▋ | 67/77 [04:44<00:36,  3.62s/it] 87%|████████▋ | 67/77 [04:44<00:36,  3.62s/it] 88%|████████▊ | 68/77 [04:46<00:32,  3.64s/it] 88%|████████▊ | 68/77 [04:47<00:32,  3.62s/it] 88%|████████▊ | 68/77 [04:47<00:32,  3.62s/it] 88%|████████▊ | 68/77 [04:47<00:32,  3.62s/it] 90%|████████▉ | 69/77 [04:50<00:29,  3.64s/it] 90%|████████▉ | 69/77 [04:51<00:28,  3.62s/it] 90%|████████▉ | 69/77 [04:51<00:28,  3.62s/it] 90%|████████▉ | 69/77 [04:51<00:28,  3.62s/it] 91%|█████████ | 70/77 [04:53<00:25,  3.64s/it] 91%|█████████ | 70/77 [04:55<00:25,  3.62s/it] 91%|█████████ | 70/77 [04:55<00:25,  3.62s/it] 91%|█████████ | 70/77 [04:55<00:25,  3.62s/it] 92%|█████████▏| 71/77 [04:57<00:21,  3.64s/it] 92%|█████████▏| 71/77 [04:58<00:21,  3.62s/it] 92%|█████████▏| 71/77 [04:58<00:21,  3.62s/it] 92%|█████████▏| 71/77 [04:58<00:21,  3.62s/it] 94%|█████████▎| 72/77 [05:01<00:18,  3.64s/it] 94%|█████████▎| 72/77 [05:02<00:18,  3.62s/it] 94%|█████████▎| 72/77 [05:02<00:18,  3.62s/it] 94%|█████████▎| 72/77 [05:02<00:18,  3.62s/it] 95%|█████████▍| 73/77 [05:04<00:14,  3.64s/it] 95%|█████████▍| 73/77 [05:05<00:14,  3.62s/it] 95%|█████████▍| 73/77 [05:05<00:14,  3.62s/it] 95%|█████████▍| 73/77 [05:06<00:14,  3.62s/it] 96%|█████████▌| 74/77 [05:08<00:10,  3.64s/it] 96%|█████████▌| 74/77 [05:09<00:10,  3.62s/it] 96%|█████████▌| 74/77 [05:09<00:10,  3.62s/it] 96%|█████████▌| 74/77 [05:09<00:10,  3.62s/it] 97%|█████████▋| 75/77 [05:12<00:07,  3.64snot have audios v_ruNII4WvE3k
+not have audios v_fbIEeQknsuo
+not have audios v_4NSWcmO_u4I
+not have audios v_TMGG5x-UQ2s
+not have audios v_OEQM6wYtYlk
+not have audios v_s_QH-5G33Fw
+not have audios v_PCTqA_ov8RA
+not have audios v_cQr-HSUKbsw
+not have audios v__roK9m9UOvM
+not have audios v_ywSeEtroEXo
+not have audios v_WTfeKnRJ17g
+not have audios v_feWO_gqAcGk
+not have audios v_sGGnEgCnEt8
+not have audios v_bb-DPA34qvw
+not have audios v_YDSSJ6Tp47g
+not have audios v_p9hJmlWGvFI
+not have audios v_zzci2xZ011A
+not have audios v_GAqzjkkb98Q
+not have audios v_T3bTwmccIEQ
+not have audios v_v6go4RA0ZB4
+not have audios v_7LimgSQsHm0
+not have audios v_uBmUiouilQY
+not have audios v_gdYr4E3qobI
+not have audios v_-DGsqL65o4k
+not have audios v_nKa1e_CpvoY
+not have audios v_Trzd5ijRN1A
+not have audios v_YTdLk7Nsn_k
+not have audios v_DvDfifKGXXg
+not have audios v_Ta_Kf0dCd3U
+not have audios v_vRNcq6nOk0E
+not have audios v_BSg989GP5ro
+not have audios v_fPCfTJLh46A
+not have audios v_PsddM2OmOGo
+not have audios v_oEC5UG-rBFc
+not have audios v_qaB0igbuKuQ
+not have audios v_WaVrNbTmbU4
+not have audios v_Ujm7CiWkOBY
+not have audios v_AFb77tjPuwQ
+not have audios v_mIC02-VKqUE
+not have audios v_wlcU-u-xsH4
+not have audios v_4GrPMa_BE6M
+not have audios v_Ul8qLMmszx4
+not have audios v_-VexUX6OJBM
+not have audios v_JXazqQitVdQ
+not have audios v_dgRYwmcRpuo
+not have audios v_cBAlXvu38dg
+not have audios v_63HZk1SInLk
+not have audios v_psgIH8U1adg
+not have audios v_4OCbTYrThtc
+not have audios v_7X_wgaRaJYQ
+not have audios v_B-6kP8M_GmM
+not have audios v_fOuFF7dGPtI
+not have audios v_24vWSTx6N5M
+not have audios v_v-YKnFqX_L0
+not have audios v_6fyIc1vrK4Q
+not have audios v_teIE_kXbMiw
+not have audios v_nqB4Zn6UWdk
+not have audios v_QSV7f5XHohE
+not have audios v_jDeBuorU4hY
+not have audios v_xekPSA9h_jg
+not have audios v_WNd6SHMi30M
+not have audios v_eMI2x3HFozQ
+not have audios v_I5g6I-FOguQ
+not have audios v_p3PEMCN4h_g
+not have audios v_wD-9KvI1-AI
+not have audios v_URgF15eyQvg
+not have audios v_QgjNH6sAziM
+not have audios v_jxk6KOLu5kU
+not have audios v_AH4v5vqsUlc
+not have audios v_jQVT4u6NojM
+not have audios v_jherly5DNjg
+not have audios v_m2hiQ9EOUUI
+not have audios v_5n8wY8hwy3Y
+not have audios v_bjKd--KFl0E
+not have audios v_i_tMiGS11fs
+not have audios v_6SOluodeJ7s
+not have audios v_1Se1ZqCSQvk
+not have audios v_EQMDnhIKU4w
+not have audios v_IZNrdIkMCoc
+not have audios v_rczR9C00KOM
+not have audios v_rxfkWIGZtlQ
+not have audios v_ZhUC4qTGdHY
+not have audios v_uKzelWWaYB4
+not have audios v_fjN9Qe237bw
+not have audios v_ay_YB-S4qR0
+not have audios v_BrgYIg6UXhU
+not have audios v_2rgamh4uty8
+not have audios v_0w-3O0ZOQFQ
+not have audios v_62BPME-ikJU
+not have audios v_1jX8p54Dfjs
+not have audios v_cMuQUTKMc0k
+not have audios v_D0aZaiBAHxg
+not have audios v_fwwo0GsYB7c
+not have audios v_WV-Sf5-aCcc
+not have audios v_SgnBsgrqfj0
+not have audios v_qJ4ObH27qjc
+not have audios v_iyOyZJm7fVU
+not have audios v_tnB7LNIcXC0
+not have audios v_yyCsQ7QzAJ8
+not have audios v_A80eMz7rJUM
+not have audios v_5BCWB7Pf2Tk
+not have audios v_w2HnFjJei7k
+not have audios v_yj2WJBqmEHk
+not have audios v_UU8Xtm8Gl3I
+not have audios v_Otm5TV4XI7w
+not have audios v_b-3l2qIHL5w
+not have audios v_kPnqo24kemc
+not have audios v_Zguc8yykcgk
+not have audios v_V6B8zFv1DdA
+not have audios v_dEG-OgH9zmU
+not have audios v_UPwDuuYlLfQ
+not have audios v_FBUtGL5_tto
+not have audios v_mgNfayAiTQc
+not have audios v_jmxzDxfSbZM
+not have audios v_E5zIMqTj4nc
+not have audios v_43R60vMRook
+not have audios v_JQcN61A1MEU
+not have audios v_gd7SO0TQ-sY
+not have audios v_0iIY3HLF3lU
+not have audios v_IsHM24qWmpI
+not have audios v_TqO5Ddh5Lp4
+not have audios v_AR6_PW1um-I
+not have audios v_lARaqx1e7wM
+not have audios v_0n3VRoYYYGU
+not have audios v_o67-Z8n-jEE
+not have audios v_laKctaVegPg
+not have audios v_dd1LE0m_KVg
+not have audios v_ZGL-PmMopeM
+not have audios v_dJknA-jTNGc
+not have audios v_xSWpGhhM1H8
+not have audios v_oNpkjfX2rTc
+not have audios v_Aa33vHLEXJA
+not have audios v_dJgea9sOlBY
+not have audios v_pnEYhDVXVJ0
+not have audios v_WrFNI5GQFPM
+not have audios v_a7YSE6dZ1yk
+not have audios v_XQaaA2UZYh8
+not have audios v_EWlt9TTOw30
+not have audios v_4aBJ_L0u7Lo
+not have audios v_Zn84iOuIkDs
+not have audios v_sRN_crwj3B4
+not have audios v_nB0JECwGK0c
+not have audios v_fdHpRUOSi28
+not have audios v_90SltIDizo8
+not have audios v_0zjA3KPnLK8
+not have audios v_UHNUmpx0nww
+not have audios v_B42CY1Z6eV8
+not have audios v_J8B2dX3FLTo
+not have audios v_BCdt22s9hlU
+not have audios v_FCiKVtVqTAA
+not have audios v_PJ72Yl0B1rY
+not have audios v_1BUnQWRBpYg
+not have audios v_6Y8wppTQFPo
+not have audios v_Fr7rhb2Vw_k
+not have audios v_y3Zq6RZZNtc
+not have audios v_Vkr3r1Cd0mI
+not have audios v_CCRPXH8ui-s
+not have audios v_UIPTzsWiGSU
+not have audios v_mg0n3DNtUZU
+not have audios v_xv8OYJ7t7-E
+not have audios v_1Vu0bzAKL8Q
+not have audios v_B67jaG6qKWE
+not have audios v_cXY-ONmtylc
+not have audios v_OqLUp37WKMA
+not have audios v_XdqHO4x2FL0
+not have audios v_tb7s5a1H-IU
+not have audios v_L61Le9sOGK0
+not have audios v_HnCUykqco5M
+not have audios v__cA6yS9SeEc
+not have audios v_3Y_4Azzta6Q
+not have audios v_701qhmCLPxU
+not have audios v_Ja8QImLWYII
+not have audios v_mjbzWcSeiwQ
+not have audios v_2fMpsSrmeIA
+not have audios v_skIP_U4EYDQ
+not have audios v_eic6dpU0ytM
+not have audios v_kTBEGydNpgg
+not have audios v_pf49xhMRrgQ
+not have audios v_vvk6f13VO5c
+not have audios v_i2dFL7sGf9c
+not have audios v_o-BGGr-DU5g
+not have audios v_R4oYA0Zu-m0
+not have audios v_3La7NPOBVN8
+not have audios v_ZVIi4lPU6h0
+not have audios v_VcEW9F8TyqU
+not have audios v_2-1MNxfX5Bc
+not have audios v_L1B_cE8waag
+not have audios v__WMRdq7yFpA
+not have audios v_RxXBMgsu6uU
+not have audios v_KzVRgHnpCOQ
+not have audios v_SrKGO2Xu670
+not have audios v_JXMD8Obk0yg
+not have audios v_MmOVjM5-D-U
+not have audios v_633ZdPm_GjM
+not have audios v_CQ0r8ldAKl8
+not have audios v_iGxMm7C1q48
+not have audios v_JjGhHZgdWVI
+not have audios v_PEpfA3L4m20
+not have audios v_d0FP6xp9O4c
+not have audios v_lGWAepvduTI
+not have audios v_W3TQnn0q9kc
+not have audios v_jdz4PzF1pO0
+not have audios v_BEtftLo6NKQ
+not have audios v_-sd2XAFkeC0
+not have audios v_HQk5hngL4Us
+not have audios v_0_PdI-5l62o
+not have audios v_VAG6ECk5WYo
+not have audios v_pniQHSjY7dc
+not have audios v_SGQQSH88isc
+not have audios v_EbGq9gXcXLQ
+not have audios v_pnFRC2_HPrE
+not have audios v_2TEJnQzCPUM
+not have audios v_mo8CBVntUjE
+not have audios v_UI98gtpg7FE
+not have audios v_OaG9uH7BgjI
+not have audios v_TdqEtrrPX_Q
+not have audios v_5qsXmDi8d74
+not have audios v_JKZ-3N1fYL8
+not have audios v_TfpCjzGqA7w
+not have audios v_KoHzXi7Usl8
+not have audios v_3TNDCTlLlGk
+not have audios v_ijSmiDjlmlU
+not have audios v_TbxVdELEiO8
+not have audios v_JoQywfQ6B-8
+not have audios v_Ktun1-2Y540
+not have audios v_rQZIJBinOsw
+not have audios v_wDw3i5ODGWA
+not have audios v_outMi06JZss
+not have audios v_2r7qhNGm44I
+not have audios v_u7OvguFW-Hs
+not have audios v_LZEiFNEAyyw
+not have audios v_4mzM3JjBJ74
+/it] 97%|█████████▋| 75/77 [05:13<00:07,  3.62s/it] 97%|█████████▋| 75/77 [05:13<00:07,  3.62s/it] 97%|█████████▋| 75/77 [05:13<00:07,  3.62s/it] 99%|█████████▊| 76/77 [05:15<00:03,  3.64s/it] 99%|█████████▊| 76/77 [05:16<00:03,  3.62s/it] 99%|█████████▊| 76/77 [05:16<00:03,  3.62s/it] 99%|█████████▊| 76/77 [05:16<00:03,  3.62s/it]100%|██████████| 77/77 [05:59<00:00, 15.57s/it]100%|██████████| 77/77 [05:59<00:00,  4.66s/it]
+100%|██████████| 77/77 [05:59<00:00, 15.49s/it]100%|██████████| 77/77 [05:59<00:00,  4.67s/it]
+100%|██████████| 77/77 [06:00<00:00, 15.49s/it]100%|██████████| 77/77 [06:00<00:00,  4.68s/it]
+100%|██████████| 77/77 [06:00<00:00, 15.48s/it]100%|██████████| 77/77 [06:00<00:00,  4.68s/it]
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+11/30/2026 04:03:29 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal

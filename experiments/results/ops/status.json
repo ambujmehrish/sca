@@ -45,7 +45,7 @@
  "cluster": {
   "counts": {
    "PENDING": 54,
-   "RUNNING": 3
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -313,6 +313,22 @@
     "state": "TIMEOUT"
    },
    {
+    "elapsed": "1-00:03:08",
+    "end": "2026-11-30T03:02:34",
+    "exit": "0:0",
+    "jobid": "65336225",
+    "name": "fact-stage-a",
+    "state": "TIMEOUT"
+   },
+   {
+    "elapsed": "1-00:03:08",
+    "end": "2026-11-30T03:02:34",
+    "exit": "0:0",
+    "jobid": "65336250",
+    "name": "fact-stage-a",
+    "state": "TIMEOUT"
+   },
+   {
     "elapsed": "10:52:35",
     "end": "2026-11-29T13:56:00",
     "exit": "0:0",
@@ -361,14 +377,6 @@
     "state": "CANCELLED"
    },
    {
-    "elapsed": "00:00:05",
-    "end": "2026-11-29T03:03:30",
-    "exit": "2:0",
-    "jobid": "65340189_0",
-    "name": "hgauth",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "10:52:35",
     "end": "2026-11-29T13:56:00",
     "exit": "0:0",
@@ -404,21 +412,21 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "65499175_[0]",
-    "name": "hgauth",
+    "jobid": "65499176_[0-1]",
+    "name": "tvaparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T06:25:00",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "65499176_[0-1]",
-    "name": "tvaparity",
+    "jobid": "65499175_[0]",
+    "name": "hgauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T06:25:00",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -428,17 +436,7 @@
     "name": "rrswap",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T06:23:51",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65499171",
-    "name": "fs_eval",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T06:05:13",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -448,7 +446,17 @@
     "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T05:34:16",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65499171",
+    "name": "fs_eval",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -458,7 +466,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T04:47:10",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -707,7 +715,7 @@
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -767,7 +775,7 @@
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -933,27 +941,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "23:05:28",
-    "jobid": "65336225",
-    "name": "fact-stage-a",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0486",
-    "start": "2026-11-29T02:59:26",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "23:05:28",
-    "jobid": "65336250",
-    "name": "fact-stage-a",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0504",
-    "start": "2026-11-29T02:59:26",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "5:53:46",
+    "elapsed": "6:54:21",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1814,5 +1802,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T02:04:52"
+ "updated": "2026-11-30T03:05:28"
 }

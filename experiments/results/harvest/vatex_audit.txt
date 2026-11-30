@@ -1,4 +1,4 @@
-$ python3 scripts/audit_vatex.py 
+$ python3 scripts/audit_vatex.py --dump workdir/rerank_swap/dumps/sca_msrvtt
 
 [VATEX test] datasets/annotations/vatex/descs_ret_test_431.json
   entries 431   unique clips 431   captions/entry min 10 median 10 max 10
@@ -17,3 +17,5 @@ $ python3 scripts/audit_vatex.py
 [overlap] test YouTube ids 431, also in the VATEX train file: 0
 [overlap] pretraining id samples: ['G1DRYgjsZTw.63', 'dGKjwnqs3AA.0', '2HeT-FgC1rw.8']
 [overlap] test YouTube ids also in pretraining file /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json: 0
+[gallery] workdir/rerank_swap/dumps/sca_msrvtt/rerank_tvas_step0.pt: 1000 clips -> stage-1 R@1 44.6, final R@1 54.4
+[gallery] random 431-clip galleries (200 draws): stage-1 R@1 55.6 +- 1.9, final R@1 63.7 +- 1.8 (final is a lower bound: clips outside the full top-k stay unscored)

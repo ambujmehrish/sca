@@ -6,11 +6,11 @@ SCALAR [8 frames]                         54.4         50.8         55.7        
 GRAM [8 frames]                           52.5         50.8         56.3         90.0         32.2
 HyperGRAM [8 frames]                   MISSING      MISSING      MISSING      MISSING      MISSING
 VAST init [8 frames]                      48.0         39.5         29.2         88.6         32.7
-BaryBind T-VA [8 frames]               MISSING      MISSING      MISSING      MISSING      MISSING
-SCALAR [BaryBind frames]                  54.4         53.2      MISSING      MISSING      MISSING
-GRAM [BaryBind frames]                    52.5         53.4      MISSING      MISSING      MISSING
+BaryBind T-VA [8 frames]                  51.3         48.4      MISSING      MISSING      MISSING
+SCALAR [BaryBind frames]                  54.4         53.2      MISSING         91.2         35.5
+GRAM [BaryBind frames]                    52.5         53.4      MISSING         90.7         32.2
 HyperGRAM [BaryBind frames]            MISSING      MISSING      MISSING      MISSING      MISSING
-BaryBind T-VA [BaryBind frames]        MISSING      MISSING      MISSING      MISSING      MISSING
+BaryBind T-VA [BaryBind frames]           51.3      MISSING      MISSING      MISSING      MISSING
 
 HyperGRAM reproduction at 8 frames: committed -> retrained
                         MSR-VTT              DiDeMo         ActivityNet               VATEX           AudioCaps
@@ -22,14 +22,14 @@ BaryBind: released checkpoint, selected by its authors on the MSR-VTT test set)
 SCALAR T-VA             51.9        89.3        90.7
 GRAM T-VA               53.2        88.6        90.0
 HyperGRAM T-VA       MISSING     MISSING     MISSING
-BaryBind T-VA        MISSING     MISSING     MISSING
+BaryBind T-VA           51.3     MISSING     MISSING
 
 DIAGNOSTIC ONLY, not a result (final results are the two-stage tables): stage-1 R@1 and candidate recall@50 at 8 frames
                              MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
 SCALAR stage-1                  44.6         34.3         34.6         81.7         26.6
 GRAM stage-1                    38.7         28.2         31.0         75.6         22.9
 VAST init stage-1               23.1         12.9          8.2         51.0          5.3
-BaryBind T-VA stage-1        MISSING      MISSING      MISSING      MISSING      MISSING
+BaryBind T-VA stage-1           35.0         21.7      MISSING      MISSING      MISSING
 SCALAR recall@50                92.6         84.3         94.2         99.8         90.9
 GRAM recall@50                  90.2         80.7         93.4        100.0         87.5
 VAST init recall@50             75.3         60.9         45.8         96.3         55.8
@@ -39,13 +39,13 @@ RERANKER SWAP at 8 frames: final T->V R@1
 SCALAR reranks SCALAR top-50                 54.4         50.8         55.7         90.5         35.5
 GRAM reranks GRAM top-50                     52.5         50.8         56.3         90.0         32.2
 VAST init reranks VAST init top-50           48.0         39.5         29.2         88.6         32.7
-GRAM reranks SCALAR top-50                   52.7         51.4      MISSING      MISSING      MISSING
-SCALAR reranks GRAM top-50                   54.0         50.0      MISSING      MISSING      MISSING
-VAST init reranks SCALAR top-50              52.2         47.5      MISSING      MISSING      MISSING
+GRAM reranks SCALAR top-50                   52.7         51.4      MISSING         89.8         32.0
+SCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7
+VAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0
 
 SELF-CHECK: each swap run recomputes its own-candidate result
                                        MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
-GRAM own result reproduced                  ok           ok      MISSING      MISSING      MISSING
-SCALAR own result reproduced                ok   DRIFT -0.1      MISSING      MISSING      MISSING
-VAST init own result reproduced             ok   DRIFT +0.2      MISSING      MISSING      MISSING
+GRAM own result reproduced                  ok           ok      MISSING           ok           ok
+SCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok
+VAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok
 

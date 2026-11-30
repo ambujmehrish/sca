@@ -111,11 +111,15 @@ for bench in msrvtt didemo activitynet vatex audiocaps; do
   cell_is_done "$out" "$cfg" && { echo "== [barybind/$FS/$bench] already done, skip"; continue; }
   mkdir -p "$out"
   echo "== [barybind/$FS/$bench] START $(date +%T)  cfg=$cfg"
-  # their run.py can hang at shutdown after printing the results: end it once they are logged
+  # their run.py can hang at shutdown after printing the results: end it once they are logged.
+  # Their DataLoader forks its workers; here a forked worker's audio read fails ("not valid in a
+  # forked process"), their AudioMapper returns None and IndexAnno raises ValueError at test.
+  # run_with_forkserver.py sets the start method before their code runs (same as HyperGRAM).
   exit_watch "$out/run.log" 'evaluation--.*ret_itm' 180 -- \
-    bash -c 'cd "$0" && exec "$@"' "$BB_ROOT" srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
+    bash -c 'cd "$0" && exec "$@"' "$BB_ROOT" srun --chdir="$BB_ROOT" python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
       --nproc_per_node "${SLURM_GPUS_ON_NODE:-4}" --master_port $((9400 + IDX * 10 + ${SLURM_JOB_ID:-$$} % 10)) \
-      ./run.py --config "$cfg" --checkpoint "$BB_CKPT" --output_dir "$out" --mode testing
+      "$CODE_DIR/scripts/run_with_forkserver.py" ./run.py \
+      --config "$cfg" --checkpoint "$BB_CKPT" --output_dir "$out" --mode testing
   rc=$?
   { grep -v -E "$NOISE" "$out/run.log" || true; } | tail -40
   # strict=False loading: any missing key means weights left at their random initialization

@@ -1,0 +1,7 @@
+{
+ "id": "2026-11-30-cancel-barybind-fork",
+ "what": "task 0 failed: their forked DataLoader workers cannot read audio here; task 1 carries the same script copy",
+ "requests": [
+  "2026-11-30-barybind-tva"
+ ]
+}

@@ -677,3 +677,7 @@ Saved retrieval results JSON to ./results/retrieval_results_step_0.json
 [1;34mwandb[0m: You can sync this run to the cloud by running:
 [1;34mwandb[0m: [1mwandb sync /leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261130_163947-73fn82sj[0m
 [1;34mwandb[0m: Find logs at: [1;35m../../../leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261130_163947-73fn82sj/logs[0m
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 182 seconds for job step to finish.
+[2026-11-30T16:49:10.095] error: *** STEP 65635224.1 ON lrdn2416 CANCELLED AT 2026-11-30T16:49:10 DUE to SIGNAL Killed ***
+srun: error: lrdn2416: task 0: Killed

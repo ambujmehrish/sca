@@ -1,0 +1,89 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/msrvtt/descs_ret_test.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/didemo/descs_ret_test.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/DiDeMo/audios
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/vatex/descs_ret_test_431.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/audios
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/audiocaps_tva_annotation.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios
+  WARNING: 12518 ids have no audio at all. Their reader returns a ZERO spectrogram for those rather than failing, so they would train as silence.
+  WARNING: 232 ids have no audio at all. Their reader returns a ZERO spectrogram for those rather than failing, so they would train as silence.
+
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+  extensions     : .wav x5000
+  annotation ids : 150154
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 137636  (91.7%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_mp3link
+  linked 137636, already present 0, no source audio 12518
+  decoded G1DRYgjsZTw.63.mp3 -> 142431 samples @ 22050 Hz
+  decoded dGKjwnqs3AA.0.mp3 -> 242539 samples @ 22050 Hz
+  decoded 2HeT-FgC1rw.8.mp3 -> 212794 samples @ 22050 Hz
+  coverage       : 91.7%
+
+/leonardo_work/AIFAC_S07_041/sca/datasets/annotations/msrvtt/descs_ret_test.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios
+  extensions     : .wav x5000
+  annotation ids : 1000
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 1000  (100.0%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios_mp3link
+  linked 1000, already present 0, no source audio 0
+  decoded video9770.mp3 -> 242912 samples @ 22050 Hz
+  decoded video9771.mp3 -> 331240 samples @ 22050 Hz
+  decoded video7020.mp3 -> 242912 samples @ 22050 Hz
+  coverage       : 100.0%
+
+/leonardo_work/AIFAC_S07_041/sca/datasets/annotations/didemo/descs_ret_test.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/DiDeMo/audios
+  extensions     : .wav x5000
+  annotation ids : 1003
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 1003  (100.0%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/DiDeMo/audios_mp3link
+  linked 1003, already present 0, no source audio 0
+  decoded 26292851@N04_4253489686_265c3c8051.mp3 -> 851968 samples @ 22050 Hz
+  decoded 51035693821@N01_7071386095_a7350f43e0.mp3 -> 1985024 samples @ 22050 Hz
+  decoded 65430553@N08_7599657594_57ef62657c.mp3 -> 970752 samples @ 22050 Hz
+  coverage       : 100.0%
+
+/leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios
+  extensions     : .wav x5000
+  annotation ids : 4916
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 4684  (95.3%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios_mp3link
+  linked 4684, already present 0, no source audio 232
+  decoded v_uqiMw7tQ1Cc.mp3 -> 881244 samples @ 16000 Hz
+  decoded v_bXdq2zI1Ms0.mp3 -> 1167685 samples @ 16000 Hz
+  decoded v_FsS_NCZEfaI.mp3 -> 3403117 samples @ 16000 Hz
+  coverage       : 95.3%
+
+/leonardo_work/AIFAC_S07_041/sca/datasets/annotations/vatex/descs_ret_test_431.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/audios
+  extensions     : .wav x5000
+  annotation ids : 431
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 431  (100.0%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/audios_mp3link
+  linked 431, already present 0, no source audio 0
+  decoded -2VKVjgNuE0_000000_000010.mp3 -> 220672 samples @ 22050 Hz
+  decoded -6CM7VV8-_w_000262_000272.mp3 -> 220672 samples @ 22050 Hz
+  decoded -D6-UmndVJk_000001_000011.mp3 -> 220160 samples @ 22050 Hz
+  coverage       : 100.0%
+
+/leonardo_work/AIFAC_S07_041/sca/benchmark_eval/audiocaps_tva_annotation.json
+  audio dir      : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios
+  extensions     : .wav x704
+  annotation ids : 704
+  THEIR FILTER accepts (<id>.mp3 exists) : 0  (0.0%)
+  their READER could open                : 704  (100.0%)
+  farm           : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios_mp3link
+  linked 704, already present 0, no source audio 0
+  decoded GOD8Bt5LfDE_100.000_110.000.mp3 -> 240388 samples @ 24000 Hz
+  decoded VjSEIRnLAh8_30.000_40.000.mp3 -> 240192 samples @ 24000 Hz
+  decoded DlWd7Wmdi1E_150.000_160.000.mp3 -> 240209 samples @ 24000 Hz
+  coverage       : 100.0%
+EXIT=0 DONE 22:21:51

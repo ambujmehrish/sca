@@ -1,0 +1,13 @@
+evaluation_tools already present in /leonardo_work/AIFAC_S07_041/hypergram -> /leonardo_work/AIFAC_S07_041/sca/evaluation_tools
+pretrained_weights already present in /leonardo_work/AIFAC_S07_041/hypergram -> /leonardo_scratch/fast/AIFAC_S07_041/models/sca_pretrained_weights
+authors' code : /leonardo_work/AIFAC_S07_041/hypergram @ fd6e89b
+  val block : OUR val block, copied from config/sca/pretrain_cfg/sca_paper.json (msrvtt_ret), replacing their vatex_ret -- so train, val and test are identical across every row. DEVIATION from their shipped config, recorded here.
+FATAL: their data/IndexAnno.py keeps a sample only if "<audio_dir>/<id>.mp3"
+       exists -- the extension is hardcoded -- and neither
+         /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+       nor /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_mp3link
+       satisfies that for ANY of 200 sampled ids. The dataset "finetune_area" would be built
+       EMPTY. Their READER is extension-agnostic, so build the symlink farm:
+         python3 scripts/hypergram_audio_shim.py --build \
+             --pairs /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+       then re-run. Nothing in their code is edited by this.

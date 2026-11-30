@@ -76,8 +76,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 65,
-   "RUNNING": 3
+   "PENDING": 60,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -230,6 +230,14 @@
     "exit": "1:0",
     "jobid": "65591525_0",
     "name": "bbauth",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:09",
+    "end": "2026-11-30T20:54:39",
+    "exit": "2:0",
+    "jobid": "65591528_0",
+    "name": "hgauth",
     "state": "FAILED"
    },
    {
@@ -409,6 +417,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:31:52",
+    "end": "2026-11-30T20:51:25",
+    "exit": "0:0",
+    "jobid": "65643516_0",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:14",
     "end": "2026-11-30T20:18:34",
     "exit": "2:0",
@@ -460,11 +476,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "65591528_[0]",
-    "name": "hgauth",
+    "jobid": "65594177",
+    "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T21:10:00",
+    "start": "2026-11-30T21:25:08",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -474,17 +490,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T21:10:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65594177",
-    "name": "fact-wavedec",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T21:10:00",
+    "start": "2026-11-30T21:20:04",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -1069,47 +1075,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "65643511_[3]",
-    "name": "hgeval",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65643509_[0,3]",
-    "name": "hgeval",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65643503_[0-4]",
-    "name": "hgeval",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65643507_[0-4]",
-    "name": "hgeval",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "13:58:36",
+    "elapsed": "14:09:17",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1119,7 +1085,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "13:58:36",
+    "elapsed": "14:09:17",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1127,16 +1093,6 @@
     "start": "2026-11-30T06:46:00",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "25:03",
-    "jobid": "65643516_0",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2915",
-    "start": "2026-11-30T20:19:33",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
    }
   ]
  },
@@ -2130,14 +2086,14 @@
    "waiting_for": null
   },
   "2026-11-30-train-hypergram": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T20:54:50",
+   "finished": "2026-11-30T20:54:50",
    "invalid": null,
    "jobid": "65591528",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T09:04:59",
@@ -2228,56 +2184,56 @@
    "waiting_for": null
   },
   "2026-11-30c-hgeval-e1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T20:54:50",
+   "finished": "2026-11-30T20:54:50",
    "invalid": null,
    "jobid": "65643503",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
    "waiting_for": null
   },
   "2026-11-30c-hgeval-fsbb": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T20:54:50",
+   "finished": "2026-11-30T20:54:50",
    "invalid": null,
    "jobid": "65643507",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
    "waiting_for": null
   },
   "2026-11-30c-hgeval-tva-fs8": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T20:54:50",
+   "finished": "2026-11-30T20:54:50",
    "invalid": null,
    "jobid": "65643509",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
    "waiting_for": null
   },
   "2026-11-30c-hgeval-tva-fsbb": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T20:54:50",
+   "finished": "2026-11-30T20:54:50",
    "invalid": null,
    "jobid": "65643511",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
@@ -2305,8 +2261,8 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING",
-    "RUNNING"
+    "COMPLETED",
+    "PENDING"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
@@ -2327,5 +2283,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T20:44:19"
+ "updated": "2026-11-30T20:54:50"
 }

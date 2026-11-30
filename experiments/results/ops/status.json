@@ -511,6 +511,30 @@
     "jobid": "65684288",
     "name": "audio_farms",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:14",
+    "end": "2026-12-01T00:05:05",
+    "exit": "0:0",
+    "jobid": "65684292_0",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:47",
+    "end": "2026-12-01T00:05:38",
+    "exit": "0:0",
+    "jobid": "65684292_1",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:26:14",
+    "end": "2026-12-01T00:22:05",
+    "exit": "0:0",
+    "jobid": "65684292_2",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -1086,26 +1110,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "65684292_[0-4]",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65684291_[0-1]",
-    "name": "fsparity",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "65684300_[3]",
     "name": "hgeval",
     "nodes": "1",
@@ -1145,7 +1149,27 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "2:22:55",
+    "elapsed": "0:00",
+    "jobid": "65684292_[3-4]",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-01T00:39:46",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65684291_[0-1]",
+    "name": "fsparity",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "3:23:54",
     "jobid": "65594172",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1155,7 +1179,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:22:55",
+    "elapsed": "3:23:54",
     "jobid": "65594177",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1165,7 +1189,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:52:47",
+    "elapsed": "17:53:46",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1175,7 +1199,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:52:47",
+    "elapsed": "17:53:46",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -2471,6 +2495,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
+    "COMPLETED",
     "PENDING"
    ],
    "submit_error": null,
@@ -2492,5 +2517,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T23:38:41"
+ "updated": "2026-12-01T00:39:45"
 }

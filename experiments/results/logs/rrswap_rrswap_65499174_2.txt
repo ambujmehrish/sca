@@ -1288,3 +1288,10 @@ Traceback (most recent call last):
   File "/leonardo_work/AIFAC_S07_041/sca/evaluation/evaluation_mm.py", line 545, in _external_candidates
     raise RuntimeError(
 RuntimeError: external candidate dump does not list the same gallery/queries in the same order (4917x4917 vs 4917x4917); run both evals with the same annotation file and the same GPU count
+[2026-11-30T14:11:48.878] error: *** JOB 65499174 ON lrdn2250 CANCELLED AT 2026-11-30T14:11:48 DUE to SIGNAL Terminated ***
+[2026-11-30T14:11:48.909] error: *** STEP 65499174.2 ON lrdn2250 CANCELLED AT 2026-11-30T14:11:48 DUE to SIGNAL Terminated ***
+[2026-11-30 14:11:48,909] torch.distributed.elastic.agent.server.api: [WARNING] Received Signals.SIGTERM death signal, shutting down workers
+[2026-11-30 14:11:48,909] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 919029 closing signal SIGTERM
+[2026-11-30 14:11:48,909] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 919030 closing signal SIGTERM
+[2026-11-30 14:11:48,909] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 919031 closing signal SIGTERM
+[2026-11-30 14:11:48,909] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 919032 closing signal SIGTERM

@@ -2327,3 +2327,11 @@ Traceback (most recent call last):
   File "/leonardo_work/AIFAC_S07_041/sca/evaluation/evaluation_mm.py", line 379, in evaluate_ret
     store_dict[f'condition_feats_{task}'] = torch.cat(store_dict[f'condition_feats_{task}'],dim=0)
 torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 30.72 GiB. GPU 1 has a total capacty of 63.42 GiB of which 12.69 GiB is free. Including non-PyTorch memory, this process has 50.72 GiB memory in use. Of the allocated memory 40.22 GiB is allocated by PyTorch, and 8.96 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+srun: Job step aborted: Waiting up to 182 seconds for job step to finish.
+[2026-11-30T14:11:43.874] error: *** JOB 65570113 ON lrdn3017 CANCELLED AT 2026-11-30T14:11:43 DUE to SIGNAL Terminated ***
+[2026-11-30T14:11:43.874] error: *** STEP 65570113.2 ON lrdn3017 CANCELLED AT 2026-11-30T14:11:43 DUE to SIGNAL Terminated ***
+[2026-11-30 14:11:43,874] torch.distributed.elastic.agent.server.api: [WARNING] Received Signals.SIGTERM death signal, shutting down workers
+[2026-11-30 14:11:43,874] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 381998 closing signal SIGTERM
+[2026-11-30 14:11:43,874] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 381999 closing signal SIGTERM
+[2026-11-30 14:11:43,874] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 382000 closing signal SIGTERM
+[2026-11-30 14:11:43,874] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 382001 closing signal SIGTERM

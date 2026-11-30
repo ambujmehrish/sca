@@ -1397,3 +1397,5 @@ Traceback (most recent call last):
   File "/leonardo_work/AIFAC_S07_041/sca/evaluation/evaluation_mm.py", line 545, in _external_candidates
     raise RuntimeError(
 RuntimeError: external candidate dump does not list the same gallery/queries in the same order (4917x4917 vs 4917x4917); run both evals with the same annotation file and the same GPU count
+[2026-11-30T14:11:48.874] error: *** JOB 65583685 ON lrdn2052 CANCELLED AT 2026-11-30T14:11:48 DUE to SIGNAL Terminated ***
+[2026-11-30T14:11:48.907] error: *** STEP 65583685.2 ON lrdn2052 CANCELLED AT 2026-11-30T14:11:48 DUE to SIGNAL Terminated ***

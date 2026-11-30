@@ -44,8 +44,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 44,
-   "RUNNING": 7
+   "PENDING": 43,
+   "RUNNING": 5
   },
   "ended_24h": [
    {
@@ -425,6 +425,30 @@
     "state": "FAILED"
    },
    {
+    "elapsed": "00:45:43",
+    "end": "2026-11-30T04:30:33",
+    "exit": "0:0",
+    "jobid": "65499173_0",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:43:30",
+    "end": "2026-11-30T04:28:20",
+    "exit": "0:0",
+    "jobid": "65499173_1",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:46:30",
+    "end": "2026-11-30T04:31:20",
+    "exit": "0:0",
+    "jobid": "65499173_2",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:07",
     "end": "2026-11-30T03:44:57",
     "exit": "2:0",
@@ -464,6 +488,16 @@
     "elapsed": "0:00",
     "jobid": "65336229",
     "name": "fact-stage-a",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65499174_[0-2]",
+    "name": "rrswap",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
@@ -589,16 +623,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65499174_[0-2]",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -881,7 +905,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:44",
+    "elapsed": "47:06",
     "jobid": "65499172_0",
     "name": "fsparity",
     "nodes": "1",
@@ -891,17 +915,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:44",
-    "jobid": "65499173_0",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3114",
-    "start": "2026-11-30T03:44:50",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "21:44",
+    "elapsed": "47:06",
     "jobid": "65499172_1",
     "name": "fsparity",
     "nodes": "1",
@@ -911,27 +925,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:44",
-    "jobid": "65499173_1",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3152",
-    "start": "2026-11-30T03:44:50",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "21:44",
-    "jobid": "65499173_2",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3172",
-    "start": "2026-11-30T03:44:50",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "22:26",
+    "elapsed": "47:48",
     "jobid": "65499171",
     "name": "fs_eval",
     "nodes": "1",
@@ -941,7 +935,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:55:26",
+    "elapsed": "8:20:48",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -951,13 +945,13 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "0:21",
     "jobid": "65499177",
     "name": "audit_vatex",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "login08",
+    "start": "2026-11-30T04:31:35",
+    "state": "RUNNING",
     "time_limit": "4:00:00"
    }
   ]
@@ -1641,7 +1635,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-11-29T13:55:56",
@@ -1746,14 +1740,14 @@
    "waiting_for": null
   },
   "2026-11-29b-rrswap-dump": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T04:31:55",
+   "finished": "2026-11-30T04:31:55",
    "invalid": null,
    "jobid": "65499173",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-29T13:55:56",
@@ -1802,5 +1796,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T04:06:32"
+ "updated": "2026-11-30T04:31:55"
 }

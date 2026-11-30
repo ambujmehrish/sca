@@ -85,3 +85,12 @@
 11/30/2026 04:06:22 - INFO - __main__ -   data_cfg_activitynet_ret_val_task : ret%tva
 11/30/2026 04:06:22 - INFO - __main__ -   data_cfg_activitynet_ret_val_n_workers : 8
 11/30/2026 04:06:22 - INFO - __main__ -   data_cfg_activitynet_ret_val_batch_size : 16
+11/30/2026 04:06:47 - INFO - __main__ -   Unexpected keys []
+11/30/2026 04:06:47 - INFO - __main__ -   missing_keys  ['contra_head_d.linear.weight']
+11/30/2026 04:06:49 - INFO - __main__ -   activitynet_ret Using clip mean and std.
+11/30/2026 04:06:49 - INFO - __main__ -   activitynet_ret transforms none
+11/30/2026 04:06:49 - INFO - __main__ -   [DATA-FILTER] activitynet_ret: annotation 4917 -> kept 4917 (dropped 0 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+11/30/2026 04:06:49 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4917
+11/30/2026 04:06:50 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
+11/30/2026 04:06:50 - INFO - __main__ -   start running ret%tva validation...
+11/30/2026 04:26:14 - INFO - __main__ -   [SCORE] task=tva mode=volume over T+VA = 3-modal

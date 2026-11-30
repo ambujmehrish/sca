@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-30b-audit-video-reads",
+ "what": "read-only: which test clips the loader replaces by a random clip or fills with random frames; 4 tasks (serial QOS refused 16)",
+ "script": "audit_video_reads.sh",
+ "post": {
+  "script": "audit_video_reads.py",
+  "args": [
+   "--merge",
+   "workdir/audit_video_reads",
+   "--report",
+   "experiments/results/harvest/video_reads.txt"
+  ]
+ },
+ "collect": true
+}

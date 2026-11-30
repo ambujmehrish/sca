@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=30G
 #SBATCH --job-name=audit_vreads
-#SBATCH --array=0-15
+#SBATCH --array=0-3
 #SBATCH -o ./slurm_scripts/logs/audit_vreads_%A_%a.out
 #SBATCH -e ./slurm_scripts/logs/audit_vreads_%A_%a.out
 # Read-only, CPU-only: replays the data loader's test-time video read on every test clip
@@ -18,7 +18,7 @@
 set -uo pipefail
 source "${SCA_ENV_RC:-/leonardo_work/AIFAC_S07_041/sca_env.rc}"
 cd "$CODE_DIR"
-N=16
+N="${SLURM_ARRAY_TASK_COUNT:-4}"   # lrd_all_serial refuses a 16-task array (QOSMaxSubmitJobPerUserLimit)
 IDX="${SLURM_ARRAY_TASK_ID:-0}"
 if [ "$IDX" = 0 ]; then
   # which fallbacks the cluster's (uncommitted) data package actually has

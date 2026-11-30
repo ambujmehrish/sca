@@ -91,3 +91,4 @@ srun: error: lrdn2436: task 0: Killed
 == [barybind/fsbb/didemo] missing keys: 0 []
 == [barybind/fsbb/didemo] OK 16:58:40
 == [barybind/fsbb/activitynet] START 16:58:40  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/activitynet.json
+[2026-11-30T20:33:02.062] error: *** JOB 65619011 ON lrdn2436 CANCELLED AT 2026-11-30T20:33:02 DUE TO TIME LIMIT ***

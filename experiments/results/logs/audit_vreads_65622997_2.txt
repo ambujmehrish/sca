@@ -1,0 +1,363 @@
+shard 2/4: 2014 clips -> /leonardo_work/AIFAC_S07_041/sca/scripts/../workdir/audit_video_reads/shard_002.tsv
+  0/2014
+  200/2014
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55b7b5114100] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e439340] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb091a40] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572baf2f080] Slice parameters 0, 283 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+  400/2014
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1c89c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x55de5e421040] Slice parameters 0, 333 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x563f30356300] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[swscaler @ 0x5572bb1bc9c0] Slice parameters 0, 375 are invalid
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+[h264 @ 0x5572bb0ef580] mmco: unref short failure
+  600/2014
+[h264 @ 0x563f303fac00] mmco: unref short failure
+  800/2014
+[h264 @ 0x55de5e41e200] mmco: unref short failure
+[h264 @ 0x55de5e352300] mmco: unref short failure
+[h264 @ 0x55de5e352300] mmco: unref short failure
+[h264 @ 0x55de5e352300] mmco: unref short failure
+  1000/2014
+[h264 @ 0x563f30331c40] mmco: unref short failure
+[h264 @ 0x563f30331c40] mmco: unref short failure
+[h264 @ 0x5572bb0d8d40] mmco: unref short failure
+[h264 @ 0x5572bb0ef100] mmco: unref short failure
+  1200/2014
+[h264 @ 0x5572bb0a4fc0] mmco: unref short failure
+[h264 @ 0x5572bb0a4fc0] mmco: unref short failure
+[h264 @ 0x5572bb0a4fc0] mmco: unref short failure
+[h264 @ 0x5572bb0a4fc0] mmco: unref short failure
+[h264 @ 0x5572bb0a4fc0] mmco: unref short failure
+  1400/2014
+[h264 @ 0x55de5e2dcb80] mmco: unref short failure
+[h264 @ 0x55de5e3d5c00] mmco: unref short failure
+[h264 @ 0x5572bb067380] mmco: unref short failure
+[h264 @ 0x5572bb067380] mmco: unref short failure
+  1600/2014
+[h264 @ 0x55b7b51c0280] mmco: unref short failure
+[h264 @ 0x563f3019cfc0] mmco: unref short failure
+[h264 @ 0x563f3019cfc0] mmco: unref short failure
+[h264 @ 0x563f30781180] mmco: unref short failure
+[h264 @ 0x563f30781180] mmco: unref short failure
+[h264 @ 0x55de5e41cb80] mmco: unref short failure
+  1800/2014
+  2000/2014
+EXIT=0 DONE 15:15:38

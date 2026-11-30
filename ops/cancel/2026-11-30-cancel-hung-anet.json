@@ -1,0 +1,8 @@
+{
+ "id": "2026-11-30-cancel-hung-anet",
+ "what": "ActivityNet cells crashed on one rank (OOM at 32 frames; candidate order mismatch in the swap) and the other ranks hang",
+ "requests": [
+  "2026-11-29b-fsparity",
+  "2026-11-29b-rrswap-swap"
+ ]
+}

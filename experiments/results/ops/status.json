@@ -305,6 +305,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "65619011_[0-1]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "65594194",
     "name": "fact-eval-base",
     "nodes": "1",
@@ -542,16 +552,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65619011_[0-1]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -914,7 +914,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "18:02:11",
+    "elapsed": "18:07:34",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -924,7 +924,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:27:19",
+    "elapsed": "7:32:42",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -934,7 +934,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:27:19",
+    "elapsed": "7:32:42",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1012,6 +1012,7 @@
   "2026-11-29b-rrswap-swap",
   "2026-11-29b-train-hypergram",
   "2026-11-29b-tva-parity",
+  "2026-11-30-audit-video-reads",
   "2026-11-30-barybind-tva",
   "2026-11-30-hgeval-e1",
   "2026-11-30-hgeval-fsbb",
@@ -1791,6 +1792,18 @@
    "submitted": "2026-11-29T13:55:56",
    "waiting_for": null
   },
+  "2026-11-30-audit-video-reads": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": "sbatch: error: no gres/tmpfs specified, using default: gres/tmpfs:10g\nsbatch: error: QOSMaxSubmitJobPerUserLimit\nsbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)\n",
+   "submitted": null,
+   "waiting_for": null
+  },
   "2026-11-30-barybind-tva": {
    "collected": "2026-11-30T14:11:41",
    "finished": "2026-11-30T14:11:41",
@@ -1891,5 +1904,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T14:11:41"
+ "updated": "2026-11-30T14:18:40"
 }

@@ -1,0 +1,16 @@
+linked config/vast -> /leonardo_work/AIFAC_S07_041/pmrl/config/pmrl (their config/vast/ inheritance target)
+linked pretrained_weights -> /leonardo_work/AIFAC_S07_041/sca/pretrained_weights (encoder checkpoints)
+linked datasets -> /leonardo_work/AIFAC_S07_041/sca/datasets (annotation files; their repo ships no datasets/)
+model/vast.py already present in /leonardo_work/AIFAC_S07_041/pmrl
+authors' code : /leonardo_work/AIFAC_S07_041/pmrl @ 1d06f44
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+FATAL: their data/IndexAnno.py keeps a sample only if "<audio_dir>/<id>.mp3"
+       exists -- the extension is hardcoded -- and neither
+         /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios
+       nor /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios_mp3link
+       satisfies that for ANY of 200 sampled ids. The dataset "audiocaps_ret" would be built
+       EMPTY. Their READER is extension-agnostic, so build the symlink farm:
+         python3 scripts/hypergram_audio_shim.py --build \
+             --pairs /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/audiocaps_tva_annotation.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios
+       then re-run. Nothing in their code is edited by this.

@@ -122,6 +122,7 @@ for bench in $BENCHES; do
   # Their DataLoader forks its workers; here a forked worker's audio read fails ("not valid in a
   # forked process"), their AudioMapper returns None and IndexAnno raises ValueError at test.
   # run_with_forkserver.py sets the start method before their code runs (same as HyperGRAM).
+  EXIT_WATCH_FATAL="OutOfMemoryError|ChildFailedError" \
   exit_watch "$out/run.log" 'evaluation--.*ret_itm' 180 -- \
     bash -c 'cd "$0" && exec "$@"' "$BB_ROOT" srun --chdir="$BB_ROOT" python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
       --nproc_per_node "${SLURM_GPUS_ON_NODE:-4}" --master_port $((9400 + IDX * 10 + ${SLURM_JOB_ID:-$$} % 10)) \

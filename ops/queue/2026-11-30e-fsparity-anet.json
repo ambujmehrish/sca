@@ -1,0 +1,21 @@
+{
+ "id": "2026-11-30e-fsparity-anet",
+ "what": "SCALAR and GRAM on ActivityNet at 32 frames, 4,843 clips (rerun: reranker inputs now held once in host memory)",
+ "script": "frames_parity.sh",
+ "env": {
+  "GRAM_RELEASED_CKPT": "${WORK}/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "PARITY_BENCHES": "activitynet"
+ },
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

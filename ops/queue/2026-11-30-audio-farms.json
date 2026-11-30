@@ -1,0 +1,6 @@
+{
+ "id": "2026-11-30-audio-farms",
+ "what": "rebuild the .mp3 symlink farms HyperGRAM's and PMRL's loaders need (training + five test sets); gone after the scratch purge",
+ "script": "build_audio_farms.sh",
+ "collect": true
+}

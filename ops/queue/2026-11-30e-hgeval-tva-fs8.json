@@ -1,0 +1,24 @@
+{
+ "id": "2026-11-30e-hgeval-tva-fs8",
+ "what": "HyperGRAM eval (tva_fs8), their code, after the retraining",
+ "script": "hypergram_eval.sh",
+ "env": {
+  "HG_EVAL_SET": "tva_fs8"
+ },
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:30:00",
+  "array": "0,3"
+ },
+ "after": [
+  "2026-11-30e-train-hypergram"
+ ],
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

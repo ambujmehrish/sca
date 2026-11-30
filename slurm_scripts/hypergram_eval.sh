@@ -125,6 +125,7 @@ NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co lo
 # shellcheck source=/dev/null
 source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
 # their run.py can hang at shutdown after printing the results: end it once they are logged
+EXIT_WATCH_FATAL="OutOfMemoryError|ChildFailedError" \
 exit_watch "$OUT/run.log" 'evaluation--.*ret_itm' 180 -- \
   bash -c 'cd "$0" && exec "$@"' "$HG_ROOT" srun --chdir="$HG_ROOT" python3 -m torch.distributed.launch --nnodes 1 \
     --node_rank 0 --nproc_per_node 4 --master_port $((9600 + IDX)) \

@@ -377,12 +377,11 @@ def evaluate_ret(model, tasks, val_loader, global_step):
     
 
         # This rank's cross-encoder inputs are concatenated in host memory: at 32 frames on
-        # ActivityNet the shard is ~31 GiB and concatenating it on the GPU ran out of memory.
+        # ActivityNet the shard is ~31 GiB and concatenating it on the GPU ran out of memory;
+        # one preallocated buffer, so host memory holds it once (4 ranks share 240 GB).
         # refine_score_matrix moves one clip's row back to the GPU when it reranks it, so the
         # values and their order are unchanged.
-        _cf = store_dict[f'condition_feats_{task}']
-        store_dict[f'condition_feats_{task}'] = torch.cat([_cf.pop(0).cpu() for _ in range(len(_cf))], dim=0)
-        del _cf
+        store_dict[f'condition_feats_{task}'] = _concat_to_host(store_dict[f'condition_feats_{task}'])
         itm_rerank_num = model.config.itm_rerank_num
         #itm_rerank_num = 30
 
@@ -531,6 +530,20 @@ def _dump_rerank(task, area, itm_fwd, itm_bwd, ids, ids_txt, itm_rerank_num, glo
                 'itm_rerank_num': int(itm_rerank_num),
                 'global_step': int(global_step)}, path)
     LOGGER.info(f'[DUMP] rerank matrices -> {path}')
+
+
+def _concat_to_host(chunks):
+    """torch.cat(chunks) in host memory, holding the result once: each GPU chunk is copied into
+    a preallocated buffer and released, so neither the GPU nor the host ever holds two copies."""
+    rows = sum(c.shape[0] for c in chunks)
+    out = torch.empty((rows,) + tuple(chunks[0].shape[1:]), dtype=chunks[0].dtype)
+    at = 0
+    while chunks:
+        c = chunks.pop(0)
+        out[at:at + c.shape[0]].copy_(c)
+        at += c.shape[0]
+        del c
+    return out
 
 
 def _external_candidates(task, ids, ids_txt, area):

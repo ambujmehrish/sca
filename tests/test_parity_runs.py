@@ -167,3 +167,32 @@ def test_tva_configs_change_only_the_task(model, bench, fs):
 def test_tva_refuses_a_benchmark_that_is_not_tvas():
     with pytest.raises(ValueError):
         _mpc().tva_config('sca', 'didemo', 'fs8')
+
+
+def test_rerank_is_unchanged_when_the_gallery_shard_sits_in_host_memory(monkeypatch):
+    """condition_feats kept on the CPU (32-frame ActivityNet) gives the same scores."""
+    from evaluation import evaluation_mm as em
+
+    class Cfg:
+        sca_itm_qw_gamma = 0.0
+
+    class M:
+        config = Cfg()
+
+        def compute_slice_scores(self, cond, ids, mask):
+            assert cond.device == ids.device
+            return cond.sum(dim=(1, 2)) + ids[:, 0].float() * 0.01
+
+    monkeypatch.setattr(em.dist, 'get_world_size', lambda: 1)
+    monkeypatch.setattr(em.dist, 'get_rank', lambda: 0)
+    monkeypatch.setattr(em, 'all_gather_list', lambda x: [x])
+    monkeypatch.setattr(em, 'ddp_allgather', lambda x: x)
+    g = torch.Generator().manual_seed(0)
+    cond = torch.randn(6, 3, 4, generator=g)
+    ids, mask = torch.arange(5).view(5, 1), torch.ones(5, 1)
+    sim = torch.randn(5, 6, generator=g)
+    a = em.refine_score_matrix(cond, ids, mask, sim, M(), 3, direction='forward')
+    store = [cond[:2], cond[2:4], cond[4:]]
+    host = torch.cat([store.pop(0).cpu() for _ in range(len(store))], dim=0)
+    b = em.refine_score_matrix(host, ids, mask, sim, M(), 3, direction='forward')
+    assert torch.equal(a, b)

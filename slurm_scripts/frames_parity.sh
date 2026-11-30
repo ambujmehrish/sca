@@ -39,7 +39,13 @@ check_ckpt "$MODEL" || exit 2
 CKPT=$(ckpt_for "$MODEL")
 
 rc_all=0
-for bench in msrvtt didemo activitynet vatex audiocaps; do
+# PARITY_BENCHES: a subset to run (default all five); anything else is refused
+BENCHES="${PARITY_BENCHES:-msrvtt didemo activitynet vatex audiocaps}"
+for b in $BENCHES; do
+  case "$b" in msrvtt|didemo|activitynet|vatex|audiocaps) ;; *) echo "FATAL: unknown benchmark '$b' in PARITY_BENCHES" >&2; exit 2 ;; esac
+done
+echo "benchmarks: $BENCHES"
+for bench in $BENCHES; do
   run_cell "workdir/parity/${MODEL}_fsbb_${bench}" "$(cfg_for "$MODEL" "$bench" fsbb)" "$CKPT" || rc_all=1
 done
 echo "  python3 scripts/summarize_parity.py"

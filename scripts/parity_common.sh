@@ -2,6 +2,8 @@
 # Resolves the three checkpoints and runs one eval cell through benchmark_eval/run_eval.py.
 
 T9_ARM="${T9_ARM:-workdir_pretrain/t9_qweight_only}"
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
 PARITY_NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
 
 # ckpt_for <sca|gram|vast>: the file behind each row; the final step for ours, never best_*
@@ -45,11 +47,16 @@ run_cell() {
   if cell_is_done "$out" "$cfg"; then echo "== [$out] already done, skip"; return 0; fi
   mkdir -p "$out"
   echo "== [$out] START $(date +%T)  cfg=$cfg  ckpt=$ckpt  $*"
-  env "$@" EVAL_CKPT="$ckpt" srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
+  # a rank that dies leaves the others blocked in a collective: end the cell on a traceback
+  EXIT_WATCH_FATAL='Traceback \(most recent call last\)|OutOfMemoryError' \
+  exit_watch "$out/run.log" '' 0 -- \
+    env "$@" EVAL_CKPT="$ckpt" srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 \
     --nproc_per_node "${SLURM_GPUS_ON_NODE:-4}" --master_port $((9200 + ${SLURM_JOB_ID:-$$} % 97)) \
-    ./benchmark_eval/run_eval.py --config "$cfg" --output_dir "$out" 2>&1 \
-    | { grep -v --line-buffered -E "$PARITY_NOISE" || true; }
-  local rc=${PIPESTATUS[0]}
+    ./benchmark_eval/run_eval.py --config "$cfg" --output_dir "$out"
+  local rc=$?
+  { grep -v -E "$PARITY_NOISE" "$out/run.log" || true; } | tail -60
+  local subst; subst=$(grep -c "returns wrong image/video" "$out/run.log" 2>/dev/null)
+  echo "== [$out] test clips replaced by the loader: ${subst:-0}"
   if [ "$rc" -eq 0 ]; then cell_mark_done "$out" "$cfg"; echo "== [$out] OK $(date +%T)"
   else echo "== [$out] FAILED rc=$rc" >&2; fi
   return "$rc"

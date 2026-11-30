@@ -376,7 +376,13 @@ def evaluate_ret(model, tasks, val_loader, global_step):
         # val_log[f'ret_area_back_with_video'] = log
     
 
-        store_dict[f'condition_feats_{task}'] = torch.cat(store_dict[f'condition_feats_{task}'],dim=0)
+        # This rank's cross-encoder inputs are concatenated in host memory: at 32 frames on
+        # ActivityNet the shard is ~31 GiB and concatenating it on the GPU ran out of memory.
+        # refine_score_matrix moves one clip's row back to the GPU when it reranks it, so the
+        # values and their order are unchanged.
+        _cf = store_dict[f'condition_feats_{task}']
+        store_dict[f'condition_feats_{task}'] = torch.cat([_cf.pop(0).cpu() for _ in range(len(_cf))], dim=0)
+        del _cf
         itm_rerank_num = model.config.itm_rerank_num
         #itm_rerank_num = 30
 
@@ -640,7 +646,7 @@ def refine_score_matrix(condition_feats, input_ids, attention_mask, score_matrix
         cur_attention_mask = attention_mask[(cur_idxs_new[:,i] == 1)]
         
 
-        cur_condition_feats = condition_feats[i].unsqueeze(0).expand(cur_input_ids.shape[0],-1,-1)
+        cur_condition_feats = condition_feats[i].to(cur_input_ids.device).unsqueeze(0).expand(cur_input_ids.shape[0],-1,-1)
         total_len = len(cur_condition_feats)
         small_batch=25
         times = total_len//small_batch if total_len%small_batch==0 else total_len//small_batch+1

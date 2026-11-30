@@ -1,0 +1,17 @@
+{
+ "id": "2026-11-30b-fsparity",
+ "what": "SCALAR T9 and GRAM at BaryBind test frames on VATEX (16) and AudioCaps (8); ActivityNet held until the unreadable-clip audit is decided",
+ "script": "frames_parity.sh",
+ "env": {
+  "GRAM_RELEASED_CKPT": "${WORK}/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "PARITY_BENCHES": "vatex audiocaps"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

@@ -1,0 +1,18 @@
+{
+ "id": "2026-11-30b-rrswap-swap",
+ "what": "reranker swap on VATEX and AudioCaps (GRAM reranks SCALAR, SCALAR reranks GRAM, VAST reranks SCALAR); ActivityNet held: its gallery order depends on the loader random clip substitution",
+ "script": "rerank_swap.sh",
+ "env": {
+  "PHASE": "swap",
+  "GRAM_RELEASED_CKPT": "${WORK}/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "PARITY_BENCHES": "vatex audiocaps"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

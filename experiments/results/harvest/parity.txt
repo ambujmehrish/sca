@@ -2,10 +2,10 @@ FINAL two-stage T->V R@1 (one environment, final/released checkpoints;
 SCALAR/GRAM/HyperGRAM/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;
 HyperGRAM and BaryBind keep their own recipes' checkpoint selection on MSR-VTT test)
                                        MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
-SCALAR [8 frames]                         54.4      MISSING      MISSING      MISSING      MISSING
-GRAM [8 frames]                           52.5      MISSING      MISSING      MISSING      MISSING
+SCALAR [8 frames]                         54.4         50.8      MISSING      MISSING      MISSING
+GRAM [8 frames]                           52.5         50.8      MISSING      MISSING      MISSING
 HyperGRAM [8 frames]                   MISSING      MISSING      MISSING      MISSING      MISSING
-VAST init [8 frames]                      48.0      MISSING      MISSING      MISSING      MISSING
+VAST init [8 frames]                      48.0         39.5      MISSING      MISSING      MISSING
 BaryBind T-VA [8 frames]               MISSING      MISSING      MISSING      MISSING      MISSING
 SCALAR [BaryBind frames]                  54.4      MISSING      MISSING      MISSING      MISSING
 GRAM [BaryBind frames]                    52.5      MISSING      MISSING      MISSING      MISSING
@@ -19,26 +19,26 @@ HyperGRAM       54.0 -> MISSING     48.9 -> MISSING     53.7 -> MISSING     89.8
 MATCHED T-VA on the T-VAS benchmarks (reported beside the T-VAS rows, never in place of them;
 BaryBind: released checkpoint, selected by its authors on the MSR-VTT test set)
                   MSR-VTT 8f    VATEX 8f   VATEX 16f
-SCALAR T-VA             51.9     MISSING     MISSING
-GRAM T-VA               53.2     MISSING     MISSING
+SCALAR T-VA             51.9        89.3        90.7
+GRAM T-VA               53.2        88.6        90.0
 HyperGRAM T-VA       MISSING     MISSING     MISSING
 BaryBind T-VA        MISSING     MISSING     MISSING
 
 DIAGNOSTIC ONLY, not a result (final results are the two-stage tables): stage-1 R@1 and candidate recall@50 at 8 frames
                              MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
-SCALAR stage-1                  44.6      MISSING      MISSING      MISSING      MISSING
-GRAM stage-1                    38.7      MISSING      MISSING      MISSING      MISSING
-VAST init stage-1               23.1      MISSING      MISSING      MISSING      MISSING
+SCALAR stage-1                  44.6         34.3      MISSING      MISSING      MISSING
+GRAM stage-1                    38.7         28.2      MISSING      MISSING      MISSING
+VAST init stage-1               23.1         12.9      MISSING      MISSING      MISSING
 BaryBind T-VA stage-1        MISSING      MISSING      MISSING      MISSING      MISSING
-SCALAR recall@50                92.6      MISSING      MISSING      MISSING      MISSING
-GRAM recall@50                  90.2      MISSING      MISSING      MISSING      MISSING
-VAST init recall@50             75.3      MISSING      MISSING      MISSING      MISSING
+SCALAR recall@50                92.6         84.3      MISSING      MISSING      MISSING
+GRAM recall@50                  90.2         80.7      MISSING      MISSING      MISSING
+VAST init recall@50             75.3         60.9      MISSING      MISSING      MISSING
 
 RERANKER SWAP at 8 frames: final T->V R@1
                                           MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
-SCALAR reranks SCALAR top-50                 54.4      MISSING      MISSING      MISSING      MISSING
-GRAM reranks GRAM top-50                     52.5      MISSING      MISSING      MISSING      MISSING
-VAST init reranks VAST init top-50           48.0      MISSING      MISSING      MISSING      MISSING
+SCALAR reranks SCALAR top-50                 54.4         50.8      MISSING      MISSING      MISSING
+GRAM reranks GRAM top-50                     52.5         50.8      MISSING      MISSING      MISSING
+VAST init reranks VAST init top-50           48.0         39.5      MISSING      MISSING      MISSING
 GRAM reranks SCALAR top-50                MISSING      MISSING      MISSING      MISSING      MISSING
 SCALAR reranks GRAM top-50                MISSING      MISSING      MISSING      MISSING      MISSING
 VAST init reranks SCALAR top-50           MISSING      MISSING      MISSING      MISSING      MISSING

@@ -45,7 +45,7 @@
  "cluster": {
   "counts": {
    "PENDING": 43,
-   "RUNNING": 5
+   "RUNNING": 4
   },
   "ended_24h": [
    {
@@ -446,6 +446,14 @@
     "exit": "0:0",
     "jobid": "65499173_2",
     "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:37",
+    "end": "2026-11-30T04:32:12",
+    "exit": "0:0",
+    "jobid": "65499177",
+    "name": "audit_vatex",
     "state": "COMPLETED"
    },
    {
@@ -905,7 +913,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "47:06",
+    "elapsed": "52:15",
     "jobid": "65499172_0",
     "name": "fsparity",
     "nodes": "1",
@@ -915,7 +923,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "47:06",
+    "elapsed": "52:15",
     "jobid": "65499172_1",
     "name": "fsparity",
     "nodes": "1",
@@ -925,7 +933,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "47:48",
+    "elapsed": "52:57",
     "jobid": "65499171",
     "name": "fs_eval",
     "nodes": "1",
@@ -935,7 +943,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:20:48",
+    "elapsed": "8:25:57",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -943,16 +951,6 @@
     "start": "2026-11-29T20:11:08",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:21",
-    "jobid": "65499177",
-    "name": "audit_vatex",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-11-30T04:31:35",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
    }
   ]
  },
@@ -1628,14 +1626,14 @@
    "waiting_for": null
   },
   "2026-11-29b-audit-vatex-gallery": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T04:37:05",
+   "finished": "2026-11-30T04:37:05",
    "invalid": null,
    "jobid": "65499177",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-29T13:55:56",
@@ -1796,5 +1794,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T04:31:55"
+ "updated": "2026-11-30T04:37:05"
 }

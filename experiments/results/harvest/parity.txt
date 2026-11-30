@@ -1,12 +1,13 @@
 FINAL two-stage T->V R@1 (one environment, final/released checkpoints;
-SCALAR/GRAM/HyperGRAM/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;
-HyperGRAM and BaryBind keep their own recipes' checkpoint selection on MSR-VTT test;
+SCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;
+HyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;
 ActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled
 are excluded for every method, benchmark_eval/activitynet_excluded/)
                                        MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
 SCALAR [8 frames]                         54.4         50.8         55.7         90.5         35.5
 GRAM [8 frames]                           52.5         50.8         56.3         90.0         32.2
 HyperGRAM [8 frames]                   MISSING      MISSING      MISSING      MISSING      MISSING
+PMRL [8 frames]                        MISSING      MISSING      MISSING      MISSING      MISSING
 VAST init [8 frames]                      48.0         39.5         29.2         88.6         32.7
 BaryBind T-VA [8 frames]                  51.3         48.4      MISSING      MISSING      MISSING
 SCALAR [BaryBind frames]                  54.4         53.2      MISSING         91.2         35.5

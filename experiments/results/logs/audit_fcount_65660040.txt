@@ -1,0 +1,9 @@
+audiocaps: header frame count vs frames that decode (704 clips, 0 absent)
+header > decoded: 621 clips   header == decoded: 83   header < decoded: 0
+decoded duration (s): min 8.03  median 10.03  max 10.17
+decord length == decoded: 83 of 704
+
+clip                                  header  decoded  decord     fps
+ffprobe not on PATH
+ffmpeg not on PATH
+EXIT=0 DONE 19:38:00

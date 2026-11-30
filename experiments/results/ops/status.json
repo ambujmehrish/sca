@@ -921,7 +921,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:18:05",
+    "elapsed": "2:23:12",
     "jobid": "65499172_0",
     "name": "fsparity",
     "nodes": "1",
@@ -931,7 +931,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:18:05",
+    "elapsed": "2:23:12",
     "jobid": "65499172_1",
     "name": "fsparity",
     "nodes": "1",
@@ -941,7 +941,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:51:47",
+    "elapsed": "9:56:54",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1792,5 +1792,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T06:02:54"
+ "updated": "2026-11-30T06:08:01"
 }

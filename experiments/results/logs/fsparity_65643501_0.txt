@@ -3,3 +3,67 @@ activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/d
 sca -> workdir_pretrain/t9_qweight_only/ckpt/model_step_5330.pt
 benchmarks: activitynet
 == [workdir/parity/sca_fsbb_activitynet] START 20:18:27  cfg=benchmark_eval/configs_fsbb/sca_activitynet.json  ckpt=workdir_pretrain/t9_qweight_only/ckpt/model_step_5330.pt  
+not have audios v_ay_YB-S4qR0
+not have audios v_nB0JECwGK0c
+not have audios v_feWO_gqAcGk
+not have audios v_fOuFF7dGPtI
+not have audios v_RxXBMgsu6uU
+not have audios v_cMuQUTKMc0k
+not have audios v_cXY-ONmtylc
+not have audios v_I5g6I-FOguQ
+100%|██████████| 303/303 [19:09<00:00, 15.06s/it]100%|██████████| 303/303 [19:09<00:00,  3.79s/it]
+100%|██████████| 303/303 [19:10<00:00, 15.34s/it]100%|██████████| 303/303 [19:10<00:00,  3.80s/it]
+100%|██████████| 303/303 [19:12<00:00, 15.34s/it]100%|██████████| 303/303 [19:12<00:00,  3.80s/it]
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+11/30/2026 20:38:38 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+[2026-11-30 20:39:14,419] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 811127 closing signal SIGTERM
+[2026-11-30 20:39:14,419] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 811128 closing signal SIGTERM
+[2026-11-30 20:39:14,419] torch.distributed.elastic.multiprocessing.api: [WARNING] Sending process 811130 closing signal SIGTERM
+[2026-11-30 20:39:17,264] torch.distributed.elastic.multiprocessing.api: [ERROR] failed (exitcode: -9) local_rank: 2 (pid: 811129) of binary: /leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/bin/python3
+Traceback (most recent call last):
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launch.py", line 196, in <module>
+    main()
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launch.py", line 192, in main
+    launch(args)
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launch.py", line 177, in launch
+    run(args)
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/run.py", line 797, in run
+    elastic_launch(
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 134, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=======================================================
+./benchmark_eval/run_eval.py FAILED
+-------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+-------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_20:39:14
+  host      : lrdn2982-net9-3.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : -9 (pid: 811129)
+  error_file: <N/A>
+  traceback : Signal 9 (SIGKILL) received by PID 811129
+=======================================================
+[2026-11-30T20:39:17.818] error: Detected 1 oom_kill event in StepId=65666608.0. Some of the step tasks have been OOM Killed.
+srun: error: lrdn2982: task 0: Out Of Memory
+Binary file workdir/parity/sca_fsbb_activitynet/run.log matches
+== [workdir/parity/sca_fsbb_activitynet] test clips replaced by the loader: 0
+== [workdir/parity/sca_fsbb_activitynet] FAILED rc=1
+  python3 scripts/summarize_parity.py
+EXIT=1 DONE 20:39:28

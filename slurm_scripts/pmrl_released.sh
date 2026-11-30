@@ -154,11 +154,14 @@ if [ -n "$DIRTY" ]; then
 fi
 echo "authors' code : $PM_ROOT @ $(git -C "$PM_ROOT" rev-parse --short HEAD 2>/dev/null || echo '?')"
 
+# ActivityNet test annotations without the clips too short for the sampled frames
+python3 scripts/make_activitynet_subsets.py || { echo "FATAL: cannot build the ActivityNet test subsets" >&2; exit 2; }
 CFG_REL="config/pmrl/finetune_cfg/repro_released_${BENCH}.json"
 python3 scripts/make_pmrl_config.py --pmrl_root "$PM_ROOT" --checkpoint "$PM_CKPT" \
   --bench "$BENCH" || exit 2
 
-OUT="workdir/pmrl_released/$BENCH"
+# a fresh directory: workdir/pmrl_released/ holds the pre-maintenance runs (Aug 2026)
+OUT="workdir/pmrl_eval/$BENCH"
 mkdir -p "$OUT"
 claim_outdir "$OUT" || exit 2
 echo "bench  : $BENCH"
@@ -166,13 +169,23 @@ echo "outdir : $OUT"
 echo "START=$(date +%T)"
 
 NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
-( cd "$PM_ROOT" && srun --chdir="$PM_ROOT" python3 -m torch.distributed.launch --nnodes 1 \
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
+# their run.py can hang at shutdown after printing the results: end it once they are logged
+exit_watch "$OUT/run.log" 'evaluation--.*ret_itm' 180 -- \
+  bash -c 'cd "$0" && exec "$@"' "$PM_ROOT" srun --chdir="$PM_ROOT" python3 -m torch.distributed.launch --nnodes 1 \
     --node_rank 0 --nproc_per_node 4 --master_port $((9700 + IDX)) \
     "$CODE_DIR/scripts/run_with_forkserver.py" ./run.py \
-    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT" 2>&1 ) \
-  | tee "$OUT/run.log" | { grep -v --line-buffered -E "$NOISE" || true; }
-rc=${PIPESTATUS[0]}
+    --config "$CFG_REL" --output_dir "$CODE_DIR/$OUT"
+rc=$?
+{ grep -v -E "$NOISE" "$OUT/run.log" || true; } | tail -40
 echo "EXIT=$rc DONE $(date +%T)"
+subst=$(grep -cE "returns wrong (image/video|audio)" "$OUT/run.log" 2>/dev/null)
+echo "[$BENCH] test clips replaced by the loader: ${subst:-0}"
+if [ "${subst:-0}" -gt 0 ]; then
+  echo "[$BENCH] FAILED: their loader replaced ${subst} test clip(s) by random ones" >&2
+  exit 3
+fi
 
 # utils/build_model.py loads with strict=False and only LOGS the mismatch, so a checkpoint that
 # does not fit the model produces numbers rather than an error. Read its own log back and

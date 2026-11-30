@@ -18,7 +18,7 @@ from extract_results import parse_log, r1_r10  # noqa: E402
 BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex', 'audiocaps')
 LABEL = {'msrvtt': 'MSR-VTT', 'didemo': 'DiDeMo', 'activitynet': 'ActivityNet',
          'vatex': 'VATEX', 'audiocaps': 'AudioCaps'}
-NAME = {'sca': 'SCALAR', 'gram': 'GRAM', 'hypergram': 'HyperGRAM', 'vast': 'VAST init',
+NAME = {'sca': 'SCALAR', 'gram': 'GRAM', 'hypergram': 'HyperGRAM', 'pmrl': 'PMRL', 'vast': 'VAST init',
         'barybind': 'BaryBind T-VA'}
 HG_REF = 'experiments/results/harvest/hypergram_authors.txt'    # committed 8-frame HyperGRAM row
 # metric family suffix -> direction prefix inside its dict
@@ -84,8 +84,8 @@ def main():
 
     rows = []
     for fs, fsname in (('fs8', '8 frames'), ('fsbb', 'BaryBind frames')):
-        for m in ('sca', 'gram', 'hypergram', 'vast', 'barybind'):
-            if m == 'vast' and fs == 'fsbb':
+        for m in ('sca', 'gram', 'hypergram', 'pmrl', 'vast', 'barybind'):
+            if m in ('vast', 'pmrl') and fs == 'fsbb':
                 continue
             vals = []
             for b in BENCHES:
@@ -93,6 +93,8 @@ def main():
                     p = os.path.join(par, 'barybind_%s_%s' % (fs, b))
                 elif m == 'hypergram':
                     p = os.path.join(hg, 'hgeval' if fs == 'fs8' else 'hgeval_fsbb', b)
+                elif m == 'pmrl':
+                    p = os.path.join(hg, 'pmrl_eval', b)
                 elif fs == 'fs8':
                     p = os.path.join(swp, 'own_%s_%s' % (m, b))
                 else:
@@ -100,8 +102,8 @@ def main():
                 vals.append(fmt(get(p, 'itm')))
             rows.append(('%s [%s]' % (NAME[m], fsname), vals))
     table('FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\n'
-          'SCALAR/GRAM/HyperGRAM/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\n'
-          'HyperGRAM and BaryBind keep their own recipes\' checkpoint selection on MSR-VTT test;\n'
+          'SCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\n'
+          'HyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes\' checkpoint selection;\n'
           'ActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\n'
           'are excluded for every method, benchmark_eval/activitynet_excluded/)', hdr, rows, lines)
 

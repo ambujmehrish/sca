@@ -41,7 +41,8 @@ ACCOUNT = "AIFAC_S07_041"           # default account: everything, training incl
 # at most EVAL_MAX_S, so a hung job cannot burn a day of a 6,000 h/month budget.
 EVAL_ACCOUNT = "IscrC_HYMISS"
 EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
-                "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh"}
+                "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh",
+                "pmrl_released.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600

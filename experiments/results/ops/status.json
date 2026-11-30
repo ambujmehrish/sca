@@ -77,7 +77,7 @@
  "cluster": {
   "counts": {
    "PENDING": 63,
-   "RUNNING": 6
+   "RUNNING": 4
   },
   "ended_24h": [
    {
@@ -421,6 +421,22 @@
     "end": "2026-11-30T20:51:25",
     "exit": "0:0",
     "jobid": "65643516_0",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:34:07",
+    "end": "2026-11-30T23:30:07",
+    "exit": "0:0",
+    "jobid": "65643516_1",
+    "name": "rrswap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:33:51",
+    "end": "2026-11-30T23:36:09",
+    "exit": "0:0",
+    "jobid": "65643516_2",
     "name": "rrswap",
     "state": "COMPLETED"
    },
@@ -1074,7 +1090,7 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T23:28:19",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -1084,7 +1100,7 @@
     "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-11-30T23:28:19",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -1129,7 +1145,7 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "2:12:27",
+    "elapsed": "2:22:55",
     "jobid": "65594172",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1139,7 +1155,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:12:27",
+    "elapsed": "2:22:55",
     "jobid": "65594177",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1149,7 +1165,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:42:19",
+    "elapsed": "16:52:47",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1159,7 +1175,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:42:19",
+    "elapsed": "16:52:47",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1167,26 +1183,6 @@
     "start": "2026-11-30T06:46:00",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "26:01",
-    "jobid": "65643516_2",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn1145",
-    "start": "2026-11-30T23:02:18",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "32:19",
-    "jobid": "65643516_1",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3081",
-    "start": "2026-11-30T22:56:00",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
    }
   ]
  },
@@ -2370,15 +2366,14 @@
    "waiting_for": null
   },
   "2026-11-30c-rrswap-swap-anet": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T23:38:41",
+   "finished": "2026-11-30T23:38:41",
    "invalid": null,
    "jobid": "65643516",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0         55.5         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5         52.4         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1           ok           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2           ok           ok           ok\n\n",
    "states": [
-    "COMPLETED",
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
@@ -2497,5 +2492,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T23:28:00"
+ "updated": "2026-11-30T23:38:41"
 }

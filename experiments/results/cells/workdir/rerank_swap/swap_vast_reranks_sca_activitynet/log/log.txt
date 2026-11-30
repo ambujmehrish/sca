@@ -191,3 +191,34 @@
 11/30/2026 23:03:21 - INFO - __main__ -   start running ret%tva validation...
 11/30/2026 23:09:25 - INFO - __main__ -   [SCORE] task=tva mode=volume over T+VA = 3-modal
 11/30/2026 23:27:40 - INFO - __main__ -   [EXT] reranking external candidates from /leonardo_work/AIFAC_S07_041/sca/workdir/rerank_swap/dumps/sca_activitynet/rerank_tva_step0.pt
+11/30/2026 23:35:47 - INFO - __main__ -   [EXT] own-candidates ITM T2D R@1 29.2 | external-candidates ITM T2D R@1 52.4
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_gramian_value========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'value': 0.926716685295105}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_forward========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'volume_T2D_r1': 8.2, 'volume_T2D_recall': '8.2/18.0/23.9', 'volume_T2D_ravg': 16.7}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_backard========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'forward_r1': 24.6, 'forward_recall': '24.6/45.8/57.1', 'forward_ravg': 42.5}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_itm_area========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'volume_ITM_T2D_r1': 29.2, 'volume_ITM_T2D_recall': '29.2/41.7/44.2', 'volume_ITM_T2D_ravg': 38.4, 'volume_ITM_D2T_r1': 47.3, 'volume_ITM_D2T_recall': '47.3/69.3/75.5', 'volume_ITM_D2T_ravg': 64.0}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_itm_ext========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'volume_ITM_T2D_r1': 52.4, 'volume_ITM_T2D_recall': '52.4/77.3/85.5', 'volume_ITM_T2D_ravg': 71.7}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_ext_candidates========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'volume_T2D_r1': 34.6, 'volume_T2D_recall': '34.6/63.1/75.0', 'volume_T2D_ravg': 57.6}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TV========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'forward_r1': 38.0, 'forward_recall': '38.0/67.4/79.1', 'forward_ravg': 61.5}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_VT========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'forward_r1': 25.9, 'forward_recall': '25.9/48.1/59.8', 'forward_ravg': 44.6}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TA========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'forward_r1': 2.7, 'forward_recall': '2.7/9.0/13.4', 'forward_ravg': 8.4}
+11/30/2026 23:35:51 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_AT========
+
+11/30/2026 23:35:51 - INFO - __main__ -   {'forward_r1': 3.0, 'forward_recall': '3.0/8.2/11.5', 'forward_ravg': 7.6}

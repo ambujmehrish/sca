@@ -43,12 +43,12 @@ SCALAR reranks SCALAR top-50                 54.4         50.8         55.7     
 GRAM reranks GRAM top-50                     52.5         50.8         56.3         90.0         32.2
 VAST init reranks VAST init top-50           48.0         39.5         29.2         88.6         32.7
 GRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0
-SCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7
-VAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0
+SCALAR reranks GRAM top-50                   54.0         50.0         55.5         90.7         35.7
+VAST init reranks SCALAR top-50              52.2         47.5         52.4         89.3         33.0
 
 SELF-CHECK: each swap run recomputes its own-candidate result
                                        MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
 GRAM own result reproduced                  ok           ok           ok           ok           ok
-SCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok
-VAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok
+SCALAR own result reproduced                ok   DRIFT -0.1           ok           ok           ok
+VAST init own result reproduced             ok   DRIFT +0.2           ok           ok           ok
 

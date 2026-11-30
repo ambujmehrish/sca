@@ -1,0 +1,17 @@
+{
+ "id": "2026-11-30-barybind-tva",
+ "what": "BaryBind released T-VA checkpoint by its own code, T-VA at 8 frames and BaryBind frames; rerun with the files their evaluation_tools lacks linked in",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

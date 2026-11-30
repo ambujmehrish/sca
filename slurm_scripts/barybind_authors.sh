@@ -64,7 +64,18 @@ link_dep() {
   [ -e "$dst" ] || ln -s "$src" "$dst" || { echo "FATAL: cannot link $1 into $BB_ROOT" >&2; return 1; }
   [ -e "$dst" ] || { echo "FATAL: $dst does not resolve" >&2; return 1; }
 }
-link_dep evaluation_tools || exit 2
+# their repo ships an incomplete evaluation_tools/ (no pycocoevalcap/tokenizer/ptbtokenizer.py):
+# link in only the files it lacks, from ours; theirs are never touched
+if [ -d "$BB_ROOT/evaluation_tools" ] && [ ! -L "$BB_ROOT/evaluation_tools" ]; then
+  ( cd "$CODE_DIR/evaluation_tools" && find . \( -name __pycache__ -o -name 'tmp*' \) -prune -o \( -type f -o -type l \) -print ) \
+    | while read -r rel; do
+        rel=${rel#./}; dst="$BB_ROOT/evaluation_tools/$rel"
+        [ -e "$dst" ] && continue
+        mkdir -p "$(dirname "$dst")" && ln -s "$CODE_DIR/evaluation_tools/$rel" "$dst" && echo "linked evaluation_tools/$rel (their copy lacks it)"
+      done
+else
+  link_dep evaluation_tools || exit 2
+fi
 # their repo commits pretrained_weights/ holding only a .gitignore ('*'): link our encoder
 # folders inside it (ignored by that .gitignore, so their checkout stays clean)
 if [ -d "$BB_ROOT/pretrained_weights" ] && [ ! -L "$BB_ROOT/pretrained_weights" ]; then
@@ -81,7 +92,7 @@ for f in clip/EVA01_CLIP_g_14_psz14_s11B.pt beats/BEATs_iter3_plus_AS2M.pt bert/
   [ -e "$BB_ROOT/pretrained_weights/$f" ] || { echo "FATAL: encoder weight $f missing under pretrained_weights" >&2; exit 2; }
 done
 export PYTHONPATH="$BB_ROOT${PYTHONPATH:+:$PYTHONPATH}"
-( cd "$BB_ROOT" && PYTHONDONTWRITEBYTECODE=1 python3 -c "import evaluation_tools; from model import model_registry; assert 'barybind' in model_registry" ) \
+( cd "$BB_ROOT" && PYTHONDONTWRITEBYTECODE=1 python3 -c "from evaluation.evaluation_mm import evaluate_mm; from model import model_registry; assert 'barybind' in model_registry" ) \
   || { echo "FATAL: BaryBind's model package does not import in this environment" >&2; exit 2; }
 
 # their checkout must be pristine apart from the links and their own run outputs

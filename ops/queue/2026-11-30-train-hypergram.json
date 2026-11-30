@@ -1,0 +1,12 @@
+{
+ "id": "2026-11-30-train-hypergram",
+ "what": "retrain HyperGRAM from its authors' code at their published recipe, their checkpoint selection, on our verified 150k annotation (same file SCALAR trains on)",
+ "script": "hypergram_authors.sh",
+ "sbatch": {
+  "array": "0"
+ },
+ "collect": true,
+ "env": {
+  "SCA_HG_ALLOW_ANNO": "1"
+ }
+}

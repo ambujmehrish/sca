@@ -27,7 +27,9 @@ if [ "$IDX" = 0 ]; then
     grep -n -E "random.choice|returns wrong|raise ValueError|return None" "$f" | head -20
   done
 fi
-python3 scripts/audit_video_reads.py --shard "$IDX" --nshards $N --workers "${SLURM_CPUS_PER_TASK:-4}"
+# AUDIT_BENCHES / AUDIT_OUT: rerun a subset into its own directory (default: all, workdir/audit_video_reads)
+python3 scripts/audit_video_reads.py --shard "$IDX" --nshards $N --workers "${SLURM_CPUS_PER_TASK:-4}" \
+  ${AUDIT_BENCHES:+--bench $AUDIT_BENCHES} ${AUDIT_OUT:+--out "$AUDIT_OUT"}
 rc=$?
 echo "EXIT=$rc DONE $(date +%T)"
 exit $rc

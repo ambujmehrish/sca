@@ -48,7 +48,7 @@ def clips(bench):
     ids = []
     for a in annos:
         k = next(k for k in ID_KEYS if k in a)
-        ids.append(str(a[k]).split('.')[0] if bench == 'audiocaps' else str(a[k]))
+        ids.append(str(a[k]))   # AudioCaps ids keep their dots: GOD8Bt5LfDE_100.000_110.000
     return expand(v['vision']), sorted(set(ids))
 
 

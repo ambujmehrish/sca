@@ -1,0 +1,9 @@
+{
+ "id": "2026-11-30-audit-frame-counts-audiocaps",
+ "what": "read-only: AudioCaps header frame count vs frames that decode (574 of 704 clips get random fill frames)",
+ "script": "audit_frame_counts.sh",
+ "env": {
+  "AUDIT_BENCH": "audiocaps"
+ },
+ "collect": true
+}

@@ -1,0 +1,7 @@
+{
+ "id": "2026-11-30-cancel-barybind-anet",
+ "what": "its ActivityNet-first run would time out like 65619011 before VATEX/AudioCaps; ActivityNet re-queued once the timeout log is read",
+ "requests": [
+  "2026-11-30c-barybind-anet"
+ ]
+}

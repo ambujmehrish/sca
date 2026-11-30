@@ -107,7 +107,12 @@ python3 scripts/make_parity_configs.py barybind --out "$CFG_DIR" ${BB_TASK:+--ta
 
 NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
 rc_all=0
-for bench in msrvtt didemo activitynet vatex audiocaps; do
+# BB_BENCHES: benchmarks to run, in this order (default all five)
+BENCHES="${BB_BENCHES:-msrvtt didemo activitynet vatex audiocaps}"
+for b in $BENCHES; do
+  case "$b" in msrvtt|didemo|activitynet|vatex|audiocaps) ;; *) echo "FATAL: unknown benchmark '$b' in BB_BENCHES" >&2; exit 2 ;; esac
+done
+for bench in $BENCHES; do
   cfg="$CFG_DIR/$FS/$bench.json"
   out="$CODE_DIR/workdir/parity/barybind_${FS}_${bench}"
   cell_is_done "$out" "$cfg" && { echo "== [barybind/$FS/$bench] already done, skip"; continue; }

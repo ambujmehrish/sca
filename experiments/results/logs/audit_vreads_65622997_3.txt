@@ -363,3 +363,41 @@ shard 3/4: 2013 clips -> /leonardo_work/AIFAC_S07_041/sca/scripts/../workdir/aud
 [swscaler @ 0x55a5eaae7680] Slice parameters 0, 375 are invalid
 [swscaler @ 0x55a5eaae7680] Slice parameters 0, 375 are invalid
   600/2013
+[h264 @ 0x5611e7c5bd00] mmco: unref short failure
+[h264 @ 0x5611e7c5bd00] mmco: unref short failure
+[h264 @ 0x5611e7b9d980] mmco: unref short failure
+[h264 @ 0x5611e7b9d980] mmco: unref short failure
+[h264 @ 0x5611e7b9d980] mmco: unref short failure
+[h264 @ 0x5650f0936480] mmco: unref short failure
+[h264 @ 0x5611e7b9d980] mmco: unref short failure
+[h264 @ 0x5650f0936480] mmco: unref short failure
+  800/2013
+  1000/2013
+[h264 @ 0x5650f0951900] mmco: unref short failure
+[h264 @ 0x5650f0951900] mmco: unref short failure
+[h264 @ 0x5598fa8ae7c0] mmco: unref short failure
+[h264 @ 0x5598fa8ae7c0] mmco: unref short failure
+[h264 @ 0x5650f094d240] mmco: unref short failure
+[h264 @ 0x5650f094d240] mmco: unref short failure
+[h264 @ 0x5598fa902200] mmco: unref short failure
+[h264 @ 0x5598fa902200] mmco: unref short failure
+[h264 @ 0x5598fa902200] mmco: unref short failure
+  1200/2013
+[h264 @ 0x5598fa902680] mmco: unref short failure
+[h264 @ 0x55a5eab69540] mmco: unref short failure
+[h264 @ 0x5611e7b8a980] mmco: unref short failure
+[h264 @ 0x55a5eab72cc0] mmco: unref short failure
+[h264 @ 0x55a5eab72cc0] mmco: unref short failure
+  1400/2013
+[h264 @ 0x5611e7b8a980] mmco: unref short failure
+[h264 @ 0x5611e7b8a980] mmco: unref short failure
+[h264 @ 0x5611e7c0dc80] mmco: unref short failure
+[h264 @ 0x5611e7c0dc80] mmco: unref short failure
+[h264 @ 0x5611e7c0dc80] mmco: unref short failure
+[h264 @ 0x5611e7c0dc80] mmco: unref short failure
+  1600/2013
+[h264 @ 0x5598fa84aec0] mmco: unref short failure
+[h264 @ 0x5598fa84aec0] mmco: unref short failure
+  1800/2013
+  2000/2013
+EXIT=0 DONE 15:28:54

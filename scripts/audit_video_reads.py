@@ -118,30 +118,30 @@ def run_shard(args):
 
 def merge(d, report=''):
     lines = []
-    _print = print
 
-    def print(*a):  # noqa: A001 - tee the table into the report file
-        _print(*a)
-        lines.append(' '.join(str(x) for x in a))
+    def out(*a):
+        text = ' '.join(str(x) for x in a)
+        print(text)
+        lines.append(text)
     rows = []
     for f in sorted(glob.glob(os.path.join(d, 'shard_*.tsv'))):
         rows += [l.rstrip('\n').split('\t') for l in open(f)]
     stat = {}
     for b, n, id_, s, *_ in rows:
         stat.setdefault((b, int(n)), {}).setdefault(s, []).append(id_)
-    print('test clips the loader does not read as-is (OpenCV first pass, training=False)\n')
-    print('%-12s %6s %7s %6s %6s %6s %7s' % ('benchmark', 'frames', 'clips', 'ok', 'fill', 'subst', 'absent'))
+    out('test clips the loader does not read as-is (OpenCV first pass, training=False)\n')
+    out('%-12s %6s %7s %6s %6s %6s %7s' % ('benchmark', 'frames', 'clips', 'ok', 'fill', 'subst', 'absent'))
     for b in BENCHES:
         for n in FRAMES[b]:
             s = stat.get((b, n), {})
             tot = sum(len(v) for v in s.values())
-            print('%-12s %6d %7d %6d %6d %6d %7d' % (b, n, tot, *(len(s.get(k, [])) for k in ('ok', 'fill', 'subst', 'absent'))))
-    print('\nclips that are not ok:')
+            out('%-12s %6d %7d %6d %6d %6d %7d' % (b, n, tot, *(len(s.get(k, [])) for k in ('ok', 'fill', 'subst', 'absent'))))
+    out('\nclips that are not ok:')
     for r in sorted(rows):
         if r[3] != 'ok':
-            print('  ' + '  '.join(r))
+            out('  ' + '  '.join(r))
     shards = len(glob.glob(os.path.join(d, 'shard_*.tsv')))
-    print('\nshards merged: %d' % shards)
+    out('\nshards merged: %d' % shards)
     if report:
         os.makedirs(os.path.dirname(report) or '.', exist_ok=True)
         open(report, 'w').write('\n'.join(lines) + '\n')

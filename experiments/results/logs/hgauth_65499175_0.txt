@@ -1,0 +1,11 @@
+evaluation_tools already present in /leonardo_work/AIFAC_S07_041/hypergram -> /leonardo_work/AIFAC_S07_041/sca/evaluation_tools
+pretrained_weights already present in /leonardo_work/AIFAC_S07_041/hypergram -> /leonardo_scratch/fast/AIFAC_S07_041/models/sca_pretrained_weights
+authors' code : /leonardo_work/AIFAC_S07_041/hypergram @ fd6e89b
+FATAL: they train on annotations150k_clean.json; we have only /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json.
+       Those are different subsets of VAST-150k -- each is the caption pool
+       restricted to the videos that side managed to download -- so swapping
+       one for the other silently makes the comparison unequal in the
+       training data.
+       Passing --allow_annotation_mismatch substitutes ours AFTER checking it
+       is the same file our SCA row trains on, which is the equality the
+       table actually needs. The substitution is recorded in the config.

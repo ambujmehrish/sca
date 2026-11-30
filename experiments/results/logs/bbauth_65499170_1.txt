@@ -1,0 +1,220 @@
+BaryBind code : /leonardo_work/AIFAC_S07_041/barybind @ f2e0554
+BaryBind ckpt : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt   task override: ret%tva
+== [barybind/fsbb/msrvtt] START 03:44:20  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/msrvtt.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+./run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_03:44:27
+  host      : lrdn3413.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1724543)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_03:44:27
+  host      : lrdn3413.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1724544)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_03:44:27
+  host      : lrdn3413.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1724545)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_03:44:27
+  host      : lrdn3413.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1724542)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn3413: task 0: Exited with exit code 1
+== [barybind/fsbb/msrvtt] missing keys: NO missing_keys LINE
+== [barybind/fsbb/msrvtt] FAILED rc=1 (no ret_itm_area block, or missing keys: NO missing_keys LINE)
+== [barybind/fsbb/didemo] START 03:44:35  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/didemo.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+./run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_03:44:42
+  host      : lrdn3413.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1724683)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_03:44:42
+  host      : lrdn3413.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1724684)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_03:44:42
+  host      : lrdn3413.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1724685)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_03:44:42
+  host      : lrdn3413.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1724682)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn3413: task 0: Exited with exit code 1
+== [barybind/fsbb/didemo] missing keys: NO missing_keys LINE
+== [barybind/fsbb/didemo] FAILED rc=1 (no ret_itm_area block, or missing keys: NO missing_keys LINE)
+== [barybind/fsbb/activitynet] START 03:44:50  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/activitynet.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+./run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_03:44:58
+  host      : lrdn3413.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1724828)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_03:44:58
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1724829)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_03:44:58
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1724830)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_03:44:58
+  host      : lrdn3413.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1724827)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn3413: task 0: Exited with exit code 1
+== [barybind/fsbb/activitynet] missing keys: NO missing_keys LINE
+== [barybind/fsbb/activitynet] FAILED rc=1 (no ret_itm_area block, or missing keys: NO missing_keys LINE)
+== [barybind/fsbb/vatex] START 03:45:05  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/vatex.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+./run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_03:45:12
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1724965)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_03:45:12
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1724966)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_03:45:12
+  host      : lrdn3413.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1724967)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_03:45:12
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1724964)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn3413: task 0: Exited with exit code 1
+== [barybind/fsbb/vatex] missing keys: NO missing_keys LINE
+== [barybind/fsbb/vatex] FAILED rc=1 (no ret_itm_area block, or missing keys: NO missing_keys LINE)
+== [barybind/fsbb/audiocaps] START 03:45:20  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fsbb/audiocaps.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+./run.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_03:45:28
+  host      : lrdn3413.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 1725106)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_03:45:28
+  host      : lrdn3413.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1725107)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_03:45:28
+  host      : lrdn3413-net10-3.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1725108)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_03:45:28
+  host      : lrdn3413.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1725105)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn3413: task 0: Exited with exit code 1
+== [barybind/fsbb/audiocaps] missing keys: NO missing_keys LINE
+== [barybind/fsbb/audiocaps] FAILED rc=1 (no ret_itm_area block, or missing keys: NO missing_keys LINE)
+
+  python3 scripts/summarize_parity.py
+EXIT=1 DONE 03:45:36

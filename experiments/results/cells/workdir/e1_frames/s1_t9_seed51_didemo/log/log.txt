@@ -129,3 +129,28 @@
 11/30/2026 04:36:16 - INFO - __main__ -   Create Dataset didemo_ret Success. Len 1003
 11/30/2026 04:36:17 - INFO - __main__ -   evaluate on ret%tva--didemo_ret task
 11/30/2026 04:36:17 - INFO - __main__ -   start running ret%tva validation...
+11/30/2026 04:38:38 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_gramian_value========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'value': 0.48289787769317627}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_area_forward========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'volume_T2D_r1': 34.4, 'volume_T2D_recall': '34.4/61.0/70.5', 'volume_T2D_ravg': 55.3}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_area_backard========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'forward_r1': 19.3, 'forward_recall': '19.3/38.7/47.1', 'forward_ravg': 35.0}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_itm_area========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'volume_ITM_T2D_r1': 50.6, 'volume_ITM_T2D_recall': '50.6/71.6/78.9', 'volume_ITM_T2D_ravg': 67.0, 'volume_ITM_D2T_r1': 46.3, 'volume_ITM_D2T_recall': '46.3/64.6/68.0', 'volume_ITM_D2T_ravg': 59.6}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_TV========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'forward_r1': 35.1, 'forward_recall': '35.1/61.7/69.7', 'forward_ravg': 55.5}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_VT========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'forward_r1': 20.6, 'forward_recall': '20.6/40.5/49.2', 'forward_ravg': 36.8}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_TA========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'forward_r1': 3.9, 'forward_recall': '3.9/10.1/15.6', 'forward_ravg': 9.8}
+11/30/2026 04:42:04 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_AT========
+
+11/30/2026 04:42:04 - INFO - __main__ -   {'forward_r1': 4.6, 'forward_recall': '4.6/13.1/19.5', 'forward_ravg': 12.4}

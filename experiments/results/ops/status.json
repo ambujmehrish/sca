@@ -76,8 +76,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 65,
-   "RUNNING": 4
+   "PENDING": 63,
+   "RUNNING": 6
   },
   "ended_24h": [
    {
@@ -471,6 +471,22 @@
     "jobid": "65660040",
     "name": "audit_fcount",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:08:45",
+    "end": "2026-11-30T23:21:57",
+    "exit": "1:0",
+    "jobid": "65660041_0",
+    "name": "bbauth",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:10:00",
+    "end": "2026-11-30T23:23:53",
+    "exit": "1:0",
+    "jobid": "65660041_1",
+    "name": "bbauth",
+    "state": "FAILED"
    },
    {
     "elapsed": "00:05:23",
@@ -1054,31 +1070,11 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "65643516_[1-2]",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65660041_[0-1]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "65684292_[0-4]",
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-30T23:28:19",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -1088,7 +1084,7 @@
     "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-11-30T23:28:19",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -1133,7 +1129,7 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "1:21:23",
+    "elapsed": "2:12:27",
     "jobid": "65594172",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1143,7 +1139,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:21:23",
+    "elapsed": "2:12:27",
     "jobid": "65594177",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -1153,7 +1149,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "15:51:15",
+    "elapsed": "16:42:19",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1163,7 +1159,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "15:51:15",
+    "elapsed": "16:42:19",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -1171,6 +1167,26 @@
     "start": "2026-11-30T06:46:00",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "26:01",
+    "jobid": "65643516_2",
+    "name": "rrswap",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn1145",
+    "start": "2026-11-30T23:02:18",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "32:19",
+    "jobid": "65643516_1",
+    "name": "rrswap",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3081",
+    "start": "2026-11-30T22:56:00",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
    }
   ]
  },
@@ -2362,21 +2378,21 @@
    "post_output_tail": "",
    "states": [
     "COMPLETED",
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T17:36:18",
    "waiting_for": null
   },
   "2026-11-30d-barybind-vatex-audiocaps": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T23:28:00",
+   "finished": "2026-11-30T23:28:00",
    "invalid": null,
    "jobid": "65660041",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0      MISSING         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5      MISSING         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1      MISSING           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2      MISSING           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T19:36:45",
@@ -2481,5 +2497,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-11-30T22:37:13"
+ "updated": "2026-11-30T23:28:00"
 }

@@ -9,11 +9,11 @@ GRAM [8 frames]                           52.5         50.8         56.3        
 HyperGRAM [8 frames]                   MISSING      MISSING      MISSING      MISSING      MISSING
 PMRL [8 frames]                        MISSING      MISSING      MISSING      MISSING      MISSING
 VAST init [8 frames]                      48.0         39.5         29.2         88.6         32.7
-BaryBind T-VA [8 frames]                  51.3         48.4      MISSING      MISSING      MISSING
+BaryBind T-VA [8 frames]                  51.3         48.4      MISSING         89.1      MISSING
 SCALAR [BaryBind frames]                  54.4         53.2      MISSING         91.2         35.5
 GRAM [BaryBind frames]                    52.5         53.4      MISSING         90.7         32.2
 HyperGRAM [BaryBind frames]            MISSING      MISSING      MISSING      MISSING      MISSING
-BaryBind T-VA [BaryBind frames]           51.3         52.0      MISSING      MISSING      MISSING
+BaryBind T-VA [BaryBind frames]           51.3         52.0      MISSING         89.6      MISSING
 
 HyperGRAM reproduction at 8 frames: committed -> retrained
                         MSR-VTT              DiDeMo         ActivityNet               VATEX           AudioCaps
@@ -25,14 +25,14 @@ BaryBind: released checkpoint, selected by its authors on the MSR-VTT test set)
 SCALAR T-VA             51.9        89.3        90.7
 GRAM T-VA               53.2        88.6        90.0
 HyperGRAM T-VA       MISSING     MISSING     MISSING
-BaryBind T-VA           51.3     MISSING     MISSING
+BaryBind T-VA           51.3        89.1        89.6
 
 DIAGNOSTIC ONLY, not a result (final results are the two-stage tables): stage-1 R@1 and candidate recall@50 at 8 frames
                              MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
 SCALAR stage-1                  44.6         34.3         34.6         81.7         26.6
 GRAM stage-1                    38.7         28.2         31.0         75.6         22.9
 VAST init stage-1               23.1         12.9          8.2         51.0          5.3
-BaryBind T-VA stage-1           35.0         21.7      MISSING      MISSING      MISSING
+BaryBind T-VA stage-1           35.0         21.7      MISSING         70.8      MISSING
 SCALAR recall@50                92.6         84.3         94.2         99.8         90.9
 GRAM recall@50                  90.2         80.7         93.4        100.0         87.5
 VAST init recall@50             75.3         60.9         45.8         96.3         55.8

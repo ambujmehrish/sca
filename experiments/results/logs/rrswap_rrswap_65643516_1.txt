@@ -1,0 +1,6 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+sca -> workdir_pretrain/t9_qweight_only/ckpt/model_step_5330.pt
+PHASE=swap  reranker=sca  candidates=gram
+benchmarks: activitynet
+== [workdir/rerank_swap/swap_sca_reranks_gram_activitynet] START 22:56:06  cfg=benchmark_eval/configs_qweight/sca_activitynet.json  ckpt=workdir_pretrain/t9_qweight_only/ckpt/model_step_5330.pt  SCA_EXTERNAL_CANDIDATES=/leonardo_work/AIFAC_S07_041/sca/workdir/rerank_swap/dumps/gram_activitynet/rerank_tva_step0.pt

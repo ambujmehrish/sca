@@ -1,0 +1,97 @@
+BaryBind code : /leonardo_work/AIFAC_S07_041/barybind @ f2e0554
+BaryBind ckpt : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt   task override: ret%tva
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+== [barybind/fs8/vatex] START 23:13:27  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fs8/vatex.json
+[exit_watch] results logged; allowing 180s to exit
+[exit_watch] still running 180s after the results: ending it
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/barybind/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/barybind/utils/distributed.py:77: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(enc_size+enc_byte)
+  0%|          | 0/108 [00:00<?, ?it/s]  1%|          | 1/108 [00:00<00:52,  2.04it/s]  2%|▏         | 2/108 [00:00<00:27,  3.81it/s]  3%|▎         | 3/108 [00:00<00:24,  4.23it/s]  4%|▎         | 4/108 [00:01<00:32,  3.22it/s]  6%|▌         | 6/108 [00:01<00:20,  4.89it/s]  7%|▋         | 8/108 [00:01<00:17,  5.73it/s] 10%|█         | 11/108 [00:01<00:10,  8.92it/s] 12%|█▏        | 13/108 [00:03<00:38,  2.48it/s] 14%|█▍        | 15/108 [00:04<00:33,  2.74it/s] 15%|█▍        | 16/108 [00:04<00:34,  2.66it/s] 16%|█▌        | 17/108 [00:05<00:29,  3.11it/s] 17%|█▋        | 18/108 [00:05<00:25,  3.57it/s] 18%|█▊        | 19/108 [00:05<00:25,  3.50it/s] 19%|█▊        | 20/108 [00:06<00:40,  2.16it/s] 19%|█▉        | 21/108 [00:06<00:32,  2.69it/s] 20%|██        | 22/108 [00:06<00:29,  2.95it/s] 21%|██▏       | 23/108 [00:07<00:31,  2.69it/s] 22%|██▏       | 24/108 [00:07<00:24,  3.39it/s] 23%|██▎       | 25/108 [00:07<00:19,  4.18it/s] 25%|██▌       | 27/108 [00:07<00:13,  5.94it/s] 26%|██▌       | 28/108 [00:08<00:17,  4.65it/s] 27%|██▋       | 29/108 [00:08<00:28,  2.78it/s] 29%|██▊       | 31/108 [00:09<00:24,  3.13it/s] 31%|███       | 33/108 [00:09<00:17,  4.34it/s] 31%|███▏      | 34/108 [00:10<00:22,  3.33it/s] 33%|███▎      | 36/108 [00:10<00:15,  4.61it/s] 34%|███▍      | 37/108 [00:10<00:17,  4.05it/s] 36%|███▌      | 39/108 [00:10<00:12,  5.38it/s] 38%|███▊      | 41/108 [00:10<00:09,  6.80it/s] 39%|███▉      | 42/108 [00:11<00:10,  6.30it/s] 41%|████      | 44/108 [00:11<00:09,  6.43it/s] 43%|████▎     | 46/108 [00:11<00:08,  7.16it/s] 44%|████▎     | 47/108 [00:11<00:10,  5.59it/s] 44%|████▍     | 48/108 [00:12<00:15,  3.94it/s] 46%|████▋     | 50/108 [00:12<00:13,  4.15it/s] 47%|████▋     | 51/108 [00:13<00:23,  2.44it/s] 49%|████▉     | 53/108 [00:14<00:17,  3.23it/s] 52%|█████▏    | 56/108 [00:14<00:10,  4.97it/s] 53%|█████▎    | 57/108 [00:14<00:10,  4.69it/s] 54%|█████▎    | 58/108 [00:15<00:12,  4.06it/s] 55%|█████▍    | 59/108 [00:15<00:11,  4.34it/s] 56%|█████▌    | 60/108 [00:15<00:13,  3.44it/s] 57%|█████▋    | 62/108 [00:16<00:12,  3.65it/s] 58%|█████▊    | 63/108 [00:16<00:11,  3.90it/s] 59%|█████▉    | 64/108 [00:16<00:11,  3.94it/s] 60%|██████    | 65/108 [00:16<00:09,  4.59it/s] 61%|██████    | 66/108 [00:16<00:08,  5.14it/s] 62%|██████▏   | 67/108 [00:17<00:07,  5.32it/s] 63%|██████▎   | 68/108 [00:17<00:12,  3.29it/s] 64%|██████▍   | 69/108 [00:17<00:10,  3.63it/s] 65%|██████▍   | 70/108 [00:18<00:09,  3.83it/s] 66%|██████▌   | 71/108 [00:18<00:08,  4.24it/s] 67%|██████▋   | 72/108 [00:18<00:09,  3.85it/s] 68%|██████▊   | 73/108 [00:18<00:08,  3.95it/s] 69%|██████▉   | 75/108 [00:18<00:05,  5.98it/s] 70%|███████   | 76/108 [00:19<00:06,  5.11it/s] 71%|███████▏  | 77/108 [00:19<00:05,  5.55it/s] 72%|███████▏  | 78/108 [00:20<00:15,  1.89it/s] 73%|███████▎  | 79/108 [00:20<00:11,  2.42it/s] 74%|███████▍  | 80/108 [00:21<00:09,  3.02it/s] 75%|███████▌  | 81/108 [00:21<00:07,  3.39it/s] 77%|███████▋  | 83/108 [00:22<00:08,  2.90it/s] 78%|███████▊  | 84/108 [00:22<00:09,  2.52it/s] 79%|███████▊  | 85/108 [00:23<00:12,  1.85it/s] 80%|███████▉  | 86/108 [00:23<00:10,  2.14it/s] 81%|████████  | 87/108 [00:24<00:09,  2.14it/s] 82%|████████▏ | 89/108 [00:24<00:06,  3.13it/s] 83%|████████▎ | 90/108 [00:24<00:05,  3.22it/s] 85%|████████▌ | 92/108 [00:25<00:03,  4.38it/s] 86%|████████▌ | 93/108 [00:25<00:04,  3.52it/s] 87%|████████▋ | 94/108 [00:26<00:05,  2.71it/s] 88%|████████▊ | 95/108 [00:26<00:04,  2.62it/s] 89%|████████▉ | 96/108 [00:26<00:04,  2.69it/s] 91%|█████████ | 98/108 [00:27<00:03,  3.18it/s] 92%|█████████▏| 99/108 [00:27<00:02,  3.26it/s] 94%|█████████▎| 101/108 [00:28<00:01,  3.88it/s] 94%|█████████▍| 102/108 [00:28<00:01,  4.44it/s] 96%|█████████▋| 104/108 [00:28<00:00,  4.50it/s] 98%|█████████▊| 106/108 [00:28<00:00,  5.37it/s]100%|██████████| 108/108 [00:29<00:00,  5.56it/s]100%|██████████| 108/108 [00:29<00:00,  3.69it/s]
+  0%|          | 0/108 [00:00<?, ?it/s]  1%|          | 1/108 [00:00<00:30,  3.46it/s]  2%|▏         | 2/108 [00:00<00:30,  3.46it/s]  3%|▎         | 3/108 [00:00<00:30,  3.46it/s]  4%|▎         | 4/108 [00:01<00:30,  3.46it/s]  5%|▍         | 5/108 [00:01<00:29,  3.47it/s]  6%|▌         | 6/108 [00:01<00:29,  3.47it/s]  6%|▋         | 7/108 [00:02<00:29,  3.47it/s]  7%|▋         | 8/108 [00:02<00:28,  3.47it/s]  8%|▊         | 9/108 [00:02<00:28,  3.47it/s]  9%|▉         | 10/108 [00:02<00:28,  3.47it/s] 10%|█         | 11/108 [00:03<00:27,  3.47it/s] 11%|█         | 12/108 [00:03<00:27,  3.47it/s] 12%|█▏        | 13/108 [00:03<00:27,  3.47it/s] 13%|█▎        | 14/108 [00:04<00:27,  3.47it/s] 14%|█▍        | 15/108 [00:04<00:26,  3.47it/s] 15%|█▍        | 16/108 [00:04<00:26,  3.47it/s] 16%|█▌        | 17/108 [00:04<00:26,  3.47it/s] 17%|█▋        | 18/108 [00:05<00:25,  3.47it/s] 18%|█▊        | 19/108 [00:05<00:25,  3.47it/s] 19%|█▊        | 20/108 [00:05<00:25,  3.47it/s] 19%|█▉        | 21/108 [00:06<00:25,  3.47it/s] 20%|██        | 22/108 [00:06<00:24,  3.47it/s] 21%|██▏       | 23/108 [00:06<00:24,  3.47it/s] 22%|██▏       | 24/108 [00:06<00:24,  3.47it/s] 23%|██▎       | 25/108 [00:07<00:23,  3.47it/s] 24%|██▍       | 26/108 [00:07<00:23,  3.47it/s] 25%|██▌       | 27/108 [00:07<00:23,  3.47it/s] 26%|██▌       | 28/108 [00:08<00:23,  3.47it/s] 27%|██▋       | 29/108 [00:08<00:22,  3.47it/s] 28%|██▊       | 30/108 [00:08<00:22,  3.47it/s] 29%|██▊       | 31/108 [00:08<00:22,  3.47it/s] 30%|██▉       | 32/108 [00:09<00:21,  3.47it/s] 31%|███       | 33/108 [00:09<00:21,  3.47it/s] 31%|███▏      | 34/108 [00:09<00:21,  3.47it/s] 32%|███▏      | 35/108 [00:10<00:21,  3.47it/s] 33%|███▎      | 36/108 [00:10<00:20,  3.47it/s] 34%|███▍      | 37/108 [00:10<00:20,  3.47it/s] 35%|███▌      | 38/108 [00:10<00:20,  3.47it/s] 36%|███▌      | 39/108 [00:11<00:19,  3.47it/s] 37%|███▋      | 40/108 [00:11<00:19,  3.47it/s] 38%|███▊      | 41/108 [00:11<00:19,  3.47it/s] 39%|███▉      | 42/108 [00:12<00:19,  3.47it/s] 40%|███▉      | 43/108 [00:12<00:18,  3.47it/s] 41%|████      | 44/108 [00:12<00:18,  3.47it/s] 42%|████▏     | 45/108 [00:12<00:18,  3.47it/s] 43%|████▎     | 46/108 [00:13<00:17,  3.47it/s] 44%|████▎     | 47/108 [00:13<00:17,  3.47it/s] 44%|████▍     | 48/108 [00:13<00:17,  3.47it/s] 45%|████▌     | 49/108 [00:14<00:17,  3.47it/s] 46%|████▋     | 50/108 [00:14<00:16,  3.47it/s] 47%|████▋     | 51/108 [00:14<00:16,  3.47it/s] 48%|████▊     | 52/108 [00:15<00:16,  3.47it/s] 49%|████▉     | 53/108 [00:15<00:15,  3.47it/s] 50%|█████     | 54/108 [00:15<00:15,  3.47it/s] 51%|█████     | 55/108 [00:15<00:15,  3.47it/s] 52%|█████▏    | 56/108 [00:16<00:15,  3.47it/s] 53%|█████▎    | 57/108 [00:16<00:14,  3.47it/s] 54%|█████▎    | 58/108 [00:16<00:14,  3.47it/s] 55%|█████▍    | 59/108 [00:17<00:14,  3.47it/s] 56%|█████▌    | 60/108 [00:17<00:13,  3.47it/s] 56%|█████▋    | 61/108 [00:17<00:13,  3.47it/s] 57%|█████▋    | 62/108 [00:17<00:13,  3.47it/s] 58%|█████▊    | 63/108 [00:18<00:12,  3.47it/s] 59%|█████▉    | 64/108 [00:18<00:12,  3.47it/s] 60%|██████    | 65/108 [00:18<00:12,  3.47it/s] 61%|██████    | 66/108 [00:19<00:12,  3.47it/s] 62%|██████▏   | 67/108 [00:19<00:11,  3.47it/s] 63%|██████▎   | 68/108 [00:19<00:11,  3.47it/s] 64%|██████▍   | 69/108 [00:19<00:11,  3.47it/s] 65%|██████▍   | 70/108 [00:20<00:10,  3.47it/s] 66%|██████▌   | 71/108 [00:20<00:10,  3.47it/s] 67%|██████▋   | 72/108 [00:20<00:10,  3.47it/s] 68%|██████▊   | 73/108 [00:21<00:10,  3.47it/s] 69%|██████▊   | 74/108 [00:21<00:09,  3.47it/s] 69%|██████▉   | 75/108 [00:21<00:09,  3.47it/s] 70%|███████   | 76/108 [00:21<00:09,  3.47it/s] 71%|███████▏  | 77/108 [00:22<00:08,  3.47it/s] 72%|███████▏  | 78/108 [00:22<00:08,  3.47it/s] 73%|███████▎  | 79/108 [00:22<00:08,  3.47it/s] 74%|███████▍  | 80/108 [00:23<00:08,  3.47it/s] 75%|███████▌  | 81/108 [00:23<00:07,  3.47it/s] 76%|███████▌  | 82/108 [00:23<00:07,  3.47it/s] 77%|███████▋  | 83/108 [00:23<00:07,  3.47it/s] 78%|███████▊  | 84/108 [00:24<00:06,  3.47it/s] 79%|███████▊  | 85/108 [00:24<00:06,  3.47it/s] 80%|███████▉  | 86/108 [00:24<00:06,  3.47it/s] 81%|████████  | 87/108 [00:25<00:06,  3.47it/s] 81%|████████▏ | 88/108 [00:25<00:05,  3.47it/s] 82%|████████▏ | 89/108 [00:25<00:05,  3.47it/s] 83%|████████▎ | 90/108 [00:25<00:05,  3.47it/s] 84%|████████▍ | 91/108 [00:26<00:04,  3.47it/s] 85%|████████▌ | 92/108 [00:26<00:04,  3.47it/s] 86%|████████▌ | 93/108 [00:26<00:04,  3.47it/s] 87%|████████▋ | 94/108 [00:27<00:04,  3.47it/s] 88%|████████▊ | 95/108 [00:27<00:03,  3.47it/s] 89%|████████▉ | 96/108 [00:27<00:03,  3.47it/s] 90%|████████▉ | 97/108 [00:27<00:03,  3.47it/s] 91%|█████████ | 98/108 [00:28<00:02,  3.47it/s] 92%|█████████▏| 99/108 [00:28<00:02,  3.47it/s] 93%|█████████▎| 100/108 [00:28<00:02,  3.47it/s] 94%|█████████▎| 101/108 [00:29<00:02,  3.47it/s] 94%|█████████▍| 102/108 [00:29<00:01,  3.47it/s] 95%|█████████▌| 103/108 [00:29<00:01,  3.47it/s] 96%|█████████▋| 104/108 [00:29<00:01,  3.47it/s] 97%|█████████▋| 105/108 [00:30<00:00,  3.47it/s] 98%|█████████▊| 106/108 [00:30<00:00,  3.47it/s] 99%|█████████▉| 107/108 [00:30<00:00,  3.47it/s]100%|██████████| 108/108 [00:31<00:00,  3.47it/s]100%|██████████| 108/108 [00:31<00:00,  3.47it/s]
+Saved retrieval results JSON to ./results/retrieval_results_step_0.json
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_volume_value========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'value': 0.8293480277061462}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_area_forward========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'volume_T2D_r1': 70.8, 'volume_T2D_recall': '70.8/93.0/96.5', 'volume_T2D_ravg': 86.8}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_area_backard========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'forward_r1': 70.5, 'forward_recall': '70.5/94.2/96.3', 'forward_ravg': 87.0}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_itm_area========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'volume_ITM_T2D_r1': 89.1, 'volume_ITM_T2D_recall': '89.1/99.1/99.5', 'volume_ITM_T2D_ravg': 95.9, 'volume_ITM_D2T_r1': 86.5, 'volume_ITM_D2T_recall': '86.5/97.7/98.6', 'volume_ITM_D2T_ravg': 94.3}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_TV========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'forward_r1': 78.0, 'forward_recall': '78.0/97.2/98.8', 'forward_ravg': 91.3}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_VT========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'forward_r1': 70.1, 'forward_recall': '70.1/93.3/95.6', 'forward_ravg': 86.3}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_TA========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'forward_r1': 17.6, 'forward_recall': '17.6/41.1/51.7', 'forward_ravg': 36.8}
+11/30/2026 23:17:32 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_AT========
+
+11/30/2026 23:17:32 - INFO - __main__ -   {'forward_r1': 12.8, 'forward_recall': '12.8/34.6/48.3', 'forward_ravg': 31.9}
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261130_231335-scimdir9[0m
+[1;34mwandb[0m: Find logs at: [1;35m../../../leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261130_231335-scimdir9/logs[0m
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 182 seconds for job step to finish.
+[2026-11-30T23:20:43.766] error: *** STEP 65691573.0 ON lrdn2985 CANCELLED AT 2026-11-30T23:20:43 DUE to SIGNAL Killed ***
+srun: error: lrdn2985: task 0: Killed
+== [barybind/fs8/vatex] missing keys: 0 []
+== [barybind/fs8/vatex] test clips replaced by the loader: 0
+== [barybind/fs8/vatex] OK 23:21:12
+== [barybind/fs8/audiocaps] START 23:21:12  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fs8/audiocaps.json
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/leonardo_work/AIFAC_S07_041/sca/scripts/run_with_forkserver.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-30_23:21:44
+  host      : lrdn2985.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 433402)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-30_23:21:44
+  host      : lrdn2985-net9-3.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 433403)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-30_23:21:44
+  host      : lrdn2985.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 433404)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-30_23:21:44
+  host      : lrdn2985-net9-3.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 433401)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn2985: task 0: Exited with exit code 1
+== [barybind/fs8/audiocaps] missing keys: 0 []
+== [barybind/fs8/audiocaps] test clips replaced by the loader: 0
+== [barybind/fs8/audiocaps] FAILED rc=1 (no ret_itm_area block, or missing keys: 0 [])
+
+  python3 scripts/summarize_parity.py
+EXIT=1 DONE 23:21:57

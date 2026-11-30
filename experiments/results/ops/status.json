@@ -44,7 +44,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 40,
+   "PENDING": 46,
    "RUNNING": 8
   },
   "ended_24h": [
@@ -305,14 +305,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "1-00:03:12",
-    "end": "2026-11-29T08:46:40",
-    "exit": "0:0",
-    "jobid": "65246936",
-    "name": "fact-stage-a",
-    "state": "TIMEOUT"
-   },
-   {
     "elapsed": "1-00:03:08",
     "end": "2026-11-30T03:02:34",
     "exit": "0:0",
@@ -487,9 +479,37 @@
     "jobid": "65499176_1",
     "name": "tvaparity",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:17",
+    "end": "2026-11-30T09:09:58",
+    "exit": "1:0",
+    "jobid": "65591525_0",
+    "name": "bbauth",
+    "state": "FAILED"
    }
   ],
   "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "65591525_1",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-11-30T09:34:47",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65591528_[0]",
+    "name": "hgauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-11-30T09:28:13",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
    {
     "elapsed": "0:00",
     "jobid": "65246968",
@@ -609,6 +629,46 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65591536_[3]",
+    "name": "hgeval",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65591534_[0,3]",
+    "name": "hgeval",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65591532_[0-4]",
+    "name": "hgeval",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65591530_[0-4]",
+    "name": "hgeval",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -891,7 +951,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:24:24",
+    "elapsed": "5:25:22",
     "jobid": "65499172_0",
     "name": "fsparity",
     "nodes": "1",
@@ -901,7 +961,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:24:24",
+    "elapsed": "5:25:22",
     "jobid": "65499172_1",
     "name": "fsparity",
     "nodes": "1",
@@ -911,7 +971,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "11:58:06",
+    "elapsed": "12:59:04",
     "jobid": "65246938",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -921,7 +981,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:23:14",
+    "elapsed": "2:24:12",
     "jobid": "65336229",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -931,7 +991,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:23:14",
+    "elapsed": "2:24:12",
     "jobid": "65336251",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -941,7 +1001,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:01:40",
+    "elapsed": "2:02:38",
     "jobid": "65499174_0",
     "name": "rrswap",
     "nodes": "1",
@@ -951,7 +1011,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:01:40",
+    "elapsed": "2:02:38",
     "jobid": "65499174_1",
     "name": "rrswap",
     "nodes": "1",
@@ -961,7 +1021,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:01:40",
+    "elapsed": "2:02:38",
     "jobid": "65499174_2",
     "name": "rrswap",
     "nodes": "1",
@@ -1038,7 +1098,13 @@
   "2026-11-29b-rrswap-dump",
   "2026-11-29b-rrswap-swap",
   "2026-11-29b-train-hypergram",
-  "2026-11-29b-tva-parity"
+  "2026-11-29b-tva-parity",
+  "2026-11-30-barybind-tva",
+  "2026-11-30-hgeval-e1",
+  "2026-11-30-hgeval-fsbb",
+  "2026-11-30-hgeval-tva-fs8",
+  "2026-11-30-hgeval-tva-fsbb",
+  "2026-11-30-train-hypergram"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1810,7 +1876,92 @@
    "submit_error": null,
    "submitted": "2026-11-29T13:55:56",
    "waiting_for": null
+  },
+  "2026-11-30-barybind-tva": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591525",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "FAILED",
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
+  },
+  "2026-11-30-hgeval-e1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591530",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
+  },
+  "2026-11-30-hgeval-fsbb": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591532",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
+  },
+  "2026-11-30-hgeval-tva-fs8": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591534",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
+  },
+  "2026-11-30-hgeval-tva-fsbb": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591536",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
+  },
+  "2026-11-30-train-hypergram": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65591528",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-11-30T09:04:59",
+   "waiting_for": null
   }
  },
- "updated": "2026-11-30T08:09:13"
+ "updated": "2026-11-30T09:10:10"
 }

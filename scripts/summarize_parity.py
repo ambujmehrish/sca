@@ -101,7 +101,9 @@ def main():
             rows.append(('%s [%s]' % (NAME[m], fsname), vals))
     table('FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\n'
           'SCALAR/GRAM/HyperGRAM/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\n'
-          'HyperGRAM and BaryBind keep their own recipes\' checkpoint selection on MSR-VTT test)', hdr, rows, lines)
+          'HyperGRAM and BaryBind keep their own recipes\' checkpoint selection on MSR-VTT test;\n'
+          'ActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\n'
+          'are excluded for every method, benchmark_eval/activitynet_excluded/)', hdr, rows, lines)
 
     # HyperGRAM retrained with its authors' code: against the committed 8-frame row
     ref = {}

@@ -109,6 +109,8 @@ esac
 [ -f "$(printf "$TEMPLATE" "$BENCH")" ] || {
   echo "FATAL: no $HG_EVAL_SET config for $BENCH ($(printf "$TEMPLATE" "$BENCH"))" >&2; exit 2; }
 
+# ActivityNet test annotations without the clips too short for the sampled frames
+python3 scripts/make_activitynet_subsets.py || { echo "FATAL: cannot build the ActivityNet test subsets" >&2; exit 2; }
 CFG_REL="configs/pretrain/hgeval${SUFFIX}_${BENCH}.json"
 python3 scripts/make_hypergram_eval_config.py --hypergram_root "$HG_ROOT" \
   --checkpoint "$HG_CKPT" --bench "$BENCH" --our_eval "$TEMPLATE" --out "$CFG_REL" || exit 2
@@ -134,5 +136,11 @@ echo "EXIT=$rc DONE $(date +%T)"
 if [ $rc -ne 0 ]; then
   echo "[$BENCH] their run.py exited $rc -- the real error is above this line." >&2
   exit $rc
+fi
+subst=$(grep -cE "returns wrong (image/video|audio)" "$OUT/run.log" 2>/dev/null)
+echo "[$BENCH] test clips replaced by the loader: ${subst:-0}"
+if [ "${subst:-0}" -gt 0 ]; then
+  echo "[$BENCH] FAILED: their loader replaced ${subst} test clip(s) by random ones" >&2
+  exit 3
 fi
 python3 scripts/parse_authors_eval.py "$OUT/run.log"

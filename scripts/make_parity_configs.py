@@ -10,7 +10,8 @@ Frame sets:
     fsbb  BaryBind's test frames: MSR-VTT 8, DiDeMo 32, ActivityNet 32, VATEX 16, AudioCaps 8
 
 Only the val frame count (and the batch size, scaled so memory stays flat) differs between
-frame sets. The train entry, which only sizes the frame position embedding, stays at 8 frames
+frame sets, plus ActivityNet's test annotation, which excludes the clips too short for that
+frame count (benchmark_eval/activitynet_excluded/). The train entry, which only sizes the frame position embedding, stays at 8 frames
 as in BaryBind's own DiDeMo config; the embedding is nearest-interpolated at test time.
 """
 import argparse
@@ -42,7 +43,24 @@ def with_frames(entry, frames):
                          % (e.get('name'), e.get('vision_sample_num'), BASE_FRAMES))
     e['vision_sample_num'] = frames
     e['batch_size'] = max(1, e['batch_size'] * BASE_FRAMES // frames)
+    e['txt'] = test_annotation(e['txt'], frames)
     return e
+
+
+# ActivityNet test clips with fewer stored frames (3 fps) than are sampled would be replaced by
+# a random clip; each frame count has its own exclusion (scripts/make_activitynet_subsets.py).
+ANET_TEST = 'benchmark_eval/derived/activitynet_test_fs%d.json'
+
+
+def test_annotation(txt, frames):
+    """The ActivityNet test file for `frames`; any other annotation is returned unchanged."""
+    if txt in {ANET_TEST % n for n in (8, 32)}:
+        if frames not in (8, 32):
+            raise ValueError('no ActivityNet exclusion list for %d frames' % frames)
+        return ANET_TEST % frames
+    if 'activitynet/descs_ret_test' in txt:
+        raise ValueError('ActivityNet test entry %r does not use the derived subsets' % txt)
+    return txt
 
 
 def ours_config(model, bench, frameset):
@@ -73,7 +91,7 @@ def check_only_frames_changed(src, new):
     """Everything but val frames/batch must be byte-identical to the source config."""
     a, b = copy.deepcopy(src), copy.deepcopy(new)
     for e in a['data_cfg']['val'] + b['data_cfg']['val']:
-        e.pop('vision_sample_num'), e.pop('batch_size')
+        e.pop('vision_sample_num'), e.pop('batch_size'), e.pop('txt')
     if a != b:
         raise AssertionError('frame-set config differs from its source beyond frames/batch')
 

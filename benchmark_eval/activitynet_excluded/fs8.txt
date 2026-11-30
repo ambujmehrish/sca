@@ -1,0 +1,5 @@
+# ActivityNet test clips excluded at 8 test frames, for EVERY method and codebase.
+# Our copy of ActivityNet stores 3 frames per second; these clips have fewer stored frames than
+# 8, so the data loader would replace each by a RANDOM other test clip (IndexAnno, training=False).
+# Source: experiments/results/harvest/video_reads.txt (scripts/audit_video_reads.py). 1 clips.
+v_0dkIbKXXFzI

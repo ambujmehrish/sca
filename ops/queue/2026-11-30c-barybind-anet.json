@@ -1,0 +1,25 @@
+{
+ "id": "2026-11-30c-barybind-anet",
+ "what": "BaryBind T-VA ActivityNet redone on the per-frame-count subsets after the running job (other cells skip: configs unchanged)",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva"
+ },
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "after": [
+  "2026-11-30b-barybind-tva"
+ ],
+ "after_mode": "afterany",
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "collect": true
+}

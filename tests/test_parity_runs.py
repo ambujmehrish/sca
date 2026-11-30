@@ -114,7 +114,7 @@ def test_barybind_configs_use_our_data_and_their_model_defaults(monkeypatch):
             assert cfg['model_cfg']['itm_rerank_num'] == 50
             assert v['task'] == ours['task'] and v['audio_sample_num'] == ours['audio_sample_num']
             assert v['vision_sample_num'] == frames[b]
-            assert os.path.isabs(v['txt']) and v['txt'].endswith(ours['txt'])
+            assert os.path.isabs(v['txt']) and v['txt'].endswith(mpc.test_annotation(ours['txt'], frames[b]))
             assert '$' not in json.dumps(cfg)
             assert 'epoch' in cfg['data_cfg']['train'][0]
 
@@ -196,3 +196,41 @@ def test_rerank_is_unchanged_when_the_gallery_shard_sits_in_host_memory(monkeypa
     host = torch.cat([store.pop(0).cpu() for _ in range(len(store))], dim=0)
     b = em.refine_score_matrix(host, ids, mask, sim, M(), 3, direction='forward')
     assert torch.equal(a, b)
+
+
+def test_activitynet_test_entries_use_the_subset_for_their_frame_count():
+    """No eval config reads the raw ActivityNet test file; 8 and 32 frames use their own lists."""
+    import glob
+    for f in glob.glob(os.path.join(ROOT, 'benchmark_eval', '**', '*.json'), recursive=True):
+        if 'eval_results' in f:
+            continue
+        txt = open(f).read()
+        assert 'activitynet/descs_ret_test' not in txt, f
+        if 'activitynet_test_fs' not in txt:
+            continue
+        for part in ('train', 'val'):
+            for e in json.loads(txt)['data_cfg'].get(part, []):
+                if 'activitynet_test_fs' in e.get('txt', ''):
+                    assert e['txt'] == 'benchmark_eval/derived/activitynet_test_fs%d.json' % e['vision_sample_num'], f
+
+
+def test_activitynet_exclusions_nest_and_have_the_audited_sizes():
+    def ids(n):
+        return {l.strip() for l in open(os.path.join(ROOT, 'benchmark_eval/activitynet_excluded/fs%d.txt' % n))
+                if l.strip() and not l.startswith('#')}
+    assert len(ids(8)) == 1 and len(ids(32)) == 74 and ids(8) <= ids(32)
+
+
+def test_activitynet_subsets_builder(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location('mas', os.path.join(ROOT, 'scripts/make_activitynet_subsets.py'))
+    mas = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mas)
+    (tmp_path / 'benchmark_eval/activitynet_excluded').mkdir(parents=True)
+    (tmp_path / 'benchmark_eval/activitynet_excluded/fs8.txt').write_text('# x\nv_b\n')
+    monkeypatch.setattr(mas, 'ROOT', str(tmp_path))
+    annos = [{'video_id': 'v_a', 'desc': 'x'}, {'video_id': 'v_b', 'desc': 'y'}]
+    assert mas.build(8, annos) == 1
+    out = json.load(open(tmp_path / 'benchmark_eval/derived/activitynet_test_fs8.json'))
+    assert [a['video_id'] for a in out] == ['v_a']
+    with pytest.raises(SystemExit):
+        mas.build(8, [{'video_id': 'v_a'}])          # an excluded clip missing from the source

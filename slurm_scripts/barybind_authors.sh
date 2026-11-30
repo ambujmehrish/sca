@@ -100,6 +100,8 @@ DIRTY=$(git -C "$BB_ROOT" status --porcelain -- ':!evaluation_tools' ':!pretrain
           ':!results' ':!wandb' ':!output' ':!*__pycache__*' 2>/dev/null | head -5)
 [ -z "$DIRTY" ] || { echo "FATAL: $BB_ROOT has local modifications:" >&2; echo "$DIRTY" >&2; exit 2; }
 
+# ActivityNet test annotations without the clips too short for the sampled frames
+python3 scripts/make_activitynet_subsets.py || { echo "FATAL: cannot build the ActivityNet test subsets" >&2; exit 2; }
 CFG_DIR="$CODE_DIR/workdir/barybind_cfg"
 python3 scripts/make_parity_configs.py barybind --out "$CFG_DIR" ${BB_TASK:+--task "$BB_TASK"} >/dev/null || exit 2
 
@@ -134,7 +136,11 @@ print(len(keys), keys[:5])
 PY
 )
   echo "== [barybind/$FS/$bench] missing keys: $miss"
-  if [ $rc -eq 0 ] && grep -q "ret_itm_area" "$out/run.log" && [ "${miss%% *}" = 0 ]; then
+  subst=$(grep -cE "returns wrong (image/video|audio)" "$out/run.log" 2>/dev/null)
+  echo "== [barybind/$FS/$bench] test clips replaced by the loader: ${subst:-0}"
+  if [ "${subst:-0}" -gt 0 ]; then
+    echo "== [barybind/$FS/$bench] FAILED: their loader replaced ${subst} test clip(s) by random ones" >&2; rc_all=1
+  elif [ $rc -eq 0 ] && grep -q "ret_itm_area" "$out/run.log" && [ "${miss%% *}" = 0 ]; then
     cell_mark_done "$out" "$cfg"; echo "== [barybind/$FS/$bench] OK $(date +%T)"
   else echo "== [barybind/$FS/$bench] FAILED rc=$rc (no ret_itm_area block, or missing keys: $miss)" >&2; rc_all=1; fi
 done

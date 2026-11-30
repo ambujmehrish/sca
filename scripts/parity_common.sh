@@ -4,6 +4,11 @@
 T9_ARM="${T9_ARM:-workdir_pretrain/t9_qweight_only}"
 # shellcheck source=/dev/null
 source "$CODE_DIR/scripts/exit_watch.sh" || { echo "FATAL: cannot source scripts/exit_watch.sh" >&2; exit 2; }
+# ActivityNet test annotations without the clips too short for the sampled frames
+python3 "$CODE_DIR/scripts/make_activitynet_subsets.py" \
+  || { echo "FATAL: cannot build the ActivityNet test subsets" >&2; exit 2; }
+# the loader swaps an unreadable test clip for a RANDOM other one; such a cell is not a result
+LOADER_SUBST_RE="returns wrong (image/video|audio)"
 PARITY_NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
 
 # ckpt_for <sca|gram|vast>: the file behind each row; the final step for ours, never best_*
@@ -55,9 +60,11 @@ run_cell() {
     ./benchmark_eval/run_eval.py --config "$cfg" --output_dir "$out"
   local rc=$?
   { grep -v -E "$PARITY_NOISE" "$out/run.log" || true; } | tail -60
-  local subst; subst=$(grep -c "returns wrong image/video" "$out/run.log" 2>/dev/null)
+  local subst; subst=$(grep -cE "$LOADER_SUBST_RE" "$out/run.log" 2>/dev/null)
   echo "== [$out] test clips replaced by the loader: ${subst:-0}"
-  if [ "$rc" -eq 0 ]; then cell_mark_done "$out" "$cfg"; echo "== [$out] OK $(date +%T)"
+  if [ "$rc" -eq 0 ] && [ "${subst:-0}" -gt 0 ]; then
+    echo "== [$out] FAILED: the loader replaced ${subst} test clip(s) by random ones" >&2; rc=3
+  elif [ "$rc" -eq 0 ]; then cell_mark_done "$out" "$cfg"; echo "== [$out] OK $(date +%T)"
   else echo "== [$out] FAILED rc=$rc" >&2; fi
   return "$rc"
 }

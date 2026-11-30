@@ -23,3 +23,4 @@ experiments/*.log
 data/*.py
 !data/semantic_targets.py
 !data/mask_sampler.py
+benchmark_eval/derived/

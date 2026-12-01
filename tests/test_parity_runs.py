@@ -235,3 +235,16 @@ def test_activitynet_subsets_builder(tmp_path, monkeypatch):
     assert [a['video_id'] for a in out] == ['v_a']
     with pytest.raises(SystemExit):
         mas.build(8, [{'video_id': 'v_a'}])          # an excluded clip missing from the source
+
+
+def test_summary_reads_the_authors_itm_dialect(tmp_path):
+    """PMRL-style logs: ret_itm_tvas with 'video' = text->video; 'txt' (video->text) is ignored."""
+    import summarize_parity as sp
+    d = tmp_path / 'pm' / 'log'
+    d.mkdir(parents=True)
+    (d / 'log.txt').write_text(
+        "==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_ret_itc_tvas========\n"
+        "{'video_r1': 31.5, 'video_recall': '31.5/56.6/66.5'}\n"
+        "==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_ret_itm_tvas========\n"
+        "{'video_r1': 54.3, 'video_recall': '54.3/73.0/79.5', 'txt_r1': 52.9, 'txt_recall': '52.9/73.2/79.4'}\n")
+    assert sp.cell(str(tmp_path / 'pm')) == {'itm': 54.3}

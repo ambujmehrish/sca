@@ -22,10 +22,13 @@ NAME = {'sca': 'SCALAR', 'gram': 'GRAM', 'hypergram': 'HyperGRAM', 'pmrl': 'PMRL
         'barybind': 'BaryBind T-VA'}
 HG_REF = 'experiments/results/harvest/hypergram_authors.txt'    # committed 8-frame HyperGRAM row
 # metric family suffix -> direction prefix inside its dict
-METRICS = {'itm': ('ret_itm_area', 'volume_ITM_T2D'),
-           'stage1': ('ret_area_forward', 'volume_T2D'),
-           'ext': ('ret_itm_ext', 'volume_ITM_T2D'),
-           'ext_stage1': ('ret_ext_candidates', 'volume_T2D')}
+METRICS = [('itm', 'ret_itm_area', 'volume_ITM_T2D'),
+           ('stage1', 'ret_area_forward', 'volume_T2D'),
+           ('ext', 'ret_itm_ext', 'volume_ITM_T2D'),
+           ('ext_stage1', 'ret_ext_candidates', 'volume_T2D'),
+           # PMRL / VAST-style authors' logs: two-stage ITM result, 'video' = text->video
+           ('itm', 'ret_itm_tvas', 'video'),
+           ('itm', 'ret_itm_tva', 'video')]
 
 
 def cell(d):
@@ -35,7 +38,7 @@ def cell(d):
     out = {}
     for lg in logs:
         for fam, entries in parse_log(lg).items():
-            for key, (suffix, prefix) in METRICS.items():
+            for key, suffix, prefix in METRICS:
                 if fam.endswith(suffix):
                     r1, _ = r1_r10(entries[-1][1], prefix)
                     if r1 is not None:

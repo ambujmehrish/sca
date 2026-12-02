@@ -3360,3 +3360,4 @@ collector: committed locally (local results (runner))
 2026-12-02T15:07:27 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60 RUNNING=2
 2026-12-02T15:12:34 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60 RUNNING=2
 2026-12-02T15:17:50 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60 RUNNING=2
+2026-12-02T15:23:01 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60 RUNNING=1

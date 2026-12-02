@@ -7,11 +7,11 @@ are excluded for every method, benchmark_eval/activitynet_excluded/)
 SCALAR [8 frames]                         54.4         50.8         55.7         90.5         35.5
 GRAM [8 frames]                           52.5         50.8         56.3         90.0         32.2
 HyperGRAM [8 frames]                   MISSING      MISSING      MISSING      MISSING      MISSING
-PMRL [8 frames]                        MISSING      MISSING      MISSING      MISSING      MISSING
+PMRL [8 frames]                           54.3         52.4         54.1         89.6         34.4
 VAST init [8 frames]                      48.0         39.5         29.2         88.6         32.7
 BaryBind T-VA [8 frames]                  51.3         48.4      MISSING         89.1      MISSING
-SCALAR [BaryBind frames]                  54.4         53.2      MISSING         91.2         35.5
-GRAM [BaryBind frames]                    52.5         53.4      MISSING         90.7         32.2
+SCALAR [BaryBind frames]                  54.4         53.2         60.0         91.2         35.5
+GRAM [BaryBind frames]                    52.5         53.4         61.0         90.7         32.2
 HyperGRAM [BaryBind frames]            MISSING      MISSING      MISSING      MISSING      MISSING
 BaryBind T-VA [BaryBind frames]           51.3         52.0      MISSING         89.6      MISSING
 

@@ -87,7 +87,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1
+   "PENDING": 3
   },
   "ended_24h": [
    {
@@ -205,6 +205,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "13:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65949845",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65949846",
+    "name": "evalfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
    }
   ]
  },
@@ -307,7 +327,9 @@
   "2026-11-30e-pmrl-eval",
   "2026-11-30e-train-hypergram",
   "2026-12-02-audit-lora-weights",
-  "2026-12-02-rerank-fix"
+  "2026-12-02-eval-fixed-t9",
+  "2026-12-02-rerank-fix",
+  "2026-12-02-retrain-fixed-t9"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1529,6 +1551,20 @@
    "submitted": "2026-12-02T17:49:03",
    "waiting_for": null
   },
+  "2026-12-02-eval-fixed-t9": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65949846",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-02T18:15:04",
+   "waiting_for": null
+  },
   "2026-12-02-rerank-fix": {
    "collected": "2026-12-02T18:09:46",
    "finished": "2026-12-02T18:09:46",
@@ -1542,7 +1578,21 @@
    "submit_error": null,
    "submitted": "2026-12-02T17:18:05",
    "waiting_for": null
+  },
+  "2026-12-02-retrain-fixed-t9": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "65949845",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-02T18:15:04",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-02T18:09:46"
+ "updated": "2026-12-02T18:30:18"
 }

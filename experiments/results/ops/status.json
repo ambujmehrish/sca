@@ -161,17 +161,7 @@
     "name": "hgauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65336252",
-    "name": "fact-stage-a",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-02T10:13:20",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -181,19 +171,19 @@
     "name": "fact-stage-a",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-02T10:13:20",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "65594178",
-    "name": "fact-wavedec",
+    "jobid": "65336252",
+    "name": "fact-stage-a",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-02T10:13:20",
     "state": "PENDING",
-    "time_limit": "14:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -201,7 +191,17 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-02T10:13:20",
+    "state": "PENDING",
+    "time_limit": "14:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "65594178",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-02T10:13:20",
     "state": "PENDING",
     "time_limit": "14:00:00"
    },
@@ -211,7 +211,7 @@
     "name": "fact-stage-a",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-02T10:13:20",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -2023,5 +2023,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-02T09:12:02"
+ "updated": "2026-12-02T10:13:17"
 }

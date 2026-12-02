@@ -9,6 +9,7 @@
 
 
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 import torch.nn as nn
 from torch.nn import LayerNorm
 import torchaudio.compliance.kaldi as ta_kaldi
@@ -384,7 +385,7 @@ class TransformerEncoder(nn.Module):
             if not self.training or (dropout_probability > self.layerdrop):
 
                 if self.checkpointing:
-                    x, z, pos_bias = torch.utils.checkpoint.checkpoint(layer, x, padding_mask, False, pos_bias)
+                    x, z, pos_bias = grad_checkpoint(layer, x, padding_mask, False, pos_bias)
                 else:
                     x, z, pos_bias = layer(x, padding_mask, False, pos_bias)
 

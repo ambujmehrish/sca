@@ -21,9 +21,9 @@ if os.getenv('ENV_TYPE') == 'deepspeed':
     try:
         from deepspeed.runtime.activation_checkpointing.checkpointing import checkpoint
     except:
-        from torch.utils.checkpoint import checkpoint
+        from utils.grad_checkpoint import checkpoint
 else:
-    from torch.utils.checkpoint import checkpoint
+    from utils.grad_checkpoint import checkpoint
 
 try:
     import xformers.ops as xops

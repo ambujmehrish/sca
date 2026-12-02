@@ -210,6 +210,41 @@ def unmerge_all(module):
             m.unmerge()
 
 
+def check_adapter_gradients(model, logger=None):
+    """After a backward pass: does every encoder that has trainable adapters send them gradient?
+
+    Returns {encoder: (lora_B tensors with a gradient, trainable lora_B tensors)} and raises if
+    an encoder's adapters got none at all. lora_B is the half to look at: B starts at zero, so
+    the gradient of A is exactly zero at step one even in a healthy run, while the gradient of
+    B is not.
+
+    Why this exists. A LoRA adapter that receives no gradient stays at B = 0, a silent no-op.
+    Every LoRA run before Dec 2026 trained no vision or audio adapter that way (gradient
+    checkpointing in reentrant mode cut the frozen towers off, utils/grad_checkpoint.py), and
+    nothing failed. Called once from utils/pipeline.train after the first backward.
+    """
+    stats = {}
+    for k, p in model.named_parameters():
+        if 'lora_B' not in k or not p.requires_grad:
+            continue
+        name = k[7:] if k.startswith('module.') else k
+        enc = name.split('.')[0]
+        got, tot = stats.get(enc, (0, 0))
+        stats[enc] = (got + int(p.grad is not None and bool(p.grad.abs().sum() > 0)), tot + 1)
+    if logger is not None:
+        for enc, (got, tot) in stats.items():
+            logger.info('[LoRA] %s: %d of %d adapter B tensors received gradient' % (enc, got, tot))
+    dead = [enc for enc, (got, tot) in stats.items() if got == 0]
+    if dead:
+        raise RuntimeError(
+            'LoRA adapters in %s received NO gradient on the first backward pass (of %s trainable '
+            'B tensors). They would stay at their zero initialisation for the whole run and the '
+            'encoder would be exactly its frozen starting weights. Check gradient checkpointing '
+            '(utils/grad_checkpoint.py) and anything that detaches the encoder output.'
+            % (', '.join(dead), {e: stats[e][1] for e in dead}))
+    return stats
+
+
 def setup_lora_backbones(model, cfg, logger=None):
     """Shared LoRA wiring for every model class that trains adapters on the trunk (SCA, the
     GRAM-LoRA parity baseline, the PMRL head): inject into the attention W_q/W_v of the three

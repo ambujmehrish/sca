@@ -3,6 +3,7 @@ from typing import Tuple, Union
 
 import numpy as np
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 import torch.nn.functional as F
 from torch import nn
 import math
@@ -221,7 +222,7 @@ class Transformer(nn.Module):
     def forward(self, x: torch.Tensor, attn_mask = None):
         for block in self.resblocks:
             if self.checkpointing:
-                x = torch.utils.checkpoint.checkpoint(block, x, attn_mask)
+                x = grad_checkpoint(block, x, attn_mask)
                 
             else:
 

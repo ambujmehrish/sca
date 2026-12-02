@@ -23,9 +23,9 @@ if os.getenv('ENV_TYPE') == 'deepspeed':
     except:
         print("Please 'pip install deepspeed'")
         deepspeed = None
-        from torch.utils.checkpoint import checkpoint
+        from utils.grad_checkpoint import checkpoint
 else:
-    from torch.utils.checkpoint import checkpoint
+    from utils.grad_checkpoint import checkpoint
 
 try:
     import xformers.ops as xops

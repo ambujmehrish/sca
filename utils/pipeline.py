@@ -95,6 +95,11 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
         else:
             loss.backward()
 
+        if step == 0:
+            # an adapter that gets no gradient is a silent no-op for the whole run: stop now
+            from model.lora import check_adapter_gradients
+            check_adapter_gradients(model, LOGGER)
+
         if not run_cfg.use_ddp:
             works = []
             for p in model.parameters():

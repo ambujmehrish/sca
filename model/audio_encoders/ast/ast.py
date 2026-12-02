@@ -21,6 +21,7 @@ import logging
 import math
 import copy
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 from torch import nn
 from torch.nn import LayerNorm as LayerNorm
 import torch.nn.functional as F
@@ -161,7 +162,7 @@ class TransformerEncoder(nn.Module):
         hidden_states = input_
         for layer_module in self.layer:
             if self.checkpointing:
-                hidden_states = torch.utils.checkpoint.checkpoint(layer_module, hidden_states, attention_mask)
+                hidden_states = grad_checkpoint(layer_module, hidden_states, attention_mask)
             else:
                 hidden_states = layer_module(hidden_states, attention_mask)
 

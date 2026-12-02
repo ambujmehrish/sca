@@ -6,6 +6,7 @@
 # --------------------------------------------------------
 
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 import torch.nn as nn
 import torch.utils.checkpoint as checkpoint
 # from timm.models.layers import DropPath, to_2tuple, trunc_normal_
@@ -534,7 +535,7 @@ class BasicLayer(nn.Module):
     def forward(self, x):
         for blk in self.blocks:
             if self.use_checkpoint:
-                x = checkpoint.checkpoint(blk, x)
+                x = grad_checkpoint(blk, x)
             else:
                 x = blk(x)
         if self.downsample is not None:

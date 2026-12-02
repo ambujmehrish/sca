@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Optional, Tuple, Dict, Any
 
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 from torch import Tensor, device, dtype, nn
 import torch.utils.checkpoint
 from torch import nn
@@ -505,7 +506,7 @@ class BertEncoder(nn.Module):
 
                     return custom_forward
 
-                layer_outputs = torch.utils.checkpoint.checkpoint(
+                layer_outputs = grad_checkpoint(
                     create_custom_forward(layer_module),
                     hidden_states,
                     attention_mask,

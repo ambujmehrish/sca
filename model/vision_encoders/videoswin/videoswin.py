@@ -2,6 +2,7 @@
 # modified from https://github.com/SwinTransformer/Video-Swin-Transformer/blob/master/mmaction/models/backbones/swin_transformer.py
 
 import torch
+from utils.grad_checkpoint import checkpoint as grad_checkpoint  # use_reentrant=False: see that file
 import torch.nn as nn
 import torch.nn.functional as F
 import torch.utils.checkpoint as checkpoint
@@ -231,13 +232,13 @@ class SwinTransformerBlock3D(nn.Module):
         #ipdb.set_trace()
         shortcut = x
         if self.use_checkpoint:
-            x = checkpoint.checkpoint(self.forward_part1, x, mask_matrix)
+            x = grad_checkpoint(self.forward_part1, x, mask_matrix)
         else:
             x = self.forward_part1(x, mask_matrix)
         x = shortcut + self.drop_path(x)
 
         if self.use_checkpoint:
-            x = x + checkpoint.checkpoint(self.forward_part2, x)
+            x = x + grad_checkpoint(self.forward_part2, x)
         else:
             x = x + self.forward_part2(x)
 
@@ -445,7 +446,7 @@ class SwinTransformer3D(nn.Module):
 
         for layer in self.layers:
             if self.checkpointing:
-                x = torch.utils.checkpoint.checkpoint(layer,x.contiguous())
+                x = grad_checkpoint(layer,x.contiguous())
             else:
 
                 x = layer(x.contiguous())

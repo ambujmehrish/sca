@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-02-eval-fixed-t9",
+ "what": "evaluate the fixed SCALAR checkpoint (final step): 8 frames, T-VA, BaryBind frames -> workdir/fixed/ and experiments/results/valid/RESULTS.md",
+ "script": "eval_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "after": [
+  "2026-12-02-retrain-fixed-t9"
+ ],
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

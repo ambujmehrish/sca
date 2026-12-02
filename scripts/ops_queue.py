@@ -48,16 +48,21 @@ ACCOUNTS = ("IscrC_HYMISS", "IscrC_RHYME_0")
 EVAL_ACCOUNT = ACCOUNTS[0]
 NEW_RULES_FROM = "2026-12-02"       # request ids (dated) from here on must name an account
 # Training on the ISCRA-C accounts needs the user's approval per script. Each entry: the script,
-# and the one account it may run on.
-#   rerank_fix.sh  approved 2 Dec 2026 ("go ahead with reranker fix only (one job) on HYMISS"):
-#                  mining + one reranker-only fine-tuning epoch + evaluation, about 3-4 node-hours.
-APPROVED_TRAINING = {"rerank_fix.sh": "IscrC_HYMISS"}
+# the one account it may run on, and its own wall-time cap in seconds.
+#   rerank_fix.sh     approved 2 Dec 2026 ("go ahead with reranker fix only (one job) on HYMISS"):
+#                     mining + one reranker-only fine-tuning epoch + evaluation.
+#   retrain_fixed.sh  approved 2 Dec 2026 ("queue the fix process on HYMISS"): SCALAR retrained
+#                     with the adapter fix. Gradients now pass through the vision encoder, so a
+#                     run is slower than the 3.4 h of the pre-fix T9; 12 h, and it resumes.
+APPROVED_TRAINING = {"rerank_fix.sh": ("IscrC_HYMISS", 6 * 3600),
+                     "retrain_fixed.sh": ("IscrC_HYMISS", 12 * 3600)}
 EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
                 "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh",
                 "pmrl_released.sh",
                 # CPU-only, read-only (lrd_all_serial)
                 "audit_video_reads.sh", "audit_frame_counts.sh", "audit_vatex.sh",
-                "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh", "audit_lora_weights.sh"}
+                "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh", "audit_lora_weights.sh",
+                "eval_fixed.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600
@@ -288,18 +293,18 @@ def validate(req, stem: str, repo: Path, known_ids: Optional[set] = None) -> lis
         if acc not in ACCOUNTS:
             errs.append(f"account: required, one of {list(ACCOUNTS)} ({HEADER_ACCOUNT} expired "
                         f"on 1 Dec 2026)")
-        elif req.get("script") in APPROVED_TRAINING and APPROVED_TRAINING[req["script"]] != acc:
+        elif req.get("script") in APPROVED_TRAINING and APPROVED_TRAINING[req["script"]][0] != acc:
             errs.append(f"account: {req['script']} is approved for "
-                        f"{APPROVED_TRAINING[req['script']]} only")
+                        f"{APPROVED_TRAINING[req['script']][0]} only")
         elif req.get("script") not in EVAL_SCRIPTS and req.get("script") not in APPROVED_TRAINING:
             errs.append(f"account: {acc} is for evaluation and CPU audits only; script must be "
                         f"one of {sorted(EVAL_SCRIPTS)}")
         elif not isinstance(sb_, dict) or not isinstance(sb_.get("time"), str) \
                 or not SBATCH_RULES["time"].match(sb_["time"]):
             errs.append(f"account: {acc} requests must set sbatch.time")
-        elif time_seconds(sb_["time"]) > EVAL_MAX_S:
-            errs.append(f"account: {acc} requests may ask for at most "
-                        f"{EVAL_MAX_S // 3600}:00:00")
+        elif time_seconds(sb_["time"]) > APPROVED_TRAINING.get(req.get("script"), (None, EVAL_MAX_S))[1]:
+            cap = APPROVED_TRAINING.get(req.get("script"), (None, EVAL_MAX_S))[1]
+            errs.append(f"account: {acc} requests may ask for at most {cap // 3600}:00:00")
     elif "account" in req:
         errs.append("account: not allowed in a watch-only request (no script)")
 

@@ -648,3 +648,14 @@ def test_approved_training_runs_only_on_its_account_and_within_the_cap(repo):
     (repo / "slurm_scripts" / "run_pretrain.sh").write_text(HEADER)
     assert any("evaluation and CPU audits only" in e
                for e in q.validate(dict(ok, script="run_pretrain.sh"), "r1", repo))
+
+
+def test_fixed_retrain_has_its_own_twelve_hour_cap(repo):
+    (repo / "slurm_scripts" / "retrain_fixed.sh").write_text(HEADER)
+    ok = {"id": "r1", "what": "x", "script": "retrain_fixed.sh", "account": "IscrC_HYMISS",
+          "sbatch": {"time": "12:00:00"}}
+    assert q.validate(ok, "r1", repo) == []
+    assert any("at most 12:00:00" in e
+               for e in q.validate(dict(ok, sbatch={"time": "13:00:00"}), "r1", repo))
+    assert any("approved for IscrC_HYMISS only" in e
+               for e in q.validate(dict(ok, account="IscrC_RHYME_0"), "r1", repo))

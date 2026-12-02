@@ -27,7 +27,9 @@ def load(path):
 
 
 def report(path, init, out):
+    """Appends the report for one checkpoint; returns the encoders whose adapters are all zero."""
     sd = load(path)
+    untrained = []
     out.append('== %s  (%d tensors)' % (path, len(sd)))
     out.append('%-20s %8s %8s %12s | %10s %10s %10s' % (
         'encoder', 'lora_B', 'all-zero', 'max |B|', 'base', 'identical', 'changed'))
@@ -35,6 +37,8 @@ def report(path, init, out):
         b = [(k, v) for k, v in sd.items() if k.startswith(enc + '.') and 'lora_B' in k]
         zero = sum(int(v.abs().max() == 0) for _, v in b)
         mx = max((float(v.abs().max()) for _, v in b), default=float('nan'))
+        if b and zero == len(b):
+            untrained.append(enc)
         same = diff = 0
         for k, v in sd.items():
             if not k.startswith(enc + '.') or 'lora_' in k:
@@ -57,26 +61,36 @@ def report(path, init, out):
         else:
             out.append('  %-52s (not comparable: %s)' % (k, 'absent in init' if k not in init else 'shape differs'))
     out.append('')
+    return untrained
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--init', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--require-trained', action='store_true',
+                    help='exit 1 if a checkpoint has an encoder whose adapters are all exactly zero')
     ap.add_argument('ckpts', nargs='+')
     a = ap.parse_args()
     init = load(a.init)
     lines = ['LoRA adapters and encoder weights of trained checkpoints, against the initialisation',
              'init: %s' % a.init, '']
+    bad = []
     for p in a.ckpts:
         if not os.path.isfile(p):
             lines += ['== %s  MISSING' % p, '']
+            bad.append('%s: missing' % p)
             continue
-        report(p, init, lines)
+        dead = report(p, init, lines)
+        if dead:
+            bad.append('%s: adapters all zero in %s' % (p, ', '.join(dead)))
     text = '\n'.join(lines)
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     open(a.out, 'w').write(text + '\n')
     print(text)
+    if a.require_trained and bad:
+        print('NOT TRAINED: ' + '; '.join(bad), file=sys.stderr)
+        return 1
     return 0
 
 

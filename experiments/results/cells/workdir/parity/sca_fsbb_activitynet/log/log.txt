@@ -393,3 +393,28 @@
 12/02/2026 14:10:02 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4843
 12/02/2026 14:10:03 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
 12/02/2026 14:10:03 - INFO - __main__ -   start running ret%tva validation...
+12/02/2026 14:29:19 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_gramian_value========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'value': 0.3884919583797455}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_forward========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'volume_T2D_r1': 36.3, 'volume_T2D_recall': '36.3/64.8/76.1', 'volume_T2D_ravg': 59.1}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_backard========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'forward_r1': 22.4, 'forward_recall': '22.4/45.5/57.4', 'forward_ravg': 41.8}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_itm_area========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'volume_ITM_T2D_r1': 60.0, 'volume_ITM_T2D_recall': '60.0/82.7/88.7', 'volume_ITM_T2D_ravg': 77.1, 'volume_ITM_D2T_r1': 50.2, 'volume_ITM_D2T_recall': '50.2/72.2/77.6', 'volume_ITM_D2T_ravg': 66.6}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TV========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'forward_r1': 36.1, 'forward_recall': '36.1/64.2/76.0', 'forward_ravg': 58.7}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_VT========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'forward_r1': 23.1, 'forward_recall': '23.1/46.4/58.5', 'forward_ravg': 42.7}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TA========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'forward_r1': 2.3, 'forward_recall': '2.3/7.0/10.2', 'forward_ravg': 6.5}
+12/02/2026 15:18:16 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_AT========
+
+12/02/2026 15:18:16 - INFO - __main__ -   {'forward_r1': 2.6, 'forward_recall': '2.6/7.8/11.9', 'forward_ravg': 7.5}

@@ -87,7 +87,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2
+   "PENDING": 1
   },
   "ended_24h": [
    {
@@ -179,6 +179,14 @@
     "state": "CANCELLED"
    },
    {
+    "elapsed": "00:00:00",
+    "end": "2026-12-02T18:05:53",
+    "exit": "0:0",
+    "jobid": "65944323",
+    "name": "rerankfix",
+    "state": "CANCELLED"
+   },
+   {
     "elapsed": "00:01:23",
     "end": "2026-12-02T17:50:29",
     "exit": "0:0",
@@ -197,16 +205,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "13:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "65944323",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
    }
   ]
  },
@@ -1532,19 +1530,19 @@
    "waiting_for": null
   },
   "2026-12-02-rerank-fix": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T18:09:46",
+   "finished": "2026-12-02T18:09:46",
    "invalid": null,
    "jobid": "65944323",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1, 8 frames, final checkpoints (AudioCaps provisional: header frame counts)\n                                    MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nT9                                     54.4         50.8         55.7         90.5         35.5\nT9 + mined-negative reranker        MISSING      MISSING      MISSING      MISSING      MISSING\nGRAM                                   52.5         50.8         56.3         90.0         32.2\n\nChange f",
+   "post_output_tail": "          MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nT9                                     54.4         50.8         55.7         90.5         35.5\nT9 + mined-negative reranker        MISSING      MISSING      MISSING      MISSING      MISSING\nGRAM                                   52.5         50.8         56.3         90.0         32.2\n\nChange from the reranker fix (two-stage R@1)\n                MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nfix - T9        MISSING      MISSING      MISSING      MISSING      MISSING\n\nCHECK, not a result: stage-1 R@1 after the fix vs T9 (phase 2 trains nothing stage 1 reads)\n               MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nstage 1        MISSING      MISSING      MISSING      MISSING      MISSING\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T17:18:05",
    "waiting_for": null
   }
  },
- "updated": "2026-12-02T17:54:09"
+ "updated": "2026-12-02T18:09:46"
 }

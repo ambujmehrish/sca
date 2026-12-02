@@ -1,0 +1,14 @@
+FINAL two-stage T->V R@1, 8 frames, final checkpoints (AudioCaps provisional: header frame counts)
+                                    MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+T9                                     54.4         50.8         55.7         90.5         35.5
+T9 + mined-negative reranker        MISSING      MISSING      MISSING      MISSING      MISSING
+GRAM                                   52.5         50.8         56.3         90.0         32.2
+
+Change from the reranker fix (two-stage R@1)
+                MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+fix - T9        MISSING      MISSING      MISSING      MISSING      MISSING
+
+CHECK, not a result: stage-1 R@1 after the fix vs T9 (phase 2 trains nothing stage 1 reads)
+               MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+stage 1        MISSING      MISSING      MISSING      MISSING      MISSING
+

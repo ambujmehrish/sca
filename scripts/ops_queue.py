@@ -14,7 +14,8 @@ Request forms (see ops/README.md):
                "sbatch": {"time", "qos", "array"}, "after": [<request ids>],
                "after_mode": "afterok" (default) | "afterany",
                "post": {"script", "args"}, "collect": bool,
-               "account": "IscrC_HYMISS" (evaluation scripts only, sbatch.time <= 6 h)}
+               "account": "IscrC_HYMISS" | "IscrC_RHYME_0" (required; evaluation and CPU
+               audits only, sbatch.time <= 6 h)}
   watch-only: {"id", "what", "after_jobs": ["<job id>", ...], "post", "collect"}
 
 The state file lives outside the repo ($SCA_OPS_BASE/ops_state/state.json), so a restarted
@@ -35,14 +36,23 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-ACCOUNT = "AIFAC_S07_041"           # default account: everything, training included
-# Small ISCRA-C budget, for short evaluation jobs only: a request opts in with "account", and
-# only with a script from EVAL_SCRIPTS (checked to never train) and an explicit sbatch.time of
-# at most EVAL_MAX_S, so a hung job cannot burn a day of a 6,000 h/month budget.
-EVAL_ACCOUNT = "IscrC_HYMISS"
+# The GPU project AIFAC_S07_041 expired on 1 Dec 2026. Its name stays in the scripts' #SBATCH
+# headers (HEADER_ACCOUNT), but the runner always passes --account on the command line, which
+# overrides the header: every job now goes to one of the two small ISCRA-C budgets below, named
+# by the request itself. They are for evaluation and CPU audits only -- no training -- and every
+# request must state an sbatch.time of at most EVAL_MAX_S, so a hung job cannot burn a day of a
+# ~6,000 h/month budget.
+HEADER_ACCOUNT = "AIFAC_S07_041"
+ACCOUNT = HEADER_ACCOUNT            # kept for the header check; never submitted to
+ACCOUNTS = ("IscrC_HYMISS", "IscrC_RHYME_0")
+EVAL_ACCOUNT = ACCOUNTS[0]
+NEW_RULES_FROM = "2026-12-02"       # request ids (dated) from here on must name an account
 EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
                 "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh",
-                "pmrl_released.sh"}
+                "pmrl_released.sh",
+                # CPU-only, read-only (lrd_all_serial)
+                "audit_video_reads.sh", "audit_frame_counts.sh", "audit_vatex.sh",
+                "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600
@@ -265,19 +275,25 @@ def validate(req, stem: str, repo: Path, known_ids: Optional[set] = None) -> lis
                 if time_seconds(v) > limit:
                     errs.append(f"sbatch.time: at most {limit // 3600}:00:00 for this script's partition")
 
-    if "account" in req:
-        acc, sb_ = req["account"], req.get("sbatch", {})
-        if acc != EVAL_ACCOUNT:
-            errs.append(f"account: only {EVAL_ACCOUNT!r} may be named (default {ACCOUNT})")
+    # Requests written before the expiry were all submitted already (each id is submitted at most
+    # once) and stay valid under the old rule, so the runner keeps tracking and cancelling them.
+    legacy = isinstance(rid, str) and rid < NEW_RULES_FROM
+    if "script" in req and not (legacy and "account" not in req):
+        acc, sb_ = req.get("account"), req.get("sbatch", {})
+        if acc not in ACCOUNTS:
+            errs.append(f"account: required, one of {list(ACCOUNTS)} ({HEADER_ACCOUNT} expired "
+                        f"on 1 Dec 2026)")
         elif req.get("script") not in EVAL_SCRIPTS:
-            errs.append(f"account: {EVAL_ACCOUNT} is for evaluation only; script must be one of "
-                        f"{sorted(EVAL_SCRIPTS)}")
+            errs.append(f"account: {acc} is for evaluation and CPU audits only; script must be "
+                        f"one of {sorted(EVAL_SCRIPTS)}")
         elif not isinstance(sb_, dict) or not isinstance(sb_.get("time"), str) \
                 or not SBATCH_RULES["time"].match(sb_["time"]):
-            errs.append(f"account: {EVAL_ACCOUNT} requests must set sbatch.time")
+            errs.append(f"account: {acc} requests must set sbatch.time")
         elif time_seconds(sb_["time"]) > EVAL_MAX_S:
-            errs.append(f"account: {EVAL_ACCOUNT} requests may ask for at most "
+            errs.append(f"account: {acc} requests may ask for at most "
                         f"{EVAL_MAX_S // 3600}:00:00")
+    elif "account" in req:
+        errs.append("account: not allowed in a watch-only request (no script)")
 
     after = req.get("after", [])
     if not isinstance(after, list):
@@ -541,7 +557,7 @@ def _submit(req: dict, dep_ids: list[str], repo: Path, run: Run, environ) -> tup
         env = dict(environ) | {k: expand(v, environ) for k, v in req.get("env", {}).items()}
     except ValueError as e:
         return None, str(e)[:300]
-    cmd = ["sbatch", "--parsable", f"--account={req.get('account', ACCOUNT)}"]
+    cmd = ["sbatch", "--parsable", f"--account={req.get('account', HEADER_ACCOUNT)}"]
     sb = req.get("sbatch", {})
     for k in ("time", "qos", "array"):
         if k in sb:

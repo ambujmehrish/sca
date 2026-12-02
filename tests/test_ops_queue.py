@@ -99,7 +99,16 @@ def repo(tmp_path):
     return r
 
 
+@pytest.fixture(autouse=True)
+def _test_scripts_count_as_eval(monkeypatch):
+    """The fixture repo's scripts stand in for evaluation scripts on the ISCRA-C accounts."""
+    monkeypatch.setattr(q, "EVAL_SCRIPTS", set(q.EVAL_SCRIPTS) | {"eval_baselines.sh", "tripwires.sh"})
+
+
 def put(repo, rid, **fields):
+    if "script" in fields:                    # every new request names an account and a time
+        fields.setdefault("account", "IscrC_HYMISS")
+        fields["sbatch"] = {"time": "01:00:00"} | dict(fields.get("sbatch", {}))
     req = {"id": rid, "what": f"test {rid}"} | fields
     (repo / "ops" / "queue" / f"{rid}.json").write_text(json.dumps(req))
     return req
@@ -124,7 +133,8 @@ def status(repo):
 
 # ------------------------------------------------------------------ validation
 
-GOOD = {"id": "r1", "what": "x", "script": "eval_baselines.sh"}
+GOOD = {"id": "r1", "what": "x", "script": "eval_baselines.sh", "account": "IscrC_HYMISS",
+        "sbatch": {"time": "01:00:00"}}
 
 
 @pytest.mark.parametrize("patch, needle", [
@@ -190,7 +200,7 @@ def test_validation_accepts_placeholders_and_typical_values(repo):
     req = GOOD | {"env": {"BASELINES": "fact:ckpt=${WORK_ROOT}/r/step_0100000.pt:label=a@1_T0.5",
                           "EXTRA": "--wer-model large-v3 --utmos --partner-subset",
                           "OUT": "$SCA_OPS_BASE/results/x"},
-                  "sbatch": {"time": "12:00:00", "qos": "normal", "array": "0-3%4"},
+                  "sbatch": {"time": "06:00:00", "qos": "normal", "array": "0-3%4"},
                   "post": {"script": "summarize_parity.py", "args": ["--out", "${SCA_OPS_BASE}/x"]},
                   "collect": True}
     assert q.validate(req, "r1", repo, {"r1"}) == []
@@ -226,7 +236,7 @@ def test_tick_full_lifecycle(repo):
     sb = fake.sbatch()
     assert s["submitted"] == 2 and len(sb) == 2
     a_cmd, b_cmd = sb[0]["cmd"], sb[1]["cmd"]
-    assert a_cmd[:3] == ["sbatch", "--parsable", f"--account={q.ACCOUNT}"]
+    assert a_cmd[:3] == ["sbatch", "--parsable", "--account=IscrC_HYMISS"]
     assert "--time=02:00:00" in a_cmd and a_cmd[-1] == "slurm_scripts/eval_baselines.sh"
     # env through the process environment, placeholders expanded; no shell string.
     assert sb[0]["env"]["OUT"] == "/base/results/x" and sb[0]["env"]["CKPT"] == "/work/m/step.pt"
@@ -550,7 +560,8 @@ def test_scripts_breaking_cluster_limits_are_refused(repo, header, needle):
     assert any(needle in e for e in errs), errs
 
 
-def test_serial_partition_time_override_is_capped_at_four_hours(repo):
+def test_serial_partition_time_override_is_capped_at_four_hours(repo, monkeypatch):
+    monkeypatch.setattr(q, "EVAL_SCRIPTS", set(q.EVAL_SCRIPTS) | {"cpu.sh"})
     (repo / "slurm_scripts" / "cpu.sh").write_text(
         "#!/bin/bash\n#SBATCH -A AIFAC_S07_041\n#SBATCH -p lrd_all_serial\n#SBATCH --time=04:00:00\n")
     assert q.validate(dict(GOOD, script="cpu.sh", sbatch={"time": "04:00:00"}), "r1", repo) == []
@@ -558,13 +569,25 @@ def test_serial_partition_time_override_is_capped_at_four_hours(repo):
     assert any("at most 4:00:00" in e for e in errs), errs
 
 
-def test_account_defaults_to_aifac_and_only_hymiss_may_be_named(repo):
-    errs = q.validate(dict(GOOD, account="IscrC_RHYME_0"), "r1", repo)
-    assert any("only 'IscrC_HYMISS'" in e for e in errs), errs
-    put(repo, "a", script="eval_baselines.sh")
+def test_every_new_request_names_an_iscra_account(repo):
+    errs = q.validate(dict(GOOD, account="AIFAC_S07_041"), "r1", repo)
+    assert any("required, one of" in e for e in errs), errs
+    req = {k: v for k, v in GOOD.items() if k != "account"}
+    assert any("required, one of" in e for e in q.validate(req, "r1", repo))
+    for acc in q.ACCOUNTS:
+        assert q.validate(dict(GOOD, account=acc), "r1", repo) == []
+    put(repo, "a", script="eval_baselines.sh", account="IscrC_RHYME_0")
     fake = FakeSlurm()
     do_tick(repo, fake)
-    assert f"--account={q.ACCOUNT}" in fake.sbatch()[0]["cmd"]
+    assert "--account=IscrC_RHYME_0" in fake.sbatch()[0]["cmd"]
+
+
+def test_requests_before_the_expiry_keep_the_old_rule(repo):
+    """Already-submitted requests stay valid, so the runner still tracks and cancels them."""
+    legacy = {"id": "2026-11-30-x", "what": "x", "script": "eval_baselines.sh"}
+    assert q.validate(legacy, "2026-11-30-x", repo) == []
+    new = dict(legacy, id="2026-12-02-x")
+    assert any("required, one of" in e for e in q.validate(new, "2026-12-02-x", repo))
 
 
 def _eval_repo(repo):
@@ -586,7 +609,7 @@ def test_hymiss_runs_an_eval_script_with_a_short_time_limit(repo):
 
 
 @pytest.mark.parametrize("fields, why", [
-    ({"script": "run_pretrain.sh", "sbatch": {"time": "02:00:00"}}, "evaluation only"),
+    ({"script": "run_pretrain.sh", "sbatch": {"time": "02:00:00"}}, "evaluation and CPU audits only"),
     ({"script": "frames_parity.sh"}, "must set sbatch.time"),
     ({"script": "frames_parity.sh", "sbatch": {"time": "07:00:00"}}, "at most 6:00:00"),
 ])
@@ -597,7 +620,8 @@ def test_hymiss_refuses_training_and_long_or_open_ended_jobs(repo, fields, why):
     assert any(why in e for e in errs), errs
 
 
-def test_hymiss_eval_scripts_never_train():
+def test_hymiss_eval_scripts_never_train(monkeypatch):
+    monkeypatch.undo()                      # the real list, not the fixture's stand-ins
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     for name in sorted(q.EVAL_SCRIPTS):
         src = open(os.path.join(root, "slurm_scripts", name)).read()

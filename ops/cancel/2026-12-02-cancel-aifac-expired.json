@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-02-cancel-aifac-expired",
+ "what": "AIFAC_S07_041 (GPU project) expired on 1 Dec 2026: HyperGRAM training can never start, and its four evals depend on it",
+ "requests": [
+  "2026-11-30e-train-hypergram",
+  "2026-11-30e-hgeval-e1",
+  "2026-11-30e-hgeval-fsbb",
+  "2026-11-30e-hgeval-tva-fs8",
+  "2026-11-30e-hgeval-tva-fsbb"
+ ]
+}

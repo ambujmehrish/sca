@@ -12,10 +12,11 @@ Claude <-- experiments/results/ (+ ops/status.json) <-- scripts/ops_collect.sh <
 
 - **Branch:** `claude/implementation-plan-review-csn6m0`, used by Claude and the runner.
   Override with `OPS_BRANCH`.
-- **Account:** `AIFAC_S07_041` by default, for everything including training. A request may set
-  `"account": "IscrC_HYMISS"` (small ISCRA-C budget) only for an evaluation script listed in
-  `EVAL_SCRIPTS` in `scripts/ops_queue.py` and only with an explicit `sbatch.time` of at most
-  6:00:00. No other account can be named.
+- **Account:** AIFAC_S07_041 expired on 1 Dec 2026. Every request written from 2 Dec on must set
+  `"account"` to `IscrC_HYMISS` or `IscrC_RHYME_0`, use an evaluation or CPU-audit script listed
+  in `EVAL_SCRIPTS` (`scripts/ops_queue.py`), and set `sbatch.time` to at most 6:00:00. No
+  training on these accounts. The scripts' `#SBATCH -A AIFAC_S07_041` header is overridden by
+  the runner's `--account`. Earlier requests keep the old rule so they can still be tracked.
 - **Limits:** a script is refused if its `#SBATCH` header names another account, more than
   4 GPUs per node, or more than 24:00:00 (4:00:00 on `lrd_all_serial`); a request's `sbatch.time`
   is capped the same way.

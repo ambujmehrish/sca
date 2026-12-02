@@ -57,7 +57,7 @@ EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind
                 "pmrl_released.sh",
                 # CPU-only, read-only (lrd_all_serial)
                 "audit_video_reads.sh", "audit_frame_counts.sh", "audit_vatex.sh",
-                "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh"}
+                "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh", "audit_lora_weights.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600

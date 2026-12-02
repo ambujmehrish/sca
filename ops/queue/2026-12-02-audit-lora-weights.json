@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-02-audit-lora-weights",
+ "what": "read-only CPU: are T9's vision/audio LoRA adapters still at zero, and its encoders bit-identical to the VAST init (gradient-checkpointing bug)",
+ "script": "audit_lora_weights.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true
+}

@@ -245,6 +245,37 @@ def check_adapter_gradients(model, logger=None):
     return stats
 
 
+def check_trainable_gradients(model, logger=None, require=()):
+    """After a backward pass: which trainable parameter groups received gradient?
+
+    Groups are top-level modules, with a BERT layer's cross-attention counted as its own group.
+    Returns {group: (tensors with a non-zero gradient, trainable tensors)}; raises if a group
+    named in `require` has trainable tensors and none of them got gradient. Used for
+    reranker-only fine-tuning, where everything that trains is a non-adapter weight and the
+    adapter check above has nothing to look at.
+    """
+    stats = {}
+    for k, p in model.named_parameters():
+        if not p.requires_grad:
+            continue
+        name = k[7:] if k.startswith('module.') else k
+        group = 'crossattention' if '.crossattention.' in name else name.split('.')[0]
+        got, tot = stats.get(group, (0, 0))
+        stats[group] = (got + int(p.grad is not None and bool(p.grad.abs().sum() > 0)), tot + 1)
+    if logger is not None:
+        logger.info('[GRAD] trainable tensors with gradient after the first backward: %s'
+                    % ', '.join('%s %d/%d' % (g, a, b) for g, (a, b) in sorted(stats.items())))
+    missing = [g for g in require if g not in stats]
+    dead = [g for g in require if g in stats and stats[g][0] == 0]
+    if missing or dead:
+        raise RuntimeError(
+            'reranker-only training: %s%s. These parameters would not train and the run would '
+            'report a fine-tuned reranker that is the starting one.'
+            % ('no trainable tensors in %s; ' % missing if missing else '',
+               'no gradient reached %s' % dead if dead else ''))
+    return stats
+
+
 def setup_lora_backbones(model, cfg, logger=None):
     """Shared LoRA wiring for every model class that trains adapters on the trunk (SCA, the
     GRAM-LoRA parity baseline, the PMRL head): inject into the attention W_q/W_v of the three

@@ -25,7 +25,8 @@ import torch.nn as nn
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, ROOT)
 
-from model.lora import check_adapter_gradients, inject_lora      # noqa: E402
+from model.lora import (check_adapter_gradients, check_trainable_gradients,   # noqa: E402
+                        inject_lora)
 from utils.grad_checkpoint import checkpoint                     # noqa: E402
 
 
@@ -242,3 +243,31 @@ def test_guard_ignores_frozen_adapters_and_models_without_adapters():
     m.loss().backward()
     assert check_adapter_gradients(m) == {'audio_encoder': (1, 1)}
     assert check_adapter_gradients(nn.Linear(2, 2)) == {}
+
+
+class _Reranker(nn.Module):
+    def __init__(self, cut_cross=False):
+        super().__init__()
+        self.multimodal_encoder = nn.ModuleDict({'layer': nn.ModuleDict({
+            'attention': nn.Linear(4, 4), 'crossattention': nn.ModuleDict({'q': nn.Linear(4, 4)})})})
+        self.itm_head = nn.Linear(4, 2)
+        self.cut_cross = cut_cross
+        for k, p in self.named_parameters():
+            p.requires_grad = '.crossattention.' in k or k.startswith('itm_head')
+
+    def loss(self):
+        h = self.multimodal_encoder['layer']['crossattention']['q'](torch.randn(3, 4))
+        return self.itm_head(h.detach() if self.cut_cross else h).sum()
+
+
+def test_reranker_groups_are_reported_and_a_dead_group_stops_the_run():
+    m = _Reranker()
+    m.loss().backward()
+    assert check_trainable_gradients(m, require=('crossattention', 'itm_head')) == {
+        'crossattention': (2, 2), 'itm_head': (2, 2)}
+    dead = _Reranker(cut_cross=True)
+    dead.loss().backward()
+    with pytest.raises(RuntimeError, match="no gradient reached \\['crossattention'\\]"):
+        check_trainable_gradients(dead, require=('crossattention', 'itm_head'))
+    with pytest.raises(RuntimeError, match='no trainable tensors'):
+        check_trainable_gradients(m, require=('hidden_trans_vision_multimodal',))

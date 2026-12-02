@@ -97,8 +97,14 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
 
         if step == 0:
             # an adapter that gets no gradient is a silent no-op for the whole run: stop now
-            from model.lora import check_adapter_gradients
+            from model.lora import check_adapter_gradients, check_trainable_gradients
             check_adapter_gradients(model, LOGGER)
+            _m = model.module if hasattr(model, 'module') else model
+            check_trainable_gradients(
+                model, LOGGER,
+                require=(('crossattention', 'itm_head', 'hidden_trans_vision_multimodal',
+                          'hidden_trans_audio_multimodal')
+                         if getattr(_m, 'rerank_only', False) else ()))
 
         if not run_cfg.use_ddp:
             works = []

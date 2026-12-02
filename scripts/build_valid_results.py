@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""The results that can be used, and only those.  -> experiments/results/valid/RESULTS.md
+
+    python3 scripts/build_valid_results.py
+
+Every number is read from an evaluation log; nothing is typed in. A cell prints "--" when it
+has no usable result, and the reason is listed under the tables.
+
+What may appear here
+  - Baselines (GRAM, PMRL, BaryBind, HyperGRAM, VAST): released checkpoints or their authors'
+    code. The adapter bug (below) does not touch them.
+  - SCALAR: ONLY checkpoints trained after the gradient-checkpointing fix of 2 Dec 2026
+    (utils/grad_checkpoint.py). Before it, no LoRA run trained its vision or audio adapters.
+    Runs made with fixed code write their eval cells under workdir/fixed/, and this file reads
+    SCALAR from nowhere else -- so no earlier SCALAR number can leak in.
+  - Nothing from experiments/results/tables_final/, tables_archive/ or the pre-fix harvest files.
+"""
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import summarize_parity as sp  # noqa: E402
+
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex', 'audiocaps')
+LABEL = {'msrvtt': 'MSR-VTT', 'didemo': 'DiDeMo', 'activitynet': 'ActivityNet', 'vatex': 'VATEX',
+         'audiocaps': 'AudioCaps'}
+
+# cells that have a log but whose number must not be used, or that cannot be produced
+BLOCKED = {
+    ('*', 'audiocaps'): 'AudioCaps: 621 of 704 test videos report more frames in their header than '
+                        'they hold, so the loader mis-samples 1-3 of 8 frames for every method '
+                        '(harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.',
+    ('BaryBind (T-VA)', 'activitynet'): 'BaryBind on ActivityNet: its own evaluation code runs out of '
+                                        'memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.',
+}
+PENDING = {
+    'SCALAR': 'SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR '
+              'run was trained with frozen vision and audio encoders by mistake and is not reported.',
+    'SCALAR + reranker fix': 'SCALAR + reranker fix: to be run on the retrained SCALAR. The job queued '
+                             'on 2 Dec fine-tunes the reranker of the pre-fix model and is a test of '
+                             'the idea, not a result.',
+    'HyperGRAM': 'HyperGRAM: its retraining (authors\' code) did not start before the GPU project '
+                 'expired on 1 Dec 2026.',
+}
+
+TABLES = [
+    ('8 test frames', BENCHES, [
+        ('GRAM', 'rerank_swap/own_gram_%s'),
+        ('PMRL', 'pmrl_eval/%s'),
+        ('BaryBind (T-VA)', 'parity/barybind_fs8_%s'),
+        ('HyperGRAM', 'hgeval/%s'),
+        ('VAST (starting point)', 'rerank_swap/own_vast_%s'),
+        ('SCALAR', 'fixed/sca_fs8_%s'),
+        ('SCALAR + reranker fix', 'fixed/sca_rerank_fs8_%s'),
+    ]),
+    ("BaryBind's test frames (MSR-VTT 8, DiDeMo 32, ActivityNet 32, VATEX 16, AudioCaps 8)", BENCHES, [
+        ('GRAM', 'parity/gram_fsbb_%s'),
+        ('BaryBind (T-VA)', 'parity/barybind_fsbb_%s'),
+        ('HyperGRAM', 'hgeval_fsbb/%s'),
+        ('SCALAR', 'fixed/sca_fsbb_%s'),
+    ]),
+]
+TVA = ('Matched modalities (T-VA) on the two subtitle benchmarks',
+       (('msrvtt', 'fs8', 'MSR-VTT, 8 frames'), ('vatex', 'fs8', 'VATEX, 8 frames'),
+        ('vatex', 'fsbb', 'VATEX, 16 frames')),
+       [('GRAM', 'parity/gram_tva_%s_%s'), ('BaryBind (T-VA)', 'parity/barybind_%s_%s'),
+        ('SCALAR', 'fixed/sca_tva_%s_%s')])
+
+
+def workdir():
+    """The cluster's workdir when run there, else the cells the runner collected into the repo."""
+    live = os.path.join(REPO, 'workdir')
+    if os.path.isdir(os.path.join(live, 'rerank_swap')):
+        return live
+    return os.path.join(REPO, 'experiments', 'results', 'cells', 'workdir')
+
+
+def value(root, method, bench, rel, reasons):
+    for key in ((method, bench), ('*', bench)):
+        if key in BLOCKED:
+            reasons.setdefault(BLOCKED[key], None)
+            return '--'
+    path = os.path.join(root, rel)
+    v = sp.cell(path).get('itm') if os.path.isdir(path) else None
+    if v is None:
+        if method in PENDING:
+            reasons.setdefault(PENDING[method], None)
+        else:
+            reasons.setdefault('%s: no result in %s' % (method, rel), None)
+        return '--'
+    return '%.1f' % v
+
+
+def md_table(header, rows):
+    out = ['| ' + ' | '.join(header) + ' |', '|' + '---|' * len(header)]
+    out += ['| ' + ' | '.join(r) + ' |' for r in rows]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(REPO, 'experiments/results/valid/RESULTS.md'))
+    args = ap.parse_args()
+    root = workdir()
+    reasons, sources = {}, []
+    lines = ['# Valid results', '',
+             'Generated by `scripts/build_valid_results.py` from the evaluation logs. Do not edit by hand,',
+             'and do not copy numbers in from any other file.', '',
+             'Final two-stage text-to-video R@1, one evaluation environment. GRAM, PMRL and BaryBind are',
+             "their authors' released checkpoints (PMRL and BaryBind run by their own code). ActivityNet is",
+             'the subset without clips too short for the sampled frames (4,916 clips at 8 frames, 4,843 at',
+             '32); VATEX is the 431-clip gallery. In every cell shown the data loader replaced no test clip.',
+             '', '`--` = no usable result; the reasons are listed below the tables.', '']
+    for title, benches, rows in TABLES:
+        lines += ['## ' + title, '']
+        body = []
+        for method, pat in rows:
+            body.append([method] + [value(root, method, b, pat % b, reasons) for b in benches])
+            sources.append((title, method, pat % '<benchmark>'))
+        lines += md_table([''] + [LABEL[b] for b in benches], body) + ['']
+    title, cols, rows = TVA
+    lines += ['## ' + title, '']
+    body = []
+    for method, pat in rows:
+        body.append([method] + [value(root, method, b, pat % (fs, b), reasons) for b, fs, _ in cols])
+        sources.append((title, method, pat % ('<frames>', '<benchmark>')))
+    lines += md_table([''] + [c[2] for c in cols], body) + ['']
+    lines += ['## Why a cell is `--`', ''] + ['- ' + r for r in reasons] + ['']
+    lines += ['## Where each row is read from', '',
+              'Paths are under `workdir/` on the cluster (collected into `experiments/results/cells/workdir/`).', '']
+    lines += md_table(['Table', 'Row', 'Evaluation cell'],
+                      [[t.split(' (')[0], m, '`%s`' % p] for t, m, p in sources]) + ['']
+    lines += ['## Rules for this file', '',
+              '- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints',
+              '  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run',
+              "  counts only if its log shows every encoder's adapters receiving gradient",
+              '  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).',
+              '- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own',
+              "  recipe's checkpoint selection.",
+              '- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and',
+              '  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.', '']
+    text = '\n'.join(lines)
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, 'w') as f:
+        f.write(text)
+    print(text)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

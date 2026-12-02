@@ -3371,3 +3371,15 @@ collector: committed locally (local results (runner))
 2026-12-02T16:09:19 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60
 2026-12-02T16:14:28 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=60
 2026-12-02T16:19:46 submitted=0 finished=5 collected=5 invalid=0 | cluster: PENDING=55
+2026-12-02T16:26:48 submitted=0 finished=0 collected=0 invalid=0 | cluster: none
+2026-12-02T16:32:07 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T16:37:11 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T16:42:16 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T16:47:21 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T16:52:27 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T16:57:33 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T17:02:37 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T17:07:46 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T17:12:50 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-02T17:18:05 submitted=1 finished=0 collected=0 invalid=0 | cluster: PENDING=2
+2026-12-02T17:23:10 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=2

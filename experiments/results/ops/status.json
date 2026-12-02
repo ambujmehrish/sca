@@ -123,28 +123,12 @@
     "state": "CANCELLED"
    },
    {
-    "elapsed": "1-00:03:26",
-    "end": "2026-12-01T21:19:18",
-    "exit": "0:0",
-    "jobid": "65594172",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
-   },
-   {
     "elapsed": "00:00:00",
     "end": "2026-12-02T16:21:54",
     "exit": "0:0",
     "jobid": "65594173",
     "name": "fact-wavedec",
     "state": "CANCELLED"
-   },
-   {
-    "elapsed": "1-00:03:26",
-    "end": "2026-12-01T21:19:18",
-    "exit": "0:0",
-    "jobid": "65594177",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
    },
    {
     "elapsed": "00:00:00",
@@ -1594,5 +1578,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-02T20:32:39"
+ "updated": "2026-12-02T21:33:39"
 }

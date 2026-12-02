@@ -22,6 +22,35 @@ def _gather(t):
         return concat_all_gather(t)
     return t
 
+RERANKER_INPUT_PARAMS = ('hidden_trans_vision_multimodal.', 'hidden_trans_audio_multimodal.',
+                         'hidden_trans_subtitle_multimodal.', 'vision_frame_embedding',
+                         'audio_frame_embedding', 'vision_type_embeddings',
+                         'audio_type_embeddings', 'subtitle_type_embeddings')
+
+
+def is_reranker_param(name):
+    """True for the parameters only the stage-2 cross-encoder reads.
+
+    The reranker shares its BERT with the text encoder, so "the cross-encoder" is not a module
+    that can be trained on its own: the self-attention and feed-forward blocks also produce
+    feat_t and feat_s. What ONLY the reranker uses is
+      - each layer's cross-attention block (skipped when the BERT runs without
+        encoder_hidden_states, i.e. for every stage-1 text/subtitle embedding),
+      - the ITM head,
+      - the projections and frame/type embeddings that turn encoder outputs into the
+        cross-attention memory (get_multimodal_forward_input_*).
+    Training exactly these leaves every stage-1 embedding, and so every candidate list,
+    bit-for-bit unchanged. LoRA factors inside the cross-attention stay frozen: training W and
+    its adapter together moves the same matrix twice per step (see build_optimizer).
+    """
+    name = name[7:] if name.startswith('module.') else name
+    if 'lora_' in name:
+        return False
+    if name.startswith('itm_head.') or name.startswith(RERANKER_INPUT_PARAMS):
+        return True
+    return name.startswith('multimodal_encoder.') and '.crossattention.' in name
+
+
 # SCA: Spherical Centroid Alignment, a sibling of GRAM on the SAME trunk (config switch
 # model_type = gram | sca). Everything up to the contrastive features -- encoders, projections,
 # gathering, ITM machinery, cap/qa heads, the eval branch -- is inherited from GRAM unchanged;
@@ -130,6 +159,28 @@ class SCA(GRAM):
                 'sca_query_weighting (weights come from the query, not the slot count), or '
                 'turn off sca_frame_slots.')
 
+        # ---- reranker-only fine-tuning (phase 2): the stage-1 model is frozen and only the
+        # parameters is_reranker_param() names are trained, on the ITM loss alone, with
+        # negatives drawn by the score stage 1 uses at inference. itm_condition_keys lists the
+        # modality sets the reranker is fitted on; evaluation reranks with `va` on DiDeMo,
+        # ActivityNet and AudioCaps and with `vas` on MSR-VTT and VATEX.
+        self.rerank_only = bool(getattr(cfg, 'sca_rerank_only', False))
+        self.itm_condition_keys = [str(k) for k in (getattr(cfg, 'itm_condition_keys', None) or [])]
+        if self.rerank_only:
+            if not self.itm_condition_keys:
+                raise ValueError('sca_rerank_only needs itm_condition_keys, e.g. ["va", "vas"]: '
+                                 'the modality sets the reranker is evaluated with.')
+            bad = [k for k in self.itm_condition_keys if k not in ('va', 'vas')]
+            if bad:
+                raise ValueError('itm_condition_keys %r: only "va" and "vas" are supported.' % bad)
+            if self.itm_ratio <= 0:
+                raise ValueError('sca_rerank_only with itm_ratio <= 0 trains nothing.')
+            if self.frame_slots:
+                raise ValueError('sca_rerank_only is not wired for sca_frame_slots.')
+        elif self.itm_condition_keys:
+            raise ValueError('itm_condition_keys is only read with sca_rerank_only; the joint '
+                             'recipe takes itm_condition_key (one set).')
+
         # ---- S* semantic targets (built offline by data/semantic_targets.py) ----
         self.s_star_path = os.path.expandvars(getattr(cfg, 's_star_path', '') or '')
         # A3 ablation arm (S* = I) must be requested EXPLICITLY -- it is never a fallback
@@ -228,6 +279,9 @@ class SCA(GRAM):
 
         if isinstance(batch.raw_captions[0], list):
             batch.raw_captions = [i for j in batch.raw_captions for i in j]
+
+        if self.rerank_only:
+            return self._forward_rerank_only(batch)
 
         loss_dict = {}
         step = int(self.sca_step.item())
@@ -372,16 +426,91 @@ class SCA(GRAM):
             self.sca_step += 1
         return loss_dict
 
+    def train(self, mode=True):
+        """In reranker-only mode the frozen encoders stay in eval mode: their outputs are the
+        reranker's inputs, and at inference they come without dropout or layer drop."""
+        super().train(mode)
+        if getattr(self, 'rerank_only', False) and mode:
+            self.vision_encoder.eval()
+            self.audio_encoder.eval()
+        return self
+
+    @torch.no_grad()
+    def stage1_slots(self, batch):
+        """(feat_t, z, present, mods): the stage-1 embeddings of a batch, as inference sees them
+        -- no virtual mask, frozen modules in eval mode. Used by reranker-only training and by
+        scripts/mine_hard_negatives.py, so both rank clips with the same quantities."""
+        was = self.multimodal_encoder.training
+        self.multimodal_encoder.eval()
+        try:
+            feat_t = self.batch_get(batch, 'feat_t').float()
+            gallery = self._gallery_feats(batch)
+            mods = list(gallery.keys())
+            z = torch.stack([gallery[m].float() for m in mods], dim=1)          # (B, L, d)
+            present = torch.stack([(gallery[m].float().norm(dim=-1) > 0.5).float()
+                                   for m in mods], dim=1)                       # (B, L)
+        finally:
+            self.multimodal_encoder.train(was)
+        return feat_t, z, present, mods
+
+    def stage1_scores(self, feat_t, z, present):
+        """(Nt, Ng) stage-1 similarity, the score evaluation_mm ranks candidates by."""
+        if self.query_weighting:
+            return query_centroid_scores(feat_t, z, present, tau=self.sca_tau_w)
+        mu, _, _ = masked_spherical_mean(z, present)
+        return feat_t @ mu.T
+
+    def _forward_rerank_only(self, batch):
+        """ITM loss alone, with the candidates the reranker meets at inference.
+
+        For each modality set the evaluation reranks with (`va` -> the T-VA benchmarks, `vas`
+        -> the T-VAS ones) the negatives are drawn from the stage-1 score over exactly those
+        modalities: the pairwise query-weighted score, not a centroid weighted by the clip's
+        own caption. Stage 1 runs without gradient; nothing it depends on is trainable here.
+        """
+        if self.training:
+            # a module is born in training mode, so train() may never have run: make sure the
+            # frozen encoders feed the reranker what they feed it at inference
+            self.vision_encoder.eval()
+            self.audio_encoder.eval()
+        feat_t, z, present, mods = self.stage1_slots(batch)
+        rank = dist.get_rank() if dist.is_initialized() else 0
+        B = z.shape[0]
+        tau = self.sca_tau if torch.is_tensor(self.sca_tau) else torch.tensor(self.sca_tau)
+        tau = tau.clamp(min=1e-3).detach()
+        feat_t_all, z_all, pres_all = _gather(feat_t), _gather(z), _gather(present)
+        losses = []
+        for key in self.itm_condition_keys:
+            missing = [m for m in key if m not in mods]
+            if missing:
+                raise ValueError(
+                    'itm_condition_keys has %r but the batch carries no %s (modalities: %s). '
+                    'The reranker would be trained on a modality set the data does not have.'
+                    % (key, '/'.join(missing), ''.join(mods)))
+            cols = torch.tensor([mods.index(m) for m in key], device=z.device)
+            with torch.no_grad():
+                sim = self.stage1_scores(feat_t, z_all[:, cols], pres_all[:, cols]) / tau
+                simT = self.stage1_scores(feat_t_all, z[:, cols], present[:, cols]).T / tau
+            losses.append(self._itm_from_sims(batch, sim, simT, key, rank, B))
+        if self.training:
+            self.sca_step += 1
+        return {'loss_itm': sum(losses) / len(losses)}
+
     def _itm_loss(self, batch, feat_t32, mu_M_all, feat_t_all, mu_M, tau, rank, bs):
         """GRAM's hard-negative ITM, with negatives sampled from the centroid similarities
         instead of the volume (same trunk, same heads)."""
+        sim = feat_t32 @ mu_M_all.T / tau
+        simT = mu_M @ feat_t_all.T / tau
+        return self._itm_from_sims(batch, sim, simT,
+                                   str(getattr(self.config, 'itm_condition_key', 'va')), rank, bs)
+
+    def _itm_from_sims(self, batch, sim, simT, itm_key, rank, bs):
+        """ITM loss with negatives drawn from sim (text -> gathered clips) and simT (clip ->
+        gathered texts); itm_key names the modality set the cross-encoder reads."""
         caption_tokens = self.batch_get(batch, 'caption_tokens')
         input_ids, attention_mask = caption_tokens.input_ids, caption_tokens.attention_mask
         input_ids_collate = _gather(input_ids)
         attention_mask_collate = _gather(attention_mask)
-
-        sim = feat_t32 @ mu_M_all.T / tau
-        simT = mu_M @ feat_t_all.T / tau
 
         # WHICH MODALITIES THE RERANKER IS FITTED ON.
         #
@@ -393,7 +522,6 @@ class SCA(GRAM):
         # This was previously justified by "our training set carries no subtitles at all".
         # That is false: HyperGram's subtitle guard passes on annotations150k.json, and it
         # only passes at 100% coverage. Every clip we train on has one.
-        itm_key = str(getattr(self.config, 'itm_condition_key', 'va'))
         if itm_key not in ('va', 'vas', 'v'):
             raise ValueError('itm_condition_key=%r: expected one of va, vas, v -- it names the '
                              'modality set the reranker is trained on, and must be one the '

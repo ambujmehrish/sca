@@ -106,6 +106,34 @@ def build_optimizer(model, args, checkpoint_optim):
                 v.requires_grad = False
     lora_lr = getattr(args.run_cfg, 'lora_lr', None) or args.run_cfg.learning_rate * 0.1
 
+    # ---- Reranker-only fine-tuning (phase 2). Everything is frozen except the parameters only
+    # the stage-2 cross-encoder reads (model/sca.py::is_reranker_param), so the stage-1
+    # embeddings -- and the candidate lists -- cannot move. Applied after the LoRA freeze so it
+    # has the last word, and it refuses to run with an empty or an over-wide trainable set.
+    rerank_only = bool(getattr(args.model_cfg, 'sca_rerank_only', False))
+    if rerank_only:
+        from model.sca import is_reranker_param
+        if xenc_lr or xenc_layers or not freeze_mm:
+            raise ValueError('sca_rerank_only decides what trains by itself; drop xenc_lr, '
+                             'xenc_train_layers and lora_freeze_multimodal from the config.')
+        n_train = n_frozen = 0
+        kinds = set()
+        for k, v in model.named_parameters():
+            v.requires_grad = is_reranker_param(k)
+            if v.requires_grad:
+                n_train += v.numel()
+                kk = k[7:] if k.startswith('module.') else k
+                kinds.add('crossattention' if '.crossattention.' in kk else kk.split('.')[0])
+            else:
+                n_frozen += v.numel()
+        need = {'crossattention', 'itm_head', 'hidden_trans_vision_multimodal',
+                'hidden_trans_audio_multimodal'}
+        if not need <= kinds:
+            raise RuntimeError('sca_rerank_only: expected trainable groups %s, found %s -- the '
+                               'parameter naming has drifted.' % (sorted(need), sorted(kinds)))
+        LOGGER.info('[RERANK-ONLY] training %d parameters in %s; %d frozen'
+                    % (n_train, sorted(kinds), n_frozen))
+
     basic_params = []
     basic_params_name = []
     basic_params_no_decay = []
@@ -122,7 +150,7 @@ def build_optimizer(model, args, checkpoint_optim):
 
     xenc_params, xenc_params_no_decay, xenc_params_name = [], [], []
     for k, v in model.named_parameters():
-        if use_lora and not v.requires_grad:
+        if (use_lora or rerank_only) and not v.requires_grad:
             continue
         if xenc_lr and k.startswith('multimodal_encoder'):
             # its own group, so the cross-encoder can move at 1e-6 while the heads move at

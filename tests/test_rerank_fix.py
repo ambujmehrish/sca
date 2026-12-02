@@ -1,0 +1,291 @@
+"""The reranker fix: what trains, what the negatives are, how batches are built."""
+import os
+import sys
+from types import SimpleNamespace
+
+import pytest
+import torch
+import torch.nn as nn
+from easydict import EasyDict as edict
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, ROOT)
+
+from model.centroid import query_centroid_scores          # noqa: E402
+from model.sca import SCA, is_reranker_param              # noqa: E402
+from utils import hard_batches as hb                      # noqa: E402
+
+
+# ---------------------------------------------------------------- what trains
+@pytest.mark.parametrize('name', [
+    'multimodal_encoder.bert.encoder.layer.0.crossattention.self.query.weight',
+    'multimodal_encoder.bert.encoder.layer.11.crossattention.output.LayerNorm.bias',
+    'module.multimodal_encoder.bert.encoder.layer.3.crossattention.self.value.base.weight',
+    'itm_head.linear1.weight', 'hidden_trans_vision_multimodal.0.weight',
+    'hidden_trans_audio_multimodal.1.bias', 'hidden_trans_subtitle_multimodal.0.weight',
+    'vision_frame_embedding', 'audio_frame_embedding', 'vision_type_embeddings',
+    'audio_type_embeddings', 'subtitle_type_embeddings'])
+def test_reranker_only_parameters_train(name):
+    assert is_reranker_param(name)
+
+
+@pytest.mark.parametrize('name', [
+    'multimodal_encoder.bert.encoder.layer.0.attention.self.query.weight',     # text encoder
+    'multimodal_encoder.bert.encoder.layer.0.intermediate.dense.weight',
+    'multimodal_encoder.bert.embeddings.word_embeddings.weight',
+    'multimodal_encoder.bert.encoder.layer.0.crossattention.self.query.lora_A',  # adapter
+    'vision_encoder.visual.blocks.0.attn.q_proj.weight', 'audio_encoder.encoder.layers.0.fc1.weight',
+    'contra_head_t.weight', 'contra_head_v.weight', 'contra_head_a.weight', 'sca_tau'])
+def test_everything_stage_one_reads_stays_frozen(name):
+    assert not is_reranker_param(name)
+
+
+class _Toy(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.multimodal_encoder = nn.ModuleDict({'bert': nn.ModuleDict({
+            'attention': nn.Linear(4, 4), 'crossattention': nn.Linear(4, 4)})})
+        self.itm_head = nn.Linear(4, 2)
+        self.hidden_trans_vision_multimodal = nn.Linear(4, 4)
+        self.hidden_trans_audio_multimodal = nn.Linear(4, 4)
+        self.vision_encoder = nn.Linear(4, 4)
+        self.contra_head_t = nn.Linear(4, 4)
+
+
+def _args(**model):
+    return edict(model_cfg=dict(vision_encoder_type='evaclip01_giant', use_lora=True, **model),
+                 run_cfg=dict(learning_rate=2e-5, weight_decay=0.01, new_params_name=[], new_lr=0,
+                              clip_lr=5e-7, optim='adamw', betas=[0.9, 0.98]))
+
+
+def test_optimizer_trains_exactly_the_reranker_parameters():
+    from utils.build_optimizer import build_optimizer
+    m = _Toy()
+    opt = build_optimizer(m, _args(sca_rerank_only=True), None)
+    train = {k for k, v in m.named_parameters() if v.requires_grad}
+    assert train == {k for k, _ in m.named_parameters() if is_reranker_param(k)}
+    assert any('.crossattention.' in k for k in train) and not any('vision_encoder' in k for k in train)
+    in_opt = {id(p) for g in opt.param_groups for p in g['params']}
+    assert in_opt == {id(v) for v in m.parameters() if v.requires_grad}
+    assert all(g['lr'] == 2e-5 for g in opt.param_groups if g['params'])
+
+
+def test_optimizer_refuses_a_drifted_parameter_naming():
+    from utils.build_optimizer import build_optimizer
+    m = _Toy()
+    m.itm_head = None
+    m.match_head = nn.Linear(4, 2)          # renamed: nothing would train it
+    with pytest.raises(RuntimeError, match='naming has drifted'):
+        build_optimizer(m, _args(sca_rerank_only=True), None)
+
+
+# ---------------------------------------------------------------- the negatives
+class _Bert(nn.Module):
+    def __init__(self, d=8):
+        super().__init__()
+        self.emb = nn.Embedding(50, d)
+        self.mix = nn.Linear(d, d)
+
+    def forward(self, input_ids, attention_mask, encoder_hidden_states):
+        h = self.emb(input_ids) + self.mix(encoder_hidden_states.float().mean(1, keepdim=True))
+        return SimpleNamespace(last_hidden_state=h)
+
+
+class _Fake(SCA):
+    """SCA's reranker-only path with the encoders replaced by fixed tensors."""
+
+    def __init__(self, mods='vas', keys=('va', 'vas')):
+        nn.Module.__init__(self)
+        self.config = edict(itm_neg_topk=0, itm_num_neg=1)
+        self.itm_condition_keys, self.rerank_only = list(keys), True
+        self.query_weighting, self.sca_tau_w, self.sca_tau, self.itm_ratio = True, 0.1, 0.07, 1.0
+        self.register_buffer('sca_step', torch.zeros((), dtype=torch.long))
+        self.multimodal_encoder = nn.ModuleDict({'bert': _Bert()})
+        self.itm_head = nn.Sequential(nn.Identity())
+        self._head = nn.Linear(8, 2)
+        self.itm_head.forward = lambda x: self._head(x.float())
+        self.vision_encoder, self.audio_encoder = nn.Dropout(0.5), nn.Dropout(0.5)
+        self.mods = mods
+        self.seen = []
+
+    def batch_get(self, batch, key):
+        return batch[key]
+
+    def _gallery_feats(self, batch):
+        return {m: batch['feat_' + m] for m in self.mods}
+
+    def _itm_from_sims(self, batch, sim, simT, key, rank, bs):
+        self.seen.append((key, sim.clone(), simT.clone()))
+        return SCA._itm_from_sims(self, batch, sim, simT, key, rank, bs)
+
+
+def _batch(B=6, d=8, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    unit = lambda *s: torch.nn.functional.normalize(torch.randn(*s, generator=g), dim=-1)  # noqa: E731
+    b = {'feat_t': unit(B, d), 'feat_v': unit(B, d), 'feat_a': unit(B, d), 'feat_s': unit(B, d),
+         'raw_subtitles': ['x'] * B, 'raw_captions': ['c'] * B,
+         'caption_tokens': SimpleNamespace(input_ids=torch.randint(0, 50, (B, 5), generator=g),
+                                           attention_mask=torch.ones(B, 5, dtype=torch.long)),
+         'condition_feats_va': torch.randn(B, 3, 8, generator=g),
+         'condition_feats_vas': torch.randn(B, 4, 8, generator=g)}
+    return edict(b)
+
+
+def test_negatives_come_from_the_stage1_score_of_each_modality_set():
+    """Each evaluated modality set draws its negatives from the pairwise query-weighted score
+    over exactly its modalities -- what ranks the candidates at inference."""
+    f = _Fake().train()
+    b = _batch()
+    out = f._forward_rerank_only(b)
+    assert set(out) == {'loss_itm'} and out['loss_itm'].requires_grad and torch.isfinite(out['loss_itm'])
+    assert [k for k, _, _ in f.seen] == ['va', 'vas']
+    z = torch.stack([b.feat_v, b.feat_a, b.feat_s], dim=1)
+    pres = torch.ones(6, 3)
+    for (key, sim, simT), cols in zip(f.seen, ([0, 1], [0, 1, 2])):
+        want = query_centroid_scores(b.feat_t, z[:, cols], pres[:, cols], tau=0.1) / 0.07
+        assert torch.allclose(sim, want, atol=1e-5) and torch.allclose(simT, want.T, atol=1e-5)
+        assert not sim.requires_grad
+    # the two sets rank differently, so one set's negatives cannot stand in for the other's
+    assert not torch.allclose(f.seen[0][1], f.seen[1][1])
+
+
+def test_a_modality_set_the_batch_lacks_is_refused():
+    f = _Fake(mods='va').train()
+    with pytest.raises(ValueError, match='carries no s'):
+        f._forward_rerank_only(_batch())
+
+
+def test_frozen_encoders_stay_in_eval_mode_while_the_reranker_trains():
+    f = _Fake()
+    f.train()
+    assert f.training and not f.vision_encoder.training and not f.audio_encoder.training
+    assert f.multimodal_encoder.training
+    f.eval()
+    assert not f.training and not f.multimodal_encoder.training
+
+
+def test_frozen_encoders_are_in_eval_mode_from_the_first_step():
+    """Nothing calls train() before step 1, so the forward pass itself must set them."""
+    f = _Fake()
+    assert f.vision_encoder.training                 # as constructed
+    f._forward_rerank_only(_batch())
+    assert not f.vision_encoder.training and not f.audio_encoder.training
+
+
+def test_joint_recipe_loss_is_unchanged_by_the_refactor():
+    """_itm_loss (T9's path) still draws from feat_t @ mu and reads itm_condition_key."""
+    f = _Fake()
+    f.config.itm_condition_key = 'va'
+    b = _batch()
+    mu = torch.nn.functional.normalize(torch.randn(6, 8, generator=torch.Generator().manual_seed(1)), dim=-1)
+    SCA._itm_loss(f, b, b.feat_t, mu, b.feat_t, mu, torch.tensor(0.07), 0, 6)
+    key, sim, simT = f.seen[-1]
+    assert key == 'va'
+    assert torch.allclose(sim, b.feat_t @ mu.T / 0.07) and torch.allclose(simT, mu @ b.feat_t.T / 0.07)
+
+
+# ---------------------------------------------------------------- the batches
+def _nbrs(n=400, k=10, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    out = {}
+    for i in range(n):
+        cand = [j for j in torch.randperm(n, generator=g).tolist() if j != i][:k]
+        out[i] = cand
+    return list(range(n)), out
+
+
+def test_every_clip_is_used_once_per_epoch_and_ranks_partition_each_batch():
+    members, nbrs = _nbrs()
+    world, bs = 4, 8
+    per_rank = [list(hb.NeighbourBatchSampler(members, nbrs, bs, world, r, group=11, seed=3))
+                for r in range(world)]
+    assert all(len(p) == 400 // 32 for p in per_rank)
+    seen = []
+    for step in range(len(per_rank[0])):
+        glob = [i for r in range(world) for i in per_rank[r][step]]
+        assert len(glob) == 32 and len(set(glob)) == 32
+        assert all(len(per_rank[r][step]) == bs for r in range(world))
+        seen += glob
+    assert len(seen) == len(set(seen)) == 384
+
+
+def test_batches_are_made_of_mined_neighbours():
+    """In the first global batch (nothing used yet) every non-seed clip is a mined neighbour
+    of a clip in the same batch; a random batch of 32 from 400 would almost never be."""
+    members, nbrs = _nbrs()
+    s = hb.NeighbourBatchSampler(members, nbrs, 32, 1, 0, group=11, seed=0)
+    first = s.global_batches(0)[0]
+    linked = sum(any(c in nbrs[o] for o in first) for c in first)
+    assert linked >= len(first) - 3          # all but the (three) seeds
+
+
+def test_epochs_differ_and_are_reproducible_across_ranks():
+    members, nbrs = _nbrs()
+    a = hb.NeighbourBatchSampler(members, nbrs, 8, 4, 0, group=11, seed=5)
+    b = hb.NeighbourBatchSampler(members, nbrs, 8, 4, 0, group=11, seed=5)
+    e0, e1 = list(a), list(a)
+    assert e0 != e1 and e0 == list(b)
+
+
+def test_sampler_refuses_what_it_cannot_do():
+    members, nbrs = _nbrs(n=20, k=3)
+    with pytest.raises(ValueError):
+        hb.NeighbourBatchSampler(members, nbrs, 8, 4, 0, group=4)      # 20 clips < one batch of 32
+    with pytest.raises(ValueError):
+        hb.NeighbourBatchSampler(members, nbrs, 2, 2, 0, group=1)
+
+
+def test_merge_ranked_interleaves_and_deduplicates():
+    assert hb.merge_ranked([[1, 2, 3, 4], [2, 9, 1, 7]], 5) == [1, 2, 9, 3, 4]
+    assert hb.merge_ranked([[5, 6]], 2) == [5, 6]
+
+
+class _DS:
+    def __init__(self, ids):
+        self.annos = [{'clip_id': i} for i in ids]
+
+
+def _mined(tmp_path, ids, nb, **extra):
+    p = tmp_path / 'n.pt'
+    torch.save(dict({'ids': ids, 'neighbours': torch.tensor(nb)}, **extra), p)
+    return str(p)
+
+
+def test_neighbour_file_is_mapped_by_clip_id_not_by_position(tmp_path):
+    p = _mined(tmp_path, ['c', 'a', 'b'], [[1, 2], [0, 2], [0, 1]])
+    members, nbrs = hb.load_neighbours(p, _DS(['a', 'b', 'c']))
+    assert members == [2, 0, 1] and nbrs[2] == [0, 1] and nbrs[0] == [2, 1]
+
+
+def test_neighbour_file_must_cover_the_dataset(tmp_path):
+    p = _mined(tmp_path, ['a', 'b'], [[1], [0]])
+    with pytest.raises(RuntimeError, match='covers 2 clips'):
+        hb.load_neighbours(p, _DS(['a', 'b', 'c']))
+    assert hb.load_neighbours(p, _DS(['a', 'b', 'c']), allow_subset=True)[0] == [0, 1]
+    q = _mined(tmp_path, ['a', 'b'], [[1], [0]], excluded=['c'])        # unreadable clip, listed
+    assert hb.load_neighbours(q, _DS(['a', 'b', 'c']))[0] == [0, 1]
+
+
+def test_neighbour_file_from_another_corpus_or_with_self_neighbours_is_refused(tmp_path):
+    with pytest.raises(RuntimeError, match='does not have'):
+        hb.load_neighbours(_mined(tmp_path, ['a', 'zz'], [[1], [0]]), _DS(['a', 'b']))
+    with pytest.raises(RuntimeError, match='own neighbour'):
+        hb.load_neighbours(_mined(tmp_path, ['a', 'b'], [[0], [0]]), _DS(['a', 'b']))
+
+
+def test_phase2_config_differs_from_t9_only_where_the_fix_requires():
+    import json
+    t9 = json.load(open(os.path.join(ROOT, 'config/sca/ablations/T9_qweight_only.json')))
+    p2 = json.load(open(os.path.join(ROOT, 'config/sca/reranker/P2_mined_rerank.json')))
+    m = dict(p2['model_cfg'])
+    assert m.pop('sca_rerank_only') is True and m.pop('itm_condition_keys') == ['va', 'vas']
+    assert m.pop('itm_neg_topk') == 50                      # the depth evaluation reranks
+    assert m == t9['model_cfg']
+    tr, t9tr = dict(p2['data_cfg']['train'][0]), dict(t9['data_cfg']['train'][0])
+    assert tr.pop('hard_batch_group') == 51 and tr.pop('hard_batches') == '${SCA_P2_NEIGHBOURS}'
+    assert tr.pop('vision_sample_num') == 8 and t9tr.pop('vision_sample_num') == 2   # the test frame count
+    assert tr.pop('epoch') == 1 and t9tr.pop('epoch') == 5
+    assert tr == t9tr
+    assert p2['data_cfg']['val'] == []                      # no test data during training
+    r = p2['run_cfg']
+    assert r['learning_rate'] == t9['run_cfg']['learning_rate'] and r['save_final'] and not r['save_best']

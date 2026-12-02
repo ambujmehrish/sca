@@ -147,6 +147,11 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
         if global_step >= run_cfg.num_train_steps:
             break
     pbar.close()
+    # save_final: write the last step's weights when no validation runs during training (the
+    # loop above only saves at validation steps). Off by default.
+    if getattr(run_cfg, 'save_final', False):
+        model_saver.save(model, global_step, optimizer, {}, False)
+        LOGGER.info('[SAVE] final checkpoint at step %d' % global_step)
 
 
 

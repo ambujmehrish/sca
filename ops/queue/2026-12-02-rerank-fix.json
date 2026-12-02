@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-02-rerank-fix",
+ "what": "reranker fix in one job: mine SCALAR stage-1 top-50 over the 150k training clips, fine-tune only the reranker one epoch, evaluate 5 benchmarks (final checkpoint)",
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "post": {
+  "script": "summarize_rerank_fix.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/rerank_fix.txt"
+  ]
+ },
+ "collect": true
+}

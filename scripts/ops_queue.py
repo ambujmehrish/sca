@@ -47,6 +47,11 @@ ACCOUNT = HEADER_ACCOUNT            # kept for the header check; never submitted
 ACCOUNTS = ("IscrC_HYMISS", "IscrC_RHYME_0")
 EVAL_ACCOUNT = ACCOUNTS[0]
 NEW_RULES_FROM = "2026-12-02"       # request ids (dated) from here on must name an account
+# Training on the ISCRA-C accounts needs the user's approval per script. Each entry: the script,
+# and the one account it may run on.
+#   rerank_fix.sh  approved 2 Dec 2026 ("go ahead with reranker fix only (one job) on HYMISS"):
+#                  mining + one reranker-only fine-tuning epoch + evaluation, about 3-4 node-hours.
+APPROVED_TRAINING = {"rerank_fix.sh": "IscrC_HYMISS"}
 EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
                 "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh",
                 "pmrl_released.sh",
@@ -283,7 +288,10 @@ def validate(req, stem: str, repo: Path, known_ids: Optional[set] = None) -> lis
         if acc not in ACCOUNTS:
             errs.append(f"account: required, one of {list(ACCOUNTS)} ({HEADER_ACCOUNT} expired "
                         f"on 1 Dec 2026)")
-        elif req.get("script") not in EVAL_SCRIPTS:
+        elif req.get("script") in APPROVED_TRAINING and APPROVED_TRAINING[req["script"]] != acc:
+            errs.append(f"account: {req['script']} is approved for "
+                        f"{APPROVED_TRAINING[req['script']]} only")
+        elif req.get("script") not in EVAL_SCRIPTS and req.get("script") not in APPROVED_TRAINING:
             errs.append(f"account: {acc} is for evaluation and CPU audits only; script must be "
                         f"one of {sorted(EVAL_SCRIPTS)}")
         elif not isinstance(sb_, dict) or not isinstance(sb_.get("time"), str) \

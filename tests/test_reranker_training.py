@@ -20,7 +20,9 @@ import re
 
 SRC = open('model/sca.py').read()
 _start = SRC.index('def _itm_loss')
-_after = SRC.find('\n    def ', _start + 10)
+# the loss body lives in _itm_from_sims, which _itm_loss (joint recipe) and the reranker-only
+# path both call; the block under test is the pair
+_after = SRC.find('\n    def ', SRC.index('def _itm_from_sims') + 10)
 BLOCK = SRC[_start:_after if _after > 0 else len(SRC)]
 
 

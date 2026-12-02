@@ -1,0 +1,133 @@
+#!/bin/bash
+#SBATCH -A AIFAC_S07_041
+#SBATCH -p boost_usr_prod
+#SBATCH --qos=normal
+#SBATCH --time=06:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --gres=gpu:4
+#SBATCH --gpus-per-node=4
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=240G
+#SBATCH --job-name=rerankfix
+#SBATCH -o ./slurm_scripts/logs/rerankfix_%j.out
+#SBATCH -e ./slurm_scripts/logs/rerankfix_%j.out
+# The reranker fix, start to finish, in ONE job (approved for IscrC_HYMISS on 2 Dec 2026).
+#
+# SCALAR's stage 1 beats GRAM's on every benchmark, and its reranker gives most of that back.
+# The reranker was trained on easy in-batch negatives, picked by a score stage 1 does not use at
+# inference, on video+audio only. This job fine-tunes ONLY the reranker of the trained T9 model
+# on the candidates stage 1 actually produces:
+#
+#   1 smoke   mine 2,048 clips and run 6 training steps on them (fail early, minutes)
+#   2 mine    rank the 150k training corpus with T9's stage 1 (8 frames, query-weighted
+#             centroid, video+audio and video+audio+subtitle): each clip's top-50
+#   3 train   one epoch, batches built from those neighbours; only the cross-attention blocks,
+#             the ITM head and the cross-encoder's input projections train (everything stage 1
+#             reads is frozen), ITM loss alone, both modality sets
+#   4 eval    the five benchmarks at 8 frames, final checkpoint
+#   5 check   stage-1 R@1 must equal T9's on every benchmark: the candidate lists did not move
+#
+# Every stage is skipped when its output exists, so a resubmission continues. No test data is
+# read before stage 4, and nothing is selected on it: one configuration, final checkpoint.
+set -uo pipefail
+source "${SCA_ENV_RC:-/leonardo_work/AIFAC_S07_041/sca_env.rc}"
+cd "$CODE_DIR"
+[ -f "$MODELS_DIR/env.sh" ] && source "$MODELS_DIR/env.sh" \
+  || { echo "FATAL: $MODELS_DIR/env.sh not found -- run scripts/prefetch_models.py first" >&2; exit 1; }
+export WANDB_MODE=offline GRAM_MP_CTX=forkserver PYTHONUNBUFFERED=1
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/cell_done.sh" || { echo "FATAL: cannot source scripts/cell_done.sh" >&2; exit 2; }
+command -v claim_outdir >/dev/null && command -v cell_is_done >/dev/null || {
+  echo "FATAL: sourced scripts/cell_done.sh but its functions are not defined." >&2; exit 2; }
+# shellcheck source=/dev/null
+source "$CODE_DIR/scripts/parity_common.sh" || exit 2
+mkdir -p slurm_scripts/logs
+
+CFG=config/sca/reranker/P2_mined_rerank.json
+RUN=workdir_pretrain/p2_mined_rerank
+SMOKE=workdir_pretrain/p2_smoke
+EVAL=workdir/rerank_p2
+FATAL_RE='Traceback \(most recent call last\)|OutOfMemoryError|ChildFailedError'
+GPUS="${SLURM_GPUS_ON_NODE:-4}"
+mkdir -p "$RUN" "$SMOKE" "$EVAL"
+claim_outdir "$RUN" || exit 2
+
+check_ckpt sca || exit 2
+export SCA_P2_INIT; SCA_P2_INIT="$(realpath "$(ckpt_for sca)")"
+[ -f "$SCA_CACHE_ROOT/s_star_150k.pt" ] || { echo "FATAL: $SCA_CACHE_ROOT/s_star_150k.pt missing (the config names it)" >&2; exit 2; }
+echo "init (T9 final checkpoint): $SCA_P2_INIT"
+echo "config                    : $CFG"
+
+launch() {            # launch <log> <port> <script> [args...]: one DDP run, ended on a fatal error
+  local log="$1" port="$2"; shift 2
+  EXIT_WATCH_FATAL="$FATAL_RE" exit_watch "$log" '' 0 -- \
+    srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node "$GPUS" \
+      --master_port "$port" "$@"
+  local rc=$?
+  { grep -v -E "$PARITY_NOISE" "$log" || true; } | tail -25
+  return $rc
+}
+
+# ---- 1. smoke: both new code paths on 2,048 clips
+if [ ! -f "$SMOKE/.ok" ]; then
+  echo "== [smoke] START $(date +%T)"
+  rm -rf "$SMOKE"/ckpt "$SMOKE"/neighbours.pt*
+  MINE_OUT="$CODE_DIR/$SMOKE/neighbours.pt" MINE_LIMIT=2048 SCA_P2_NEIGHBOURS=unused \
+    launch "$SMOKE/mine.log" 9811 scripts/mine_hard_negatives.py --config "$CFG" --output_dir "$SMOKE/mine" \
+    || { echo "== [smoke] FAILED: mining" >&2; exit 1; }
+  [ -f "$SMOKE/neighbours.pt" ] || { echo "== [smoke] FAILED: no neighbour file" >&2; exit 1; }
+  python3 - "$CFG" "$SMOKE/cfg.json" <<'PY' || exit 2
+import json, sys
+c = json.load(open(sys.argv[1]))
+t = c['data_cfg']['train'][0]
+t.pop('epoch'); t['steps'] = 6; t['epoch'] = 0; t['hard_batches_subset'] = True
+json.dump(c, open(sys.argv[2], 'w'), indent=1)
+PY
+  SCA_P2_NEIGHBOURS="$CODE_DIR/$SMOKE/neighbours.pt" \
+    launch "$SMOKE/train.log" 9812 ./run.py --config "$SMOKE/cfg.json" --output_dir "$SMOKE" \
+    || { echo "== [smoke] FAILED: training" >&2; exit 1; }
+  grep -q '\[RERANK-ONLY\] training' "$SMOKE/train.log" && ls "$SMOKE"/ckpt/model_step_*.pt >/dev/null 2>&1 \
+    || { echo "== [smoke] FAILED: no reranker-only optimizer line or no final checkpoint" >&2; exit 1; }
+  grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[MINE\] [0-9]' "$SMOKE"/train.log "$SMOKE"/mine.log | sed 's/^.*INFO - [^ ]* -  *//'
+  rm -f "$SMOKE"/ckpt/*.pt; touch "$SMOKE/.ok"
+  echo "== [smoke] OK $(date +%T)"
+else echo "== [smoke] already done, skip"; fi
+
+# ---- 2. mine the whole training corpus
+NB="$CODE_DIR/$RUN/neighbours.pt"
+if [ ! -f "$NB" ]; then
+  echo "== [mine] START $(date +%T)"
+  MINE_OUT="$NB" SCA_P2_NEIGHBOURS=unused \
+    launch "$RUN/mine.log" 9813 scripts/mine_hard_negatives.py --config "$CFG" --output_dir "$RUN/mine" \
+    || { echo "== [mine] FAILED" >&2; exit 1; }
+  [ -f "$NB" ] || { echo "== [mine] FAILED: no neighbour file" >&2; exit 1; }
+  echo "== [mine] OK $(date +%T)"
+else echo "== [mine] already done, skip"; fi
+grep -h '\[MINE\] [0-9]' "$RUN/mine.log" 2>/dev/null | sed 's/^.*INFO - [^ ]* -  *//'
+
+# ---- 3. fine-tune the reranker, one epoch, final checkpoint
+if ! ls "$RUN"/ckpt/model_step_*.pt >/dev/null 2>&1 || [ ! -f "$RUN/.trained" ]; then
+  echo "== [train] START $(date +%T)"
+  rm -f "$RUN"/ckpt/*.pt
+  SCA_P2_NEIGHBOURS="$NB" launch "$RUN/train.log" 9814 ./run.py --config "$CFG" --output_dir "$RUN" \
+    || { echo "== [train] FAILED" >&2; exit 1; }
+  grep -q '\[SAVE\] final checkpoint' "$RUN/train.log" && ls "$RUN"/ckpt/model_step_*.pt >/dev/null 2>&1 \
+    || { echo "== [train] FAILED: no final checkpoint" >&2; exit 1; }
+  touch "$RUN/.trained"
+  echo "== [train] OK $(date +%T)"
+else echo "== [train] already done, skip"; fi
+grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[SAVE\]' "$RUN/train.log" | sed 's/^.*INFO - [^ ]* -  *//'
+P2_CKPT="$(ls "$RUN"/ckpt/model_step_*.pt | sort -V | tail -1)"
+echo "phase-2 final checkpoint: $P2_CKPT"
+
+# ---- 4. evaluate: five benchmarks, 8 frames, the reported configs
+rc_all=0
+for bench in msrvtt didemo activitynet vatex audiocaps; do
+  run_cell "$EVAL/$bench" "$(cfg_for sca "$bench" fs8)" "$P2_CKPT" || rc_all=1
+done
+
+# ---- 5. the candidate lists must not have moved, then the table
+python3 scripts/summarize_rerank_fix.py --out experiments/results/harvest/rerank_fix.txt || rc_all=1
+echo "EXIT=$rc_all DONE $(date +%T)"
+exit $rc_all

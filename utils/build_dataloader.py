@@ -44,7 +44,11 @@ def create_train_dataloaders(args):
             epoch = d_cfg['epoch']
             train_steps.append(int((len(dataset) // batch_size) * epoch))
 
-        loader = build_dataloader(dataset, collate_fn, True, batch_size // args.run_cfg.gradient_accumulation_steps , n_workers, worker_init_fn, use_sampler)
+        if d_cfg.get('hard_batches'):
+            loader = build_hard_batch_loader(dataset, collate_fn, batch_size, n_workers,
+                                             worker_init_fn, d_cfg, args)
+        else:
+            loader = build_dataloader(dataset, collate_fn, True, batch_size // args.run_cfg.gradient_accumulation_steps , n_workers, worker_init_fn, use_sampler)
 
         dataloaders.append(loader)
         loader_names.append(f'{task}--{name}')
@@ -108,6 +112,33 @@ def create_val_dataloaders(args):
         task_name = f'{task}--{name}'
         dataloaders[task_name] = PrefetchLoader(loader)
     return dataloaders
+
+
+def build_hard_batch_loader(dataset, collate_fn, batch_size, n_workers, worker_init_fn, d_cfg, args):
+    """Training loader whose batches are groups of mined stage-1 neighbours (utils/hard_batches.py).
+
+    data_cfg.train[i] keys: hard_batches (file from scripts/mine_hard_negatives.py),
+    hard_batch_group (clips per group, the clip plus its neighbours), hard_batches_subset
+    (smoke runs: the file covers part of the corpus)."""
+    from utils.hard_batches import NeighbourBatchSampler, load_neighbours
+    if args.run_cfg.gradient_accumulation_steps != 1:
+        raise ValueError('hard_batches with gradient accumulation: the in-batch negatives of an '
+                         'accumulated step would come from different neighbour groups.')
+    if 'hard_batch_group' not in d_cfg:
+        raise KeyError('hard_batches needs hard_batch_group (clips per neighbour group).')
+    world = dist.get_world_size()
+    if batch_size % world:
+        raise ValueError('batch_size %d is not divisible by %d ranks.' % (batch_size, world))
+    members, nbrs = load_neighbours(d_cfg['hard_batches'], dataset,
+                                    allow_subset=bool(d_cfg.get('hard_batches_subset', False)))
+    sampler = NeighbourBatchSampler(members, nbrs, batch_size // world, world, dist.get_rank(),
+                                    int(d_cfg['hard_batch_group']), seed=int(args.run_cfg.seed))
+    LOGGER.info('[HARD-BATCH] %d clips with mined neighbours, %d global batches of %d per epoch, '
+                'groups of %d' % (len(members), len(sampler), batch_size, sampler.group))
+    mp_ctx = (os.environ.get('GRAM_MP_CTX') or None) if n_workers else None
+    return DataLoader(dataset, batch_sampler=sampler, num_workers=n_workers, pin_memory=True,
+                      collate_fn=collate_fn, worker_init_fn=worker_init_fn,
+                      multiprocessing_context=mp_ctx)
 
 
 def build_dataloader(dataset, collate_fn, is_train, batch_size, n_workers=None, worker_init_fn=None, use_sampler=True):

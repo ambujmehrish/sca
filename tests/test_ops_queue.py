@@ -634,3 +634,17 @@ def test_every_queueable_repo_script_respects_the_limits():
     for p in sorted(Path(root, "slurm_scripts").glob("*.sh")):
         errs = [e for e in q.script_limits(p) if "no #SBATCH header" not in e]
         assert not errs, (p.name, errs)
+
+
+def test_approved_training_runs_only_on_its_account_and_within_the_cap(repo):
+    (repo / "slurm_scripts" / "rerank_fix.sh").write_text(HEADER)
+    ok = {"id": "r1", "what": "x", "script": "rerank_fix.sh", "account": "IscrC_HYMISS",
+          "sbatch": {"time": "06:00:00"}}
+    assert q.validate(ok, "r1", repo) == []
+    assert any("approved for IscrC_HYMISS only" in e
+               for e in q.validate(dict(ok, account="IscrC_RHYME_0"), "r1", repo))
+    assert any("at most 6:00:00" in e
+               for e in q.validate(dict(ok, sbatch={"time": "08:00:00"}), "r1", repo))
+    (repo / "slurm_scripts" / "run_pretrain.sh").write_text(HEADER)
+    assert any("evaluation and CPU audits only" in e
+               for e in q.validate(dict(ok, script="run_pretrain.sh"), "r1", repo))

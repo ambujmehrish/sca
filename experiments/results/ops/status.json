@@ -169,6 +169,14 @@
     "jobid": "65947435",
     "name": "audit_lora",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:11",
+    "end": "2026-12-03T13:00:02",
+    "exit": "0:0",
+    "jobid": "66059440",
+    "name": "diag_queue",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -305,7 +313,8 @@
   "2026-12-02-audit-lora-weights",
   "2026-12-02-eval-fixed-t9",
   "2026-12-02-rerank-fix",
-  "2026-12-02-retrain-fixed-t9"
+  "2026-12-02-retrain-fixed-t9",
+  "2026-12-03-diag-queue"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1568,7 +1577,21 @@
    "submit_error": null,
    "submitted": "2026-12-02T18:15:04",
    "waiting_for": null
+  },
+  "2026-12-03-diag-queue": {
+   "collected": "2026-12-03T13:04:39",
+   "finished": "2026-12-03T13:04:39",
+   "invalid": null,
+   "jobid": "66059440",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-03T12:59:31",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-03T12:48:57"
+ "updated": "2026-12-03T13:04:39"
 }

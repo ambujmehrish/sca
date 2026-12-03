@@ -177,6 +177,14 @@
     "jobid": "66059440",
     "name": "diag_queue",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:17",
+    "end": "2026-12-03T14:07:23",
+    "exit": "0:0",
+    "jobid": "66066253",
+    "name": "diag_queue",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -314,7 +322,8 @@
   "2026-12-02-eval-fixed-t9",
   "2026-12-02-rerank-fix",
   "2026-12-02-retrain-fixed-t9",
-  "2026-12-03-diag-queue"
+  "2026-12-03-diag-queue",
+  "2026-12-03-diag-queue-2"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1591,7 +1600,21 @@
    "submit_error": null,
    "submitted": "2026-12-03T12:59:31",
    "waiting_for": null
+  },
+  "2026-12-03-diag-queue-2": {
+   "collected": "2026-12-03T14:11:33",
+   "finished": "2026-12-03T14:11:33",
+   "invalid": null,
+   "jobid": "66066253",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-03T14:06:23",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-03T13:50:41"
+ "updated": "2026-12-03T14:11:33"
 }

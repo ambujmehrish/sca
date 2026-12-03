@@ -196,7 +196,7 @@
     "name": "retrainfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-03T04:39:41",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -1578,5 +1578,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-03T04:39:41"
+ "updated": "2026-12-03T05:40:19"
 }

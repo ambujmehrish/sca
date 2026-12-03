@@ -112,7 +112,7 @@ if ls "$OUTDIR"/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
     echo "       Use a different output_dir for this arm." >&2
     exit 3
   fi
-  RESUME="--resume true"; echo "RESUME from $OUTDIR/ckpt (provenance ok: $FP)"
+  RESUME="--resume"; echo "RESUME from $OUTDIR/ckpt (provenance ok: $FP)"
 else
   printf 'config=%s\nfingerprint=%s\nargs=%s\ncreated=%s\n' \
     "$CONFIG" "$FP" "$*" "$(date -Is)" > "$STAMP"

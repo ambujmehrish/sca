@@ -22,7 +22,7 @@ export WANDB_MODE=offline GRAM_MP_CTX=forkserver
 mkdir -p slurm_scripts/logs workdir/sca_ft_activitynet
 INIT="${SCA_PRETRAIN_CKPT:-$(ls -t ./workdir_pretrain/sca/ckpt/best_*.pt 2>/dev/null | head -1)}"
 [ -z "$INIT" ] && { echo "ERROR: no SCA pretrain ckpt -- run run_pretrain_sca.sh first or set SCA_PRETRAIN_CKPT"; exit 1; }
-RESUME=""; ls workdir/sca_ft_activitynet/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume true"
+RESUME=""; ls workdir/sca_ft_activitynet/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume"
 echo "START $(date +%T)  SCA finetune ActivityNet  (init=$INIT)"
 srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node 4 --master_port 9903 \
   ./run.py --config ./config/sca/finetune_cfg/retrieval-activitynet.json \

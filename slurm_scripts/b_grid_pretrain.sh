@@ -275,7 +275,7 @@ S_STAR="$SCA_CACHE_ROOT/s_star_150k.pt"
 
 RESUME=""
 if ls "$OUT"/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
-  RESUME="--resume true"; echo "RESUME: $OUT has an optimizer checkpoint -> continue"
+  RESUME="--resume"; echo "RESUME: $OUT has an optimizer checkpoint -> continue"
 else
   echo "FRESH: $OUT"
 fi

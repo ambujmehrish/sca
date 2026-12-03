@@ -24,7 +24,7 @@ export WANDB_MODE=offline
 export GRAM_MP_CTX=forkserver
 cd "$H"; mkdir -p slurm_scripts/logs workdir/finetune_activitynet
 INIT="$H/workdir_v2full/4model/ckpt/best_ret%tvas--msrvtt_ret_ret_area_forward.pt"
-RESUME=""; ls workdir/finetune_activitynet/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume true"
+RESUME=""; ls workdir/finetune_activitynet/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume"
 echo "START $(date +%T)  finetune ActivityNet from pretrained checkpoint  (init=$INIT)"
 srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node 4 --master_port 9897 \
   ./run.py --config ./config/gram/finetune_cfg/retrieval-activitynet.json \

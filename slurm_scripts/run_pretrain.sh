@@ -28,7 +28,7 @@ cd /leonardo_work/IscrC_GMEG/anag0000/HyperAlign
 # auto-resume: continue from the latest optimizer checkpoint after a crash
 RESUME=""
 if ls ./workdir_pretrain/4model/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
-  RESUME="--resume true"; echo "RESUME: checkpoint found -> continue"
+  RESUME="--resume"; echo "RESUME: checkpoint found -> continue"
 else
   echo "FRESH"
 fi

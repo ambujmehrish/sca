@@ -27,7 +27,7 @@ FT_OUTDIR="${FT_OUTDIR:-./workdir/gram_ft_msrvtt}"
 mkdir -p slurm_scripts/logs "$FT_OUTDIR"
 INIT="${GRAM_PRETRAIN_CKPT:-$(ls -t ./workdir_pretrain/gram/ckpt/best_*.pt 2>/dev/null | head -1)}"
 [ -z "$INIT" ] && { echo "ERROR: no GRAM-repro pretrain ckpt -- expected under ./workdir_pretrain/gram/ckpt or set GRAM_PRETRAIN_CKPT"; exit 1; }
-RESUME=""; ls "$FT_OUTDIR"/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume true"
+RESUME=""; ls "$FT_OUTDIR"/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume"
 echo "START $(date +%T)  GRAM-repro finetune MSR-VTT  (init=$INIT)"
 srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node 4 --master_port 9906 \
   ./run.py --config "$FT_CONFIG" \

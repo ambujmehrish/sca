@@ -17,7 +17,11 @@
 # no LoRA run trained its vision or audio adapters, so this is the first run of the method as
 # planned. Nothing else changes: config/sca/ablations/T9_qweight_only.json, --checkpointing true.
 #
-#   FIX_ARM  config name under config/sca/ablations/ (default T9_qweight_only)
+#   FIX_ARM          config name under config/sca/ablations/ (default T9_qweight_only)
+#   FIX_SMOKE_STEPS  timing run: train only this many steps of the same recipe (no validation,
+#                    no checkpoint, its own directory) and report whether every encoder's
+#                    adapters receive gradient, the seconds per step, the peak GPU memory and
+#                    the length that projects for the full run. Not a result.
 #
 # Output: workdir_pretrain/fixed_<arm>/ (a new directory; the pre-fix runs are not touched).
 # The run stops at its first step unless every encoder's adapters receive gradient
@@ -44,6 +48,13 @@ ARM="${FIX_ARM:-T9_qweight_only}"
 CFG="config/sca/ablations/${ARM}.json"
 [ -f "$CFG" ] || { echo "FATAL: no config $CFG" >&2; exit 2; }
 OUT="workdir_pretrain/fixed_$(echo "$ARM" | tr 'A-Z' 'a-z')"
+SMOKE="${FIX_SMOKE_STEPS:-}"
+if [ -n "$SMOKE" ]; then
+  case "$SMOKE" in *[!0-9]*) echo "FATAL: FIX_SMOKE_STEPS='$SMOKE' is not a step count" >&2; exit 2 ;; esac
+  [ "$SMOKE" -ge 75 ] || { echo "FATAL: FIX_SMOKE_STEPS=$SMOKE: at least 75 steps are needed for two speed readings" >&2; exit 2; }
+  OUT="workdir_pretrain/fixed_smoke_$(echo "$ARM" | tr 'A-Z' 'a-z')"
+  rm -rf "$OUT"                      # a timing run keeps nothing; never the real run's directory
+fi
 mkdir -p "$OUT"
 claim_outdir "$OUT" || exit 2
 python3 -c "
@@ -55,8 +66,14 @@ print('adapter fix present: utils/grad_checkpoint.py')" || { echo "FATAL: this c
 [ -f "$SCA_CACHE_ROOT/s_star_150k.pt" ] || { echo "FATAL: $SCA_CACHE_ROOT/s_star_150k.pt missing" >&2; exit 2; }
 
 RESUME=""
-if ls "$OUT"/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
-  RESUME="--resume true"; echo "RESUME: $OUT has an optimizer checkpoint -> continue"
+FULL_CFG="$CFG"
+if [ -n "$SMOKE" ]; then
+  # the same config with the step count cut and validation off; everything else untouched
+  CFG="$OUT/cfg_smoke.json"
+  python3 scripts/project_run_length.py --make-smoke-config "$FULL_CFG" "$CFG" "$SMOKE" || exit 2
+  echo "SMOKE: $SMOKE steps of $FULL_CFG -> $CFG (no validation, no checkpoint)"
+elif ls "$OUT"/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
+  RESUME="--resume"; echo "RESUME: $OUT has an optimizer checkpoint -> continue"
 else
   echo "FRESH: $OUT"
 fi
@@ -66,6 +83,12 @@ echo "outdir : $OUT"
 echo "START=$(date +%T)"
 
 LOG="$OUT/train_run.$(date +%m%d_%H%M).log"
+# the lines that say whether the run is healthy and how long it will take, as they are written
+# (the full log stays in $LOG; this job's output is what gets collected)
+KEY_RE='\[LoRA\]|\[GRAD\]|\[SPEED\]|\[SAVE\]|Traceback|OutOfMemoryError'
+: > "$LOG"
+( tail -n +1 -F "$LOG" 2>/dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' ) &
+TAIL_PID=$!
 # shellcheck disable=SC2086
 EXIT_WATCH_FATAL='Traceback \(most recent call last\)|OutOfMemoryError|ChildFailedError' \
 exit_watch "$LOG" '' 0 -- \
@@ -73,6 +96,7 @@ exit_watch "$LOG" '' 0 -- \
     --master_port $((9900 + ${SLURM_JOB_ID:-0} % 50)) \
     ./run.py --config "$CFG" --output_dir "$OUT" --checkpointing true $RESUME
 rc=$?
+sleep 2; pkill -P "$TAIL_PID" 2>/dev/null; kill "$TAIL_PID" 2>/dev/null
 NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co located POCs unavailable|UserWarning: The default value of the antialias parameter|^  warnings.warn\($"
 { grep -v -E "$NOISE" "$LOG" || true; } | tail -30
 echo "== adapters on the first backward pass:"
@@ -83,5 +107,9 @@ for enc in vision_encoder audio_encoder multimodal_encoder; do
   grep -h "\[LoRA\] $enc: " "$OUT"/train_run.*.log | grep -qv ": 0 of " \
     || { echo "FATAL: no log line shows $enc's adapters receiving gradient" >&2; exit 3; }
 done
+if [ -n "$SMOKE" ]; then
+  python3 scripts/project_run_length.py "$LOG" "$FULL_CFG" || exit 3
+  echo "SMOKE OK $(date +%T)"; exit 0
+fi
 ls "$OUT"/ckpt/model_step_*.pt >/dev/null 2>&1 || { echo "FATAL: no checkpoint in $OUT/ckpt" >&2; exit 3; }
 echo "final checkpoint: $(ls "$OUT"/ckpt/model_step_*.pt | sort -V | tail -1)"

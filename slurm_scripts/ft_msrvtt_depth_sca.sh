@@ -23,7 +23,7 @@ mkdir -p slurm_scripts/logs workdir/sca_ft_msrvtt_depth
 # depth STACKS on the finetuned msrvtt ckpt (run ft_msrvtt_sca.sh FIRST)
 INIT="${SCA_MSRVTT_CKPT:-$(ls -t ./workdir/sca_ft_msrvtt/ckpt/best_*.pt 2>/dev/null | head -1)}"
 [ -z "$INIT" ] && { echo "ERROR: msrvtt SCA finetune not done -- run ft_msrvtt_sca.sh FIRST (depth stacks on it)"; exit 1; }
-RESUME=""; ls workdir/sca_ft_msrvtt_depth/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume true"
+RESUME=""; ls workdir/sca_ft_msrvtt_depth/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume"
 echo "START $(date +%T)  SCA finetune MSR-VTT + depth (5-modal tvasd, E10)  (init=$INIT)"
 srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node 4 --master_port 9906 \
   ./run.py --config ./config/sca/finetune_cfg/retrieval-msrvtt_depth.json \

@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-03-retrain-timing",
+ "what": "timing run of the fixed retrain: 100 steps, no checkpoint; adapter gradients on all three encoders, s/step, peak GPU memory, projected full length",
+ "script": "retrain_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_SMOKE_STEPS": "100"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true
+}

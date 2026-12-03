@@ -1,4 +1,5 @@
 import os
+import time
 import torch 
 import torch.distributed as dist
 import torch.nn.functional as F
@@ -30,6 +31,7 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
     global_step = start_step
 
     scaler = GradScaler()
+    speed_mark = None            # (wall time, step) of the last [SPEED] line, rank 0
 
     best_indicator = {}
     evaluate_fn = evaluation_registry[model.config.evaluation_type]
@@ -126,6 +128,20 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
             optimizer.step()
             optimizer.zero_grad()
         pbar.update(1)
+
+        if dist.get_rank() == 0 and (step + 1) % 25 == 0:
+            # measured training speed, so a run's length is known after ~50 steps (startup and
+            # the first, slow, steps are not counted: the first mark is taken at step 25)
+            now = time.time()
+            if speed_mark is not None:
+                per_step = (now - speed_mark[0]) / (step + 1 - speed_mark[1])
+                left = max(run_cfg.num_train_steps - global_step, 0)
+                peak = torch.cuda.max_memory_allocated() / 2 ** 30 if torch.cuda.is_available() else 0.0
+                LOGGER.info('[SPEED] step %d of %d: %.2f s/step over the last %d steps, %.2f h of '
+                            'training steps left, peak GPU memory %.1f GiB'
+                            % (global_step, run_cfg.num_train_steps, per_step,
+                               step + 1 - speed_mark[1], left * per_step / 3600, peak))
+            speed_mark = (now, step + 1)
 
 
         

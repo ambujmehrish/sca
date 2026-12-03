@@ -26,7 +26,7 @@ FT_OUTDIR="${FT_OUTDIR:-./workdir/sca_ft_msrvtt_fullft}"
 mkdir -p slurm_scripts/logs "$FT_OUTDIR"
 INIT="${SCA_MERGED_CKPT:?export SCA_MERGED_CKPT=<merged ckpt from scripts/merge_lora_ckpt.py>}"
 [ -f "$INIT" ] || { echo "ERROR: SCA_MERGED_CKPT $INIT not found"; exit 1; }
-RESUME=""; ls "$FT_OUTDIR"/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume true"
+RESUME=""; ls "$FT_OUTDIR"/ckpt/optimizer_step_*.pt >/dev/null 2>&1 && RESUME="--resume"
 echo "START $(date +%T)  SCA finetune MSR-VTT  (init=$INIT)"
 srun python3 -m torch.distributed.launch --nnodes 1 --node_rank 0 --nproc_per_node 4 --master_port 9907 \
   ./run.py --config "$FT_CONFIG" \

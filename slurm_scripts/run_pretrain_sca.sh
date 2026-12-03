@@ -37,7 +37,7 @@ export WANDB_MODE=offline
 export GRAM_MP_CTX=forkserver
 RESUME=""
 if ls ./workdir_pretrain/sca/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
-  RESUME="--resume true"; echo "RESUME: checkpoint found -> continue"
+  RESUME="--resume"; echo "RESUME: checkpoint found -> continue"
 else
   echo "FRESH"
 fi

@@ -87,7 +87,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3
+   "PENDING": 5
   },
   "ended_24h": [
    {
@@ -129,6 +129,14 @@
     "jobid": "66068561",
     "name": "diag_queue",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:31:32",
+    "end": "2026-12-03T17:46:04",
+    "exit": "0:0",
+    "jobid": "66085016",
+    "name": "retrainfix",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -137,10 +145,30 @@
     "jobid": "65937720",
     "name": "fact-wavedec",
     "nodes": "1",
-    "reason_or_nodelist": "(PartitionConfig)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "13:00:00"
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66086583",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "3:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66086582",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
@@ -268,7 +296,8 @@
   "2026-12-02-retrain-fixed-t9",
   "2026-12-03-diag-queue",
   "2026-12-03-diag-queue-2",
-  "2026-12-03-diag-queue-3"
+  "2026-12-03-diag-queue-3",
+  "2026-12-03-retrain-timing"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1573,7 +1602,21 @@
    "submit_error": null,
    "submitted": "2026-12-03T14:27:12",
    "waiting_for": null
+  },
+  "2026-12-03-retrain-timing": {
+   "collected": "2026-12-03T17:48:22",
+   "finished": "2026-12-03T17:48:22",
+   "invalid": null,
+   "jobid": "66085016",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-03T17:12:10",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-03T17:01:13"
+ "updated": "2026-12-03T17:48:22"
 }

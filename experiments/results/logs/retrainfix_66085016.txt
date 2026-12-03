@@ -1,0 +1,63 @@
+adapter fix present: utils/grad_checkpoint.py
+SMOKE: 100 steps of config/sca/ablations/T9_qweight_only.json -> workdir_pretrain/fixed_smoke_t9_qweight_only/cfg_smoke.json (no validation, no checkpoint)
+arm    : T9_qweight_only
+config : workdir_pretrain/fixed_smoke_t9_qweight_only/cfg_smoke.json
+outdir : workdir_pretrain/fixed_smoke_t9_qweight_only
+START=17:14:45
+  | [LoRA] vision_encoder: r=8, wrapped 40 layers
+  | [LoRA] audio_encoder: r=8, wrapped 24 layers
+  | [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+  | [LoRA] 304 adapter tensors at lr 2.0000000000000003e-06; backbones ('vision_encoder', 'audio_encoder', 'multimodal_encoder') frozen
+  | [LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+  | [LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+  | [LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+  | [GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+  | [SPEED] step 50 of 100: 1.54 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 75 of 100: 1.55 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 100 of 100: 1.50 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+12/03/2026 17:42:38 - INFO - __main__ -   [LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+12/03/2026 17:42:38 - INFO - __main__ -   [LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+12/03/2026 17:42:38 - INFO - __main__ -   [LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+12/03/2026 17:42:38 - INFO - __main__ -   [GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+12/03/2026 17:43:52 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 3.576436758041382, 'loss_ret%tv%ta--finetune_area/loss_mask': 0.00033987543429248035, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.020590288564562798, 'loss_ret%tv%ta--finetune_area/total_loss': 3.59736704826355}
+ 50%|█████     | 50/100 [01:20<01:14,  1.50s/it]12/03/2026 17:43:53 - INFO - __main__ -   [SPEED] step 50 of 100: 1.54 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 22.1 GiB
+ 75%|███████▌  | 75/100 [01:58<00:45,  1.81s/it]12/03/2026 17:44:32 - INFO - __main__ -   [SPEED] step 75 of 100: 1.55 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 22.1 GiB
+12/03/2026 17:45:08 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 3.018512487411499, 'loss_ret%tv%ta--finetune_area/loss_mask': 1.4901161193847656e-08, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01902570016682148, 'loss_ret%tv%ta--finetune_area/total_loss': 3.0375382900238037}
+100%|██████████| 100/100 [02:36<00:00,  1.51s/it]12/03/2026 17:45:09 - INFO - __main__ -   [SPEED] step 100 of 100: 1.50 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 100/100 [02:36<00:00,  1.57s/it]
+/var/spool/slurmd/job66085016/slurm_script: line 101: 597174 Terminated              ( tail -n +1 -F "$LOG" 2> /dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' )
+== adapters on the first backward pass:
+[GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+EXIT=0 DONE 17:46:02
+adapters with gradient, vision_encoder: 80 of 80
+adapters with gradient, audio_encoder: 24 of 24
+adapters with gradient, multimodal_encoder: 48 of 48
+speed readings (s/step): 1.54, 1.55, 1.50
+median 1.54 s/step; peak GPU memory 22.1 GiB (rank 0)
+full recipe: 150154 clips -> 5865 steps -> 2.5 h of training steps
+  (startup and the validation passes during training come on top)
+suggested time limit: 4 h
+SMOKE OK 17:46:04

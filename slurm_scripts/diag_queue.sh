@@ -23,6 +23,10 @@ mkdir -p "$(dirname "$OUT")"
   echo; echo "== our pending jobs and reasons"; squeue --me -t PD -h -o "%i %j %Q %r %S" 2>&1 | sort -k3 -n -r | head -25
   echo; echo "== boost_usr_prod load (sinfo)"; sinfo -p boost_usr_prod -o "%P %a %D %T" 2>&1 | head -15
   echo; echo "== partition queue depth"; squeue -p boost_usr_prod -h -t PD 2>/dev/null | wc -l; squeue -p boost_usr_prod -h -t R 2>/dev/null | wc -l
+  echo; echo "== partition definition (scontrol show partition boost_usr_prod)"; scontrol show partition boost_usr_prod 2>&1 | head -25
+  echo; echo "== reservations (scontrol show res)"; scontrol show res 2>&1 | head -40
+  echo; echo "== our jobs in full"; for j in $(squeue --me -h -t PD -o %A | sort -u | head -6); do scontrol show job "$j" 2>&1 | grep -E "JobId=|JobState=|Reason=|Account=|QOS=|TimeLimit=|Partition=|StartTime=" ; echo; done
+  echo; echo "== fair share of every account we hold"; sshare -U -l 2>&1 | head -12
   echo; echo "== QOS limits"; sacctmgr -n show assoc user="$USER" format=account%20,qos%40,grptres%30,maxjobs,maxsubmit 2>&1 | head -10
   echo "(end)"
 } > "$OUT.partial" 2>&1

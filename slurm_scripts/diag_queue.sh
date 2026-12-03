@@ -35,6 +35,30 @@ mkdir -p "$(dirname "$OUT")"
   echo "now: $(date +%Y-%m-%dT%H:%M:%S)"; head -8 /tmp/diag_starts.$$; rm -f /tmp/diag_starts.$$
   echo; echo "== latest starts of full-node 4-GPU jobs (start, elapsed, limit, gres, account)"
   squeue -p boost_usr_prod -h -t R -o "%S %M %l %b %a" 2>/dev/null | grep -E "gpu:(a100:)?4" | sort -r | head -6
+  echo; echo "== queue position: pending boost_usr_prod jobs that could run (not held, not waiting on a dependency), by priority"
+  MYP="$(squeue --me -h -t PD -n retrainfix -o %Q | head -1)"
+  squeue -p boost_usr_prod -h -t PD -o "%Q %r %l %b" 2>/dev/null | grep -v -E "Dependency|JobHeld|held state|BeginTime|JobArrayTaskLimit" > /tmp/diag_pd.$$
+  echo "runnable pending jobs: $(wc -l < /tmp/diag_pd.$$); with priority above the retrain's ($MYP): $(awk -v p="$MYP" '$1+0 > p+0' /tmp/diag_pd.$$ | wc -l)"
+  echo "of those above us, full-node 4-GPU: $(awk -v p="$MYP" '$1+0 > p+0' /tmp/diag_pd.$$ | grep -c -E 'gpu:(a100:)?4')"
+  rm -f /tmp/diag_pd.$$
+  echo; echo "== priority of jobs that started in the last 60 min, by time limit (limit-class count min median max)"
+  squeue -p boost_usr_prod -h -t R -o "%S %Q %l" 2>/dev/null | awk -v t="$(date -d '60 min ago' +%Y-%m-%dT%H:%M:%S)" '$1 >= t {print $2, $3}' \
+    | python3 -c "
+import sys, statistics as st
+def hours(l):
+    d, _, r = l.partition('-') if '-' in l else ('0', '', l)
+    p = [int(x) for x in r.split(':')]
+    while len(p) < 3: p.insert(0, 0)
+    return int(d) * 24 + p[0] + p[1] / 60
+g = {}
+for line in sys.stdin:
+    q, l = line.split()
+    h = hours(l)
+    g.setdefault('<=1h' if h <= 1 else '<=6h' if h <= 6 else '<=12h' if h <= 12 else '>12h', []).append(int(q))
+for k in ('<=1h', '<=6h', '<=12h', '>12h'):
+    v = sorted(g.get(k, []))
+    print(k, len(v), *( (v[0], int(st.median(v)), v[-1]) if v else ()))
+"
   echo; echo "== the retrain job, every field"; scontrol show job "$(squeue --me -h -t PD -n retrainfix -o %A | head -1)" 2>&1 | head -40
   echo; echo "== login message (CINECA notices)"; (cat /etc/motd 2>/dev/null | head -40) || echo "no /etc/motd"
   echo "(end)"

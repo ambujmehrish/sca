@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-03-diag-queue-3",
+ "what": "read-only: queue position of the retrain and the priority at which jobs of each time limit are starting",
+ "script": "diag_queue.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:15:00"
+ },
+ "collect": true
+}

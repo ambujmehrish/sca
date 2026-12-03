@@ -1,0 +1,257 @@
+== budget (saldo -b)
+saldo not available
+
+== fair share (sshare)
+Account                    User  RawShares  NormShares    RawUsage   NormUsage  EffectvUsage  FairShare                    GrpTRESMins                    TRESRunMins 
+-------------------- ---------- ---------- ----------- ----------- ----------- ------------- ---------- ------------------------------ ------------------------------ 
+aifac_s07_041          amehrish     parent    0.000000     4426182    0.000103      0.000191   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+
+== priority of our pending GPU jobs (sprio)
+          JOBID PARTITION     USER  ACCOUNT   PRIORITY       SITE        AGE      ASSOC  FAIRSHARE    JOBSIZE  PARTITION    QOSNAME        QOS        NICE                 TRES
+       65937720 boost_usr amehrish iscrc_rh     147614          0       2612          0      25000          3          0     normal     120000           0                     
+       65949845 boost_usr amehrish iscrc_hy     144106          0       2398          0      21706          3          0     normal     120000           0                     
+
+== our pending jobs and reasons
+65937720 fact-wavedec 147614 PartitionConfig N/A
+65949845 retrainfix 144106 PartitionConfig N/A
+65949846 evalfix 141714 Dependency N/A
+
+== boost_usr_prod load (sinfo)
+PARTITION AVAIL NODES STATE
+boost_usr_prod up 88 mixed-
+boost_usr_prod up 118 planned
+boost_usr_prod up 4 maint
+boost_usr_prod up 1 completing*
+boost_usr_prod up 2 mixed*
+boost_usr_prod up 16 allocated*
+boost_usr_prod up 1 idle*
+boost_usr_prod up 28 completing
+boost_usr_prod up 27 drained
+boost_usr_prod up 12 reserved
+boost_usr_prod up 257 mixed
+boost_usr_prod up 2605 allocated
+boost_usr_prod up 1 idle
+
+== partition queue depth
+12517
+3135
+
+== partition definition (scontrol show partition boost_usr_prod)
+PartitionName=boost_usr_prod
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=boost_usr_prod
+   DefaultTime=00:30:00 DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=64 MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=lrdn[0001-0012,0014-0038,0040-0053,0055-0064,0066-0085,0087-0113,0115-0131,0133-0136,0138-0152,0154-0159,0161-0173,0175-0273,0275-0285,0287-0290,0292-0315,0317-0328,0330-0346,0348-0350,0352-0372,0374-0381,0383-0398,0400-0404,0406-0420,0422-0433,0435,0438-0449,0451-0456,0458-0464,0466-0469,0471-0494,0496-0540,0542-0556,0558-0560,0562-0569,0571-0575,0577-0591,0594-0595,0597-0609,0611-0612,0614-0623,0626-0637,0639-0642,0644-0653,0655-0659,0661-0675,0678-0679,0681-0684,0686-0694,0696-0700,0702-0714,0716-0765,0767-0782,0784-0841,0843-0845,0847-0856,0858-0867,0869-0874,0876-0884,0886,0888-0901,0903,0905-0923,0925,0927-0948,0951-0997,0999-1013,1015-1027,1029-1031,1033-1045,1047-1068,1070-1087,1090-1127,1129-1131,1134-1169,1171-1172,1174-1196,1198-1205,1207,1209-1210,1212-1224,1226-1230,1232-1238,1243-1246,1251,1253-1256,1258,1261-1289,1291-1305,1309-1313,1315-1328,1330-1335,1337-1357,1359-1364,1366-1369,1371-1399,1401-1416,1418-1429,1431-1442,1444-1446,1448-1452,1455,1457-1462,1465-1475,1477-1479,1481-1482,1484-1485,1487-1489,1491-1496,1498-1506,1509-1517,1519-1535,1537-1541,1543-1558,1560-1562,1564,1566-1574,1576-1582,1584-1613,1615-1628,1630-1639,1641-1645,1648-1660,1663-1675,1677-1685,1687-1690,1692-1712,1714-1723,1725-1733,1735-1760,1762-1774,1776-1783,1785-1786,1788-1809,1811-1827,1829-1832,1834-1838,1840-1843,1845-1877,1879-1887,1889-1893,1895-1904,1906-1910,1912-1935,1937-1939,1941-1944,1948,1951-1957,1959-1960,1962-1970,1972,1974-2017,2019-2025,2028-2034,2037-2054,2056-2064,2066-2084,2087,2089-2099,2101,2103-2124,2126,2128,2130-2171,2173-2177,2181-2201,2203-2206,2208,2210-2216,2218-2239,2241-2253,2255-2264,2266-2277,2279-2291,2293-2297,2299,2302-2316,2318-2323,2325-2347,2349-2370,2372-2386,2389-2397,2399-2404,2406-2414,2416-2419,2421,2423-2440,2442-2464,2466-2470,2472-2479,2481-2507,2509-2510,2512-2528,2530-2544,2546-2559,2561-2563,2566-2567,2569-2584,2586-2593,2595-2598,2600,2602-2614,2616-2618,2620-2624,2626-2631,2633-2637,2639-2643,2645-2651,2653-2654,2656-2689,2691-2707,2709-2724,2726,2728-2730,2732-2753,2755-2769,2771-2772,2774-2783,2785-2791,2793-2832,2834-2874,2876-2879,2881-2884,2886-2895,2897-2900,2902-2909,2911-2919,2921-2922,2924-2955,2957-2961,2963-2991,2993,2995-2999,3001-3023,3025-3029,3031-3052,3055-3056,3058-3059,3062-3069,3071-3090,3092-3098,3100-3135,3137-3138,3140-3157,3159-3177,3179-3180,3182-3195,3197-3214,3216-3225,3227-3229,3231-3263,3265-3272,3274-3290,3292-3294,3299-3326,3328-3347,3349-3363,3365-3387,3389-3394,3396-3430,3432-3456]
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=101120 TotalNodes=3160 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=15400 MaxMemPerNode=UNLIMITED
+   TRES=cpu=101120,mem=1624240000M,node=3160,billing=101120,gres/gpu=12640
+
+
+== reservations (scontrol show res)
+ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365-00:00:00
+   Nodes=lrdn[0944,1416,1590,3320,4574,4586,4945,4948] NodeCnt=8 CoreCnt=576 Features=(null) PartitionName=(null) Flags=MAINT,SPEC_NODES
+   TRES=cpu=576
+   Users=ddibari0,amonteru,fsalvado,ibaccare,gamati01 Groups=(null) Accounts=(null) Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_int_check_boost StartTime=2026-11-18T12:24:21 EndTime=2026-12-18T12:24:21 Duration=30-00:00:00
+   Nodes=lrdn[1310,3075] NodeCnt=2 CoreCnt=64 Features=(null) PartitionName=boost_usr_prod Flags=IGNORE_JOBS,SPEC_NODES
+   TRES=cpu=64
+   Users=(null) Groups=(null) Accounts=cin_sanity Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_res_pasqal StartTime=2026-11-23T14:07:57 EndTime=2026-12-05T10:00:00 Duration=11-19:52:03
+   Nodes=lrdn4566 NodeCnt=1 CoreCnt=112 Features=(null) PartitionName=dcgp_usr_prod Flags=OVERLAP,IGNORE_JOBS,SPEC_NODES
+   TRES=cpu=112
+   Users=(null) Groups=(null) Accounts=EQHPC_Pasqal_0 Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_int_check_dcgp StartTime=2026-11-27T10:40:05 EndTime=2026-12-12T10:40:05 Duration=15-00:00:00
+   Nodes=lrdn4780 NodeCnt=1 CoreCnt=112 Features=(null) PartitionName=dcgp_usr_prod Flags=SPEC_NODES
+   TRES=cpu=112
+   Users=(null) Groups=(null) Accounts=cin_sanity Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_res_cmcc StartTime=2026-12-01T00:00:00 EndTime=2026-12-07T00:00:00 Duration=6-00:00:00
+   Nodes=lrdn[3476,3480,3483,3490,3492,3495,3504-3506,3509,3513,3516,3524,3527,3530,3533,3540,3542,3544,3555,3560,3563-3564,3576-3577,3579,3588,3604-3605,3613,3648,3654,3663,3694,3706,3710,3714,3728,3732,3735,3776,3779,3784,3786,3789,3793,3795,3798,3800,3802,3809,3811-3813,3815,3818-3819,3854,3858,3860,3864,3868,3876,3878,3884,3939,3955-3957,3968,3974,4013,4019,4023,4032,4044,4049,4052,4070,4074,4080,4082,4090,4093,4100,4102-4103,4106-4107,4113,4131-4134,4169,4176,4195,4199,4207-4208,4243-4244,4248,4269,4276,4278,4287,4289-4290,4324-4325,4339-4340,4345,4349,4351,4353-4354,4361,4366,4391,4394-4395,4398,4402,4409,4416,4467,4471,4474,4478,4490,4493,4496,4509,4511,4513,4515,4517,4520,4522,4559,4561-4562,4566,4571,4574,4586,4884-4885,4887,4890,4893,4897-4899,4915,4917,4921-4922,4924,4938-4939,4945,4948] NodeCnt=165 CoreCnt=18480 Features=(null) PartitionName=dcgp_usr_prod Flags=
+   TRES=cpu=18480
+   Users=(null) Groups=(null) Accounts=CMCC_2026 Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_tra_hackath_3 StartTime=2026-12-03T09:00:00 EndTime=2026-12-12T09:00:00 Duration=9-00:00:00
+   Nodes=lrdn[0019,0027,0043,0131,0154,0172,0182,0191-0192,0512,0517,0716] NodeCnt=12 CoreCnt=384 Features=(null) PartitionName=boost_usr_prod Flags=
+   TRES=cpu=384
+   Users=(null) Groups=(null) Accounts=tra26_hackath Licenses=(null) State=ACTIVE BurstBuffer=(null)
+   MaxStartDelay=(null)
+
+ReservationName=s_tra_hackath_15 StartTime=2026-12-15T09:00:00 EndTime=2026-12-24T09:00:00 Duration=9-00:00:00
+   Nodes=lrdn[0019,0043,0131,0154,0172,0192,1411-1413,2461,3217,3399] NodeCnt=12 CoreCnt=384 Features=(null) PartitionName=boost_usr_prod Flags=
+   TRES=cpu=384
+   Users=(null) Groups=(null) Accounts=tra26_hackath Licenses=(null) State=INACTIVE BurstBuffer=(null)
+
+== our jobs in full
+JobId=65937720 JobName=fact-wavedec
+   Priority=147614 Nice=0 Account=iscrc_rhyme_0 QOS=normal
+   JobState=PENDING Reason=PartitionConfig Dependency=(null)
+   RunTime=00:00:00 TimeLimit=13:00:00 TimeMin=N/A
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   Partition=boost_usr_prod AllocNode:Sid=login01-interconnect-1:3455797
+
+JobId=65949845 JobName=retrainfix
+   Priority=144106 Nice=0 Account=iscrc_hymiss QOS=normal
+   JobState=PENDING Reason=PartitionConfig Dependency=(null)
+   RunTime=00:00:00 TimeLimit=12:00:00 TimeMin=N/A
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   Partition=boost_usr_prod AllocNode:Sid=login01-interconnect-1:813918
+
+JobId=65949846 JobName=evalfix
+   Priority=141714 Nice=0 Account=iscrc_hymiss QOS=normal
+   JobState=PENDING Reason=Dependency Dependency=afterok:65949845(unfulfilled)
+   RunTime=00:00:00 TimeLimit=04:00:00 TimeMin=N/A
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   Partition=boost_usr_prod AllocNode:Sid=login01-interconnect-1:813918
+
+
+== fair share of every account we hold
+Account                    User  RawShares  NormShares    RawUsage   NormUsage  EffectvUsage  FairShare                    GrpTRESMins                    TRESRunMins 
+-------------------- ---------- ---------- ----------- ----------- ----------- ------------- ---------- ------------------------------ ------------------------------ 
+aifac_s07_041          amehrish     parent    0.000000     4426182    0.000103      0.000191   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+iscrc_casper-a_0       amehrish     parent    0.000000           0    0.000000      0.000000   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+iscrc_casper-a_1       amehrish     parent    0.000000           0    0.000000      0.000000   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+iscrc_gmeg             amehrish     parent    0.000000           0    0.000000      0.000000   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+iscrc_hymiss           amehrish     parent    0.000059      292980    0.000007      0.000012   0.868240                                cpu=30,mem=30720,energy=0,nod+ 
+iscrc_rhyme_0          amehrish     parent    0.000060           0    0.000000      0.000000   1.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+iscrc_rhyme_1          amehrish     parent    0.000008           0    0.000000      0.000000   1.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+try25_mehrish          amehrish     parent    0.000000           0    0.000000      0.000000   0.000000                                cpu=0,mem=0,energy=0,node=0,b+ 
+
+== QOS limits
+       aifac_s07_041 boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+    iscrc_casper-a_0 boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+    iscrc_casper-a_1 dcgp_qos_bprod,dcgp_qos_dbg,dcgp_qos_lp+                                                  
+          iscrc_gmeg boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+        iscrc_hymiss boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+       iscrc_rhyme_0 boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+       iscrc_rhyme_1 dcgp_qos_bprod,dcgp_qos_dbg,dcgp_qos_lp+                                                  
+       try25_mehrish boost_qos_bprod,boost_qos_dbg,boost_qos+                                                  
+
+== pending reasons across boost_usr_prod (count reason)
+   5721 PartitionConfig
+   4596 Dependency
+   1290 Priority
+    802 JobHeldUser
+     69 JobArrayTaskLimit
+     13 QOSMaxJobsPerUserLimit
+     11 job requeued in held state
+      5 None
+      4 QOSMaxNodePerUserLimit
+      4 BeginTime
+      2 QOSGrpNodeLimit
+      1 Resources
+
+== jobs started in boost_usr_prod in the last 30 min (count), and the 8 latest starts
+751
+now: 2026-12-03T14:27:33
+2026-12-03T14:27:22 0:11 4:00:00 1 gres/gpu:1 aifac_s07_023
+2026-12-03T14:27:22 0:11 4:00:00 1 gres/gpu:1 aifac_s07_023
+2026-12-03T14:27:22 0:11 1:30:00 1 gres/gpu:1 aifac_f02_973
+2026-12-03T14:27:22 0:11 1:30:00 1 gres/gpu:1 aifac_f02_973
+2026-12-03T14:27:22 0:11 1-00:00:00 1 gres/gpu:2 iscrb_tinelec
+2026-12-03T14:27:22 0:11 1-00:00:00 1 N/A aifac_s07_051
+2026-12-03T14:27:21 0:12 40:00 1 gres/gpu:1 iscrb_primer
+2026-12-03T14:27:21 0:12 40:00 1 gres/gpu:1 iscrb_primer
+
+== latest starts of full-node 4-GPU jobs (start, elapsed, limit, gres, account)
+2026-12-03T14:27:21 0:13 1-00:00:00 gres/gpu:4 iscrb_icarus
+2026-12-03T14:26:31 1:03 30:00 gres/gpu:4 euhpc_d36_013
+2026-12-03T14:26:31 1:03 30:00 gres/gpu:4 cesma_leonardo
+2026-12-03T14:26:31 1:03 30:00 gres/gpu:4 aifac_f02_960
+2026-12-03T14:24:00 3:34 30:00 gres/gpu:4 l-aut_leoni_26
+2026-12-03T14:24:00 3:34 15:00 gres/gpu:4 inf26_lqcd123
+
+== queue position: pending boost_usr_prod jobs that could run (not held, not waiting on a dependency), by priority
+runnable pending jobs: 7036; with priority above the retrain's (144106): 2089
+of those above us, full-node 4-GPU: 1399
+
+== priority of jobs that started in the last 60 min, by time limit (limit-class count min median max)
+<=1h 350 124945 139673 275041
+<=6h 445 122412 142011 275064
+<=12h 37 125158 139981 274987
+>12h 230 122402 131777 264026
+
+== the retrain job, every field
+JobId=65949845 JobName=retrainfix
+   UserId=amehrish(131765) GroupId=interactive(25200) MCS_label=N/A
+   Priority=144106 Nice=0 Account=iscrc_hymiss QOS=normal
+   JobState=PENDING Reason=PartitionConfig Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=12:00:00 TimeMin=N/A
+   SubmitTime=2026-12-02T18:15:06 EligibleTime=2026-12-02T18:15:06
+   AccrueTime=2026-12-02T18:15:06
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T14:27:19 Scheduler=Main
+   Partition=boost_usr_prod AllocNode:Sid=login01-interconnect-1:813918
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=
+   NumNodes=1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=4
+   AllocTRES=(null)
+   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*
+   MinCPUsNode=32 MinMemoryNode=240G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/leonardo_work/AIFAC_S07_041/sca/slurm_scripts/retrain_fixed.sh
+   WorkDir=/leonardo_work/AIFAC_S07_041/sca
+   StdErr=/leonardo_work/AIFAC_S07_041/sca/./slurm_scripts/logs/retrainfix_65949845.out
+   StdIn=/dev/null
+   StdOut=/leonardo_work/AIFAC_S07_041/sca/./slurm_scripts/logs/retrainfix_65949845.out
+   TresPerNode=gres/gpu:4,gres/gpu:4
+   TresPerTask=cpu=32
+   
+
+
+== login message (CINECA notices)
+Welcome to:      _                                    _
+                | |                                  | |
+                | |     ___  ___  _ __   __ _ _ __ __| | ___
+                | |    / _ \/ _ \| '_ \ / _` | '__/ _` |/ _ \
+                | |___|  __/ (_) | | | | (_| | | | (_| | (_) |
+                |______\___|\___/|_| |_|\__,_|_|  \__,_|\___/
+               
+*********************************************************************************
+* Red Hat Enterprise Linux 8.7 (Ootpa)                                          *
+*                                                                               *
+* Booster module:                                                               *
+* Atos Bull Sequana X2135 "Da Vinci" Blade                                      *
+* 3456 compute nodes with:                                                      *
+*       - 32 cores Ice Lake at 2.60 GHz                                         *
+*       - 4 x NVIDIA Ampere A100 GPUs, 64GB                                     *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* DataCentric General Purpose module (DCGP):                                    *
+* Atos BullSequana X2140 Blade                                                  *
+* 1536 compute nodes with:                                                      *
+*       - 2x56 cores Intel Sapphire Rapids at 2.00 GHz                          *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* Internal Network: 200G HDR Infiniband Dragonfly+                              *
+* SLURM 25.05                                                                   *
+*                                                                               *
+* For a guide on Leonardo:                                                      *
+* - https://docs.hpc.cineca.it/hpc/leonardo.html                                *
+* - man leonardo                                                                *
+* For support: superc@cineca.it                                                 *
+*********************************************************************************
+IN EVIDENCE:
+  - A new personal area $PUBLIC is available to share installations and/or
+    data. Please, keep in mind that the $PUBLIC directory is by default open
+    to everybody on the cluster, and your files are visible to all users.
+  - The automatic cleaning procedure for $SCRATCH is active. Each day all files 
+    older than 40 days will be removed.
+  - Foldspace: Browser-based access to compute nodes is now available. https://docs.hpc.cineca.it/foldspace/foldspace.html
+  - Spack module is available to customize your software environment. 
+    "module av spack" to list the available versions and 
+(end)

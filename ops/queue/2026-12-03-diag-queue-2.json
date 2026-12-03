@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-03-diag-queue-2",
+ "what": "read-only: is PartitionConfig cluster-wide (pending reasons across the partition, recent job starts, login notices)",
+ "script": "diag_queue.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:15:00"
+ },
+ "collect": true
+}

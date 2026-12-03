@@ -28,6 +28,15 @@ mkdir -p "$(dirname "$OUT")"
   echo; echo "== our jobs in full"; for j in $(squeue --me -h -t PD -o %A | sort -u | head -6); do scontrol show job "$j" 2>&1 | grep -E "JobId=|JobState=|Reason=|Account=|QOS=|TimeLimit=|Partition=|StartTime=" ; echo; done
   echo; echo "== fair share of every account we hold"; sshare -U -l 2>&1 | head -12
   echo; echo "== QOS limits"; sacctmgr -n show assoc user="$USER" format=account%20,qos%40,grptres%30,maxjobs,maxsubmit 2>&1 | head -10
+  echo; echo "== pending reasons across boost_usr_prod (count reason)"; squeue -p boost_usr_prod -h -t PD -o "%r" 2>/dev/null | sed 's/,.*//' | sort | uniq -c | sort -rn | head -12
+  echo; echo "== jobs started in boost_usr_prod in the last 30 min (count), and the 8 latest starts"
+  squeue -p boost_usr_prod -h -t R -o "%S %M %l %D %b %a" 2>/dev/null | sort -r > /tmp/diag_starts.$$
+  awk -v t="$(date -d '30 min ago' +%Y-%m-%dT%H:%M:%S)" '$1 >= t' /tmp/diag_starts.$$ | wc -l
+  echo "now: $(date +%Y-%m-%dT%H:%M:%S)"; head -8 /tmp/diag_starts.$$; rm -f /tmp/diag_starts.$$
+  echo; echo "== latest starts of full-node 4-GPU jobs (start, elapsed, limit, gres, account)"
+  squeue -p boost_usr_prod -h -t R -o "%S %M %l %b %a" 2>/dev/null | grep -E "gpu:(a100:)?4" | sort -r | head -6
+  echo; echo "== the retrain job, every field"; scontrol show job "$(squeue --me -h -t PD -n retrainfix -o %A | head -1)" 2>&1 | head -40
+  echo; echo "== login message (CINECA notices)"; (cat /etc/motd 2>/dev/null | head -40) || echo "no /etc/motd"
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

@@ -114,7 +114,7 @@
     "name": "retrainfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-04T20:38:01",
     "state": "PENDING",
     "time_limit": "5:00:00"
    },
@@ -124,7 +124,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-04T20:38:02",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -1591,5 +1591,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-04T19:37:00"
+ "updated": "2026-12-04T20:37:59"
 }

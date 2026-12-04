@@ -39,6 +39,24 @@ T9=workdir_pretrain/t9_qweight_only
   fi
   echo; echo "== eval logs reporting a replaced test item ('returns wrong'), per log"
   grep -r -c --include='log*.txt' "returns wrong" workdir 2>/dev/null | grep -v ':0$' | sort | head -60
+  echo; echo "== training loader: how epochs and seeds are handled (data/loader.py, whole file)"
+  if [ -f data/loader.py ]; then cat -n data/loader.py | head -220; else echo "data/loader.py MISSING"; fi
+  echo; echo "== seeds, epochs and worker seeding across the cluster-local loader code"
+  grep -n -E "set_epoch|\.epoch|seed|worker_init_fn|random\.(choice|sample|randint|shuffle)" data/*.py 2>/dev/null | cut -c1-200 | head -80
+  echo; echo "== where the run seeds its generators"
+  grep -n -E "set_random_seed|manual_seed|random\.seed|np\.random\.seed|def set_random_seed" -A1 run.py utils/*.py 2>/dev/null | cut -c1-200 | head -40
+  echo; echo "== timing of the earlier T9 runs: start, first step, validations, end (each run log)"
+  for d in "$T9" workdir_pretrain/t9_qweight_only_seed51 workdir_pretrain/t9_qweight_only_seed52; do
+    for f in "$d"/train_run.*.log "$d"/log/log*.txt; do
+      [ -f "$f" ] || continue
+      echo "-- $f ($(wc -l < "$f") lines)"
+      grep -E "^[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9:]{8} - INFO" "$f" | head -1 | cut -c1-120
+      grep -n -m1 -E "'loss_.*total_loss'" "$f" | cut -c1-140
+      grep -E "evaluation--.*ret_itm_area.*step" "$f" | cut -c1-140 | head -4
+      grep -E "^[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9:]{8} - INFO" "$f" | tail -1 | cut -c1-120
+      tr '\r' '\n' < "$f" | grep -oE "[0-9]+/[0-9]+ \[[0-9:]+<[0-9:]+, +[0-9.]+(s/it|it/s)\]" | awk -F/ '$1 % 500 == 0' | head -14
+    done
+  done
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

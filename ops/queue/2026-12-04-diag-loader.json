@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-04-diag-loader",
+ "what": "read-only: how the training loader handles epochs and seeds (needed to split training into short segments), and the earlier T9 runs' timing",
+ "script": "diag_paths.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:15:00"
+ },
+ "collect": true
+}

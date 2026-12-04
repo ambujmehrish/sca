@@ -17,6 +17,7 @@ import sys
 
 ENCODERS = ('vision_encoder', 'audio_encoder', 'multimodal_encoder')
 LORA_RE = re.compile(r'\[LoRA\] (\w+): (\d+) of (\d+) adapter B tensors received gradient')
+KEPT_RE = re.compile(r'\[DATA-FILTER\] \S+ annotation (\d+) -> kept (\d+)')
 SPEED_RE = re.compile(r'\[SPEED\] step (\d+) of (\d+): ([\d.]+) s/step over the last (\d+) steps, '
                       r'[\d.]+ h of training steps left, peak GPU memory ([\d.]+) GiB')
 
@@ -37,29 +38,37 @@ def make_smoke_config(full, out, steps):
 
 
 def read_log(path):
-    lora, speed = {}, []
+    lora, speed, kept = {}, [], None
     for line in open(path, errors='replace'):
+        m = KEPT_RE.search(line)
+        if m:
+            kept = int(m.group(2))
         m = LORA_RE.search(line)
         if m:
             lora[m.group(1)] = (int(m.group(2)), int(m.group(3)))
         m = SPEED_RE.search(line)
         if m:
             speed.append((int(m.group(1)), float(m.group(3)), float(m.group(5))))
-    return lora, speed
+    return lora, speed, kept
 
 
-def full_steps(full):
-    """Steps of the full recipe, by build_dataloader's rule: (clips // batch) * epochs."""
+def full_steps(full, kept=None):
+    """Steps of the full recipe, by build_dataloader's rule: (clips // batch) * epochs.
+
+    The training set is the clips the dataset KEEPS (it drops annotated clips whose media is
+    not on disk and logs the count), so that number is used when the log has it; the
+    annotation count is only the fallback, and it overstates the run."""
     t = json.load(open(full))['data_cfg']['train'][0]
-    txt = os.path.expandvars(t['txt'])
-    if '$' in txt:
-        raise SystemExit('FATAL: unset variable in %s' % t['txt'])
-    n = len(json.load(open(txt)))
-    return (n // int(t['batch_size'])) * int(t['epoch']), n
+    if kept is None:
+        txt = os.path.expandvars(t['txt'])
+        if '$' in txt:
+            raise SystemExit('FATAL: unset variable in %s' % t['txt'])
+        kept = len(json.load(open(txt)))
+    return (kept // int(t['batch_size'])) * int(t['epoch']), kept
 
 
 def report(log, full):
-    lora, speed = read_log(log)
+    lora, speed, kept = read_log(log)
     ok = True
     for enc in ENCODERS:
         got = lora.get(enc)
@@ -75,9 +84,11 @@ def report(log, full):
     peak = max(p for _, _, p in speed)
     print('speed readings (s/step): %s' % ', '.join('%.2f' % s for _, s, _ in speed))
     print('median %.2f s/step; peak GPU memory %.1f GiB (rank 0)' % (per_step, peak))
-    steps, clips = full_steps(full)
+    steps, clips = full_steps(full, kept)
     hours = steps * per_step / 3600
-    print('full recipe: %d clips -> %d steps -> %.1f h of training steps' % (clips, steps, hours))
+    print('full recipe: %d clips%s -> %d steps -> %.1f h of training steps'
+          % (clips, ' kept by the dataset' if kept else ' in the annotation file (the dataset may keep fewer)',
+             steps, hours))
     print('  (startup and the validation passes during training come on top)')
     print('suggested time limit: %d h' % int(math.ceil(hours * 1.25 + 0.75)))
     return 0 if ok else 1

@@ -98,7 +98,18 @@ def test_report_projects_the_full_run(tmp_path, recipe, capsys):
     assert prl.report(_log(tmp_path, GOOD, [4.0, 5.0, 6.0]), recipe) == 0
     out = capsys.readouterr().out
     assert 'median 5.00 s/step' in out and 'peak GPU memory 42.0 GiB' in out
-    assert '1000 clips -> 35 steps' in out          # (1000 // 128) * 5
+    assert '1000 clips in the annotation file' in out and '-> 35 steps' in out   # (1000 // 128) * 5
+
+
+def test_report_counts_the_clips_the_dataset_keeps(tmp_path, recipe, capsys):
+    """150,154 annotated clips, 136,674 on disk: the run is 5,335 steps, not 5,865."""
+    log = _log(tmp_path, GOOD, [4.0, 5.0])
+    with open(log, 'a') as f:
+        f.write('11/26/2026 16:42:37 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 '
+                '-> kept 136674 (dropped 13480 clips missing the ANCHOR modality)\n')
+    assert prl.report(log, recipe) == 0
+    out = capsys.readouterr().out
+    assert '136674 clips kept by the dataset -> 5335 steps' in out
 
 
 @pytest.mark.parametrize('lora', [

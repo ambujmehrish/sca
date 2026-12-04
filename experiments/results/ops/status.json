@@ -99,14 +99,6 @@
     "state": "TIMEOUT"
    },
    {
-    "elapsed": "00:31:32",
-    "end": "2026-12-03T17:46:04",
-    "exit": "0:0",
-    "jobid": "66085016",
-    "name": "retrainfix",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:10",
     "end": "2026-12-04T13:01:41",
     "exit": "0:0",
@@ -1599,5 +1591,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-04T17:34:55"
+ "updated": "2026-12-04T18:35:58"
 }

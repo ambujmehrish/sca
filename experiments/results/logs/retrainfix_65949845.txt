@@ -1,0 +1,6 @@
+adapter fix present: utils/grad_checkpoint.py
+FRESH: workdir_pretrain/fixed_t9_qweight_only
+arm    : T9_qweight_only
+config : config/sca/ablations/T9_qweight_only.json
+outdir : workdir_pretrain/fixed_t9_qweight_only
+START=01:07:58

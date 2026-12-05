@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-05-eval-fixed-fs8",
+ "what": "evaluate the fixed SCALAR checkpoint (final step), 8 frames, five benchmarks -> workdir/fixed/ and experiments/results/valid/RESULTS.md",
+ "script": "eval_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_EVAL_PARTS": "fs8"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-02-retrain-fixed-t9"
+ ],
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

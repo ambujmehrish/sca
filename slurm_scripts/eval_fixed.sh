@@ -18,7 +18,10 @@
 # into workdir/fixed/, the only place the valid-results file reads SCALAR from.
 # Refuses a checkpoint whose vision or audio adapters are still at zero.
 #
-#   FIX_ARM  as for retrain_fixed.sh (default T9_qweight_only)
+#   FIX_ARM         as for retrain_fixed.sh (default T9_qweight_only)
+#   FIX_EVAL_PARTS  which protocols this job runs, in order (default "fs8 tva fsbb"). Short jobs
+#                   start much sooner than long ones on this cluster, so the three protocols can
+#                   be queued as separate short jobs; a finished cell is never run twice.
 set -uo pipefail
 source "${SCA_ENV_RC:-/leonardo_work/AIFAC_S07_041/sca_env.rc}"
 cd "$CODE_DIR"
@@ -45,15 +48,27 @@ python3 scripts/audit_lora_weights.py --require-trained --init "$INIT" \
   --out "experiments/results/harvest/lora_weights_fixed_$(echo "$ARM" | tr 'A-Z' 'a-z').txt" "$CKPT" \
   || { echo "FATAL: $CKPT has an encoder whose adapters are all zero -- not a fixed run" >&2; exit 3; }
 
-rc_all=0
-for bench in msrvtt didemo activitynet vatex audiocaps; do
-  run_cell "workdir/fixed/sca_fs8_$bench" "$(cfg_for sca "$bench" fs8)" "$CKPT" || rc_all=1
+PARTS="${FIX_EVAL_PARTS:-fs8 tva fsbb}"
+for part in $PARTS; do
+  case "$part" in fs8|tva|fsbb) ;; *) echo "FATAL: unknown part '$part' in FIX_EVAL_PARTS (fs8, tva, fsbb)" >&2; exit 2 ;; esac
 done
-run_cell workdir/fixed/sca_tva_fs8_msrvtt "$(cfg_for sca msrvtt tva_fs8)" "$CKPT" || rc_all=1
-run_cell workdir/fixed/sca_tva_fs8_vatex  "$(cfg_for sca vatex tva_fs8)"  "$CKPT" || rc_all=1
-run_cell workdir/fixed/sca_tva_fsbb_vatex "$(cfg_for sca vatex tva_fsbb)" "$CKPT" || rc_all=1
-for bench in msrvtt didemo vatex audiocaps activitynet; do
-  run_cell "workdir/fixed/sca_fsbb_$bench" "$(cfg_for sca "$bench" fsbb)" "$CKPT" || rc_all=1
+echo "parts: $PARTS"
+rc_all=0
+for part in $PARTS; do
+  case "$part" in
+    fs8)
+      for bench in msrvtt didemo activitynet vatex audiocaps; do
+        run_cell "workdir/fixed/sca_fs8_$bench" "$(cfg_for sca "$bench" fs8)" "$CKPT" || rc_all=1
+      done ;;
+    tva)
+      run_cell workdir/fixed/sca_tva_fs8_msrvtt "$(cfg_for sca msrvtt tva_fs8)" "$CKPT" || rc_all=1
+      run_cell workdir/fixed/sca_tva_fs8_vatex  "$(cfg_for sca vatex tva_fs8)"  "$CKPT" || rc_all=1
+      run_cell workdir/fixed/sca_tva_fsbb_vatex "$(cfg_for sca vatex tva_fsbb)" "$CKPT" || rc_all=1 ;;
+    fsbb)
+      for bench in msrvtt didemo vatex audiocaps activitynet; do
+        run_cell "workdir/fixed/sca_fsbb_$bench" "$(cfg_for sca "$bench" fsbb)" "$CKPT" || rc_all=1
+      done ;;
+  esac
 done
 # experiments/results/valid/RESULTS.md is rebuilt by the queue's post step (build_valid_results.py)
 echo "EXIT=$rc_all DONE $(date +%T)"

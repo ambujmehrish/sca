@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-05-cancel-eval-fixed-long",
+ "what": "replaced by two short jobs that run the same cells (8 frames; then T-VA and BaryBind frames): a 4 h full-node job waits days, short ones start quickly",
+ "requests": [
+  "2026-12-02-eval-fixed-t9"
+ ]
+}

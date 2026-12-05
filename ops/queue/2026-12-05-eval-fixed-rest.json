@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-05-eval-fixed-rest",
+ "what": "evaluate the fixed SCALAR checkpoint (final step): matched T-VA cells, then BaryBind's frame counts -> workdir/fixed/ and experiments/results/valid/RESULTS.md",
+ "script": "eval_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_EVAL_PARTS": "tva fsbb"
+ },
+ "sbatch": {
+  "time": "02:15:00"
+ },
+ "after": [
+  "2026-12-05-eval-fixed-fs8"
+ ],
+ "after_mode": "afterany",
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

@@ -132,3 +132,22 @@ def test_speed_line_written_by_the_loop_is_the_one_the_report_reads():
     assert prl.SPEED_RE.search(line), line
     lora = open(os.path.join(REPO, 'model/lora.py')).read()
     assert "'[LoRA] %s: %d of %d adapter B tensors received gradient'" in lora
+
+
+def test_eval_launcher_runs_only_the_requested_parts():
+    s = open(os.path.join(REPO, 'slurm_scripts/eval_fixed.sh')).read()
+    assert 'PARTS="${FIX_EVAL_PARTS:-fs8 tva fsbb}"' in s          # default: everything, as before
+    assert "fs8|tva|fsbb) ;; *) echo \"FATAL: unknown part" in s   # a typo cannot skip a protocol silently
+    body = s[s.index('rc_all=0'):]
+    fs8, tva, fsbb = body.index('fs8)\n'), body.index('tva)\n'), body.index('fsbb)\n')
+    assert fs8 < tva < fsbb
+    assert 'workdir/fixed/sca_fs8_$bench' in body[fs8:tva]
+    assert body[tva:fsbb].count('run_cell workdir/fixed/sca_tva_') == 3
+    assert 'workdir/fixed/sca_fsbb_$bench' in body[fsbb:]
+    # the two queued short jobs together cover the three parts, and the second waits for the first
+    q = os.path.join(REPO, 'ops', 'queue')
+    a = json.load(open(os.path.join(q, '2026-12-05-eval-fixed-fs8.json')))
+    b = json.load(open(os.path.join(q, '2026-12-05-eval-fixed-rest.json')))
+    assert (a['env']['FIX_EVAL_PARTS'] + ' ' + b['env']['FIX_EVAL_PARTS']).split() == ['fs8', 'tva', 'fsbb']
+    assert a['after'] == ['2026-12-02-retrain-fixed-t9'] and 'after_mode' not in a   # afterok
+    assert b['after'] == [a['id']]

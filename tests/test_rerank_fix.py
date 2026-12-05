@@ -289,3 +289,81 @@ def test_phase2_config_differs_from_t9_only_where_the_fix_requires():
     assert p2['data_cfg']['val'] == []                      # no test data during training
     r = p2['run_cfg']
     assert r['learning_rate'] == t9['run_cfg']['learning_rate'] and r['save_final'] and not r['save_best']
+
+
+# ---- the reranker fix runs on the FIXED model only, in stages (5 Dec 2026)
+
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+def _rerank_script():
+    return open(os.path.join(REPO, 'slurm_scripts', 'rerank_fix.sh')).read()
+
+
+def test_rerank_fix_starts_from_the_fixed_model_only():
+    s = _rerank_script()
+    assert 'export T9_ARM="workdir_pretrain/fixed_$(echo "$ARM" | tr \'A-Z\' \'a-z\')"' in s
+    # set before parity_common.sh resolves the checkpoint, and nothing later points elsewhere
+    assert s.index('export T9_ARM=') < s.index('source "$CODE_DIR/scripts/parity_common.sh"')
+    assert s.count('T9_ARM=') == 1
+    assert 'audit_lora_weights.py --require-trained' in s
+    assert s.index('audit_lora_weights.py --require-trained') < s.index('# ---- 1. smoke')
+    # its own directories: the pre-fix test run's are never reused
+    for old in ('RUN=workdir_pretrain/p2_mined_rerank', 'SMOKE=workdir_pretrain/p2_smoke', 'workdir/rerank_p2'):
+        assert old not in s
+    assert 'RUN=workdir_pretrain/fixed_p2_mined_rerank' in s
+    # the cells the valid-results file reads for "SCALAR + reranker fix"
+    assert 'run_cell "$EVAL/sca_rerank_fs8_$bench"' in s and 'EVAL=workdir/fixed' in s
+    sys.path.insert(0, os.path.join(REPO, 'scripts'))
+    import build_valid_results as bvr
+    row = dict(bvr.TABLES[0][2])['SCALAR + reranker fix']
+    assert row == 'fixed/sca_rerank_fs8_%s'
+
+
+def test_rerank_fix_stages_can_run_as_separate_jobs():
+    s = _rerank_script()
+    assert 'STAGES="${P2_STAGES:-smoke mine train eval}"' in s          # default: everything, in order
+    assert 'smoke|mine|train|eval) ;; *) echo "FATAL: unknown stage' in s
+    for st in ('smoke', 'mine', 'train'):
+        assert 'if ! has_stage %s; then echo "== [%s] not in this job"' % (st, st) in s
+    # a stage whose input is missing stops; it never falls back to something else
+    assert '[train] needs the mined neighbours' in s and '[eval] needs the fine-tuned reranker' in s
+    train = s[s.index('# ---- 3. fine-tune'):s.index('rc_all=0')]
+    assert train.index('[ -f "$NB" ] ||') < train.index('launch "$RUN/train.log"')
+    ev = s[s.index('if has_stage eval; then'):]
+    assert ev.index('"$RUN/.trained"') < ev.index('run_cell')
+
+
+def test_rerank_summary_reads_no_prefix_scalar_cell(tmp_path, monkeypatch, capsys):
+    sys.path.insert(0, os.path.join(REPO, 'scripts'))
+    import summarize_parity as sp
+    import summarize_rerank_fix as srf
+    src = open(os.path.join(REPO, 'scripts', 'summarize_rerank_fix.py')).read()
+    assert "'rerank_swap', 'own_sca_" not in src and 'rerank_p2' not in src
+    vals = {'fixed/sca_fs8_%s': (54.9, 44.4), 'fixed/sca_rerank_fs8_%s': (56.0, 44.5),
+            'rerank_swap/own_gram_%s': (52.5, 38.7)}
+    monkeypatch.setattr(sp, 'ROOT', str(tmp_path))
+    for pat in vals:
+        for b in sp.BENCHES:
+            os.makedirs(os.path.join(str(tmp_path), 'workdir', pat % b))
+    monkeypatch.setattr(sp, 'cell', lambda p: next(
+        {'itm': v[0], 'stage1': v[1]} for pat, v in vals.items() if pat.split('%s')[0] in p.replace(os.sep, '/')
+        and ('rerank_fs8' in p) == ('rerank_fs8' in pat)))
+    monkeypatch.setattr(sys, 'argv', ['x', '--out', str(tmp_path / 'o.txt')])
+    assert srf.main() == 0
+    out = capsys.readouterr().out
+    assert 'SCALAR + reranker fix' in out and '+1.1' in out and 'same (44.5)' in out
+    result_rows = [l for l in out.splitlines() if l.strip().startswith(('SCALAR', 'GRAM', 'fix - SCALAR'))]
+    assert result_rows and all(l.rstrip().endswith('--') for l in result_rows)     # AudioCaps is not a result
+
+
+def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
+    sys.path.insert(0, os.path.join(REPO, 'scripts'))
+    import summarize_parity as sp
+    import summarize_rerank_fix as srf
+    monkeypatch.setattr(sp, 'ROOT', str(tmp_path))
+    for pat in ('fixed/sca_fs8_%s', 'fixed/sca_rerank_fs8_%s', 'rerank_swap/own_gram_%s'):
+        for b in sp.BENCHES:
+            os.makedirs(os.path.join(str(tmp_path), 'workdir', pat % b))
+    monkeypatch.setattr(sp, 'cell', lambda p: {'itm': 55.0, 'stage1': 43.0 if 'rerank_fs8' in p else 44.4})
+    monkeypatch.setattr(sys, 'argv', ['x'])
+    assert srf.main() == 1

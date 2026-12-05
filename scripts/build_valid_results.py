@@ -38,9 +38,8 @@ BLOCKED = {
 PENDING = {
     'SCALAR': 'SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR '
               'run was trained with frozen vision and audio encoders by mistake and is not reported.',
-    'SCALAR + reranker fix': 'SCALAR + reranker fix: to be run on the retrained SCALAR. The job queued '
-                             'on 2 Dec fine-tunes the reranker of the pre-fix model and is a test of '
-                             'the idea, not a result.',
+    'SCALAR + reranker fix': 'SCALAR + reranker fix: the reranker of the retrained SCALAR, fine-tuned on '
+                             'mined hard negatives (slurm_scripts/rerank_fix.sh); not finished yet.',
     'HyperGRAM': 'HyperGRAM: its retraining (authors\' code) did not start before the GPU project '
                  'expired on 1 Dec 2026.',
 }

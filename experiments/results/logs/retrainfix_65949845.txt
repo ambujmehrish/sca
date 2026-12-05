@@ -4,3 +4,40 @@ arm    : T9_qweight_only
 config : config/sca/ablations/T9_qweight_only.json
 outdir : workdir_pretrain/fixed_t9_qweight_only
 START=01:07:58
+100%|██████████| 250/250 [01:21<00:00,  3.06it/s][A100%|██████████| 250/250 [01:21<00:00,  3.06it/s]
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_gramian_value=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'value': 0.48277875781059265}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_forward=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'volume_T2D_r1': 44.4, 'volume_T2D_recall': '44.4/71.8/79.8', 'volume_T2D_ravg': 65.3}
+12/05/2026 05:42:34 - INFO - __main__ -   ======evaluation--ret%tvas--msrvtt_ret_ret_area_forward====history best step: 5369=======
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'volume_T2D_r1': 44.4, 'volume_T2D_recall': '44.4/71.8/79.8', 'volume_T2D_ravg': 65.3}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_backard=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'forward_r1': 29.6, 'forward_recall': '29.6/56.5/66.7', 'forward_ravg': 50.9}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'volume_ITM_T2D_r1': 54.9, 'volume_ITM_T2D_recall': '54.9/76.5/84.7', 'volume_ITM_T2D_ravg': 72.0, 'volume_ITM_D2T_r1': 51.2, 'volume_ITM_D2T_recall': '51.2/73.5/79.4', 'volume_ITM_D2T_ravg': 68.0}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TV=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'forward_r1': 41.6, 'forward_recall': '41.6/69.4/79.9', 'forward_ravg': 63.6}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_VT=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'forward_r1': 31.0, 'forward_recall': '31.0/57.1/68.6', 'forward_ravg': 52.2}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TA=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'forward_r1': 5.4, 'forward_recall': '5.4/14.4/20.3', 'forward_ravg': 13.4}
+12/05/2026 05:42:34 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_AT=====step 5369--===========
+
+12/05/2026 05:42:34 - INFO - __main__ -   {'forward_r1': 4.0, 'forward_recall': '4.0/14.5/22.2', 'forward_ravg': 13.6}
+100%|██████████| 5375/5375 [3:20:24<00:00, 47.86s/it]12/05/2026 05:44:36 - INFO - __main__ -   [SPEED] step 5375 of 5375: 18.75 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 5375/5375 [3:20:24<00:00,  2.24s/it]
+== adapters on the first backward pass:
+[GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+EXIT=0 DONE 05:45:34
+final checkpoint: workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt

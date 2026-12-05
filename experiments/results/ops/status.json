@@ -94,8 +94,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4,
-   "RUNNING": 1
+   "PENDING": 4
   },
   "ended_24h": [
    {
@@ -105,6 +104,14 @@
     "jobid": "65937720",
     "name": "fact-wavedec",
     "state": "TIMEOUT"
+   },
+   {
+    "elapsed": "04:37:49",
+    "end": "2026-12-05T05:45:34",
+    "exit": "0:0",
+    "jobid": "65949845",
+    "name": "retrainfix",
+    "state": "COMPLETED"
    },
    {
     "elapsed": "00:00:10",
@@ -141,7 +148,7 @@
     "jobid": "66271375",
     "name": "evalfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
@@ -155,16 +162,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:15:00"
-   },
-   {
-    "elapsed": "4:13:06",
-    "jobid": "65949845",
-    "name": "retrainfix",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2887",
-    "start": "2026-12-05T01:07:45",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
    }
   ]
  },
@@ -1527,14 +1524,14 @@
    "waiting_for": null
   },
   "2026-12-02-retrain-fixed-t9": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T05:47:03",
+   "finished": "2026-12-05T05:47:03",
    "invalid": null,
    "jobid": "65949845",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T18:15:04",
@@ -1639,5 +1636,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-05T05:20:46"
+ "updated": "2026-12-05T05:47:03"
 }

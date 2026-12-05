@@ -372,12 +372,12 @@ def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
 def test_queued_chain_covers_the_four_stages_in_order():
     import json
     q = os.path.join(REPO, 'ops', 'queue')
-    r = {st: json.load(open(os.path.join(q, '2026-12-05b-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
+    r = {st: json.load(open(os.path.join(q, '2026-12-05c-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
     assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
     assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
     # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
-    assert sorted(r['train']['after']) == ['2026-12-05b-rerank-mine', '2026-12-05b-rerank-smoke']
-    assert r['eval']['after'] == ['2026-12-05b-rerank-train']
+    assert sorted(r['train']['after']) == ['2026-12-05c-rerank-mine', '2026-12-05c-rerank-smoke']
+    assert r['eval']['after'] == ['2026-12-05c-rerank-train']
     assert all('after_mode' not in x for x in r.values())            # afterok everywhere
     assert 'after' not in r['smoke'] and 'after' not in r['mine']
 
@@ -391,3 +391,57 @@ def test_smoke_measures_the_speeds_the_real_stages_need():
     # two parallel jobs never write one directory: each stage claims only its own
     assert 'if has_stage smoke; then claim_outdir "$SMOKE"' in s
     assert 'if has_stage mine || has_stage train; then claim_outdir "$RUN"' in s
+
+
+# ---- memory: the cross-encoder is checkpointed in reranker-only mode (out of memory on 5 Dec)
+
+class _MiniLayer(nn.Module):
+    """One encoder layer in the shape that matters: a frozen self part, a trainable cross part
+    that reads the condition tokens, dropout in both."""
+    def __init__(self, d=16):
+        super().__init__()
+        self.self_part = nn.Linear(d, d)
+        self.cross_q, self.cross_v = nn.Linear(d, d), nn.Linear(d, d)
+        self.drop = nn.Dropout(0.3)
+        for p in self.self_part.parameters():
+            p.requires_grad_(False)
+
+    def forward(self, h, cond):
+        h = h + self.drop(torch.tanh(self.self_part(h)))
+        att = torch.softmax(self.cross_q(h) @ cond.transpose(1, 2), dim=-1)
+        return h + self.drop(att @ self.cross_v(cond))
+
+
+def _mini_stack_grads(checkpointed):
+    from utils.grad_checkpoint import checkpoint as grad_checkpoint
+    torch.manual_seed(0)
+    layers = nn.ModuleList([_MiniLayer() for _ in range(4)])
+    proj = nn.Linear(8, 16)                       # the trainable input projection of the conditions
+    h = torch.randn(5, 7, 16)                     # text states: come from frozen modules, no grad
+    cond = proj(torch.randn(5, 11, 8))
+    torch.manual_seed(1)                          # same dropout stream in both runs
+    for layer in layers:
+        h = grad_checkpoint(layer, h, cond) if checkpointed else layer(h, cond)
+    h.pow(2).mean().backward()
+    return {n: p.grad.clone() for n, p in list(layers.named_parameters()) + list(proj.named_parameters())
+            if p.requires_grad}
+
+
+def test_checkpointed_layer_stack_gives_the_same_gradients_dropout_included():
+    plain, ckpt = _mini_stack_grads(False), _mini_stack_grads(True)
+    assert plain.keys() == ckpt.keys() and len(plain) == 4 * 4 + 2
+    for n in plain:
+        assert plain[n].abs().sum() > 0, n                       # every trainable tensor is reached
+        assert torch.allclose(plain[n], ckpt[n], atol=1e-6), n
+
+
+def test_reranker_only_mode_switches_checkpointing_on_and_the_joint_recipe_does_not():
+    s = open(os.path.join(REPO, 'model', 'sca.py')).read()
+    block = s[s.index('if self.rerank_only:\n            if not self.itm_condition_keys'):s.index('elif self.itm_condition_keys:')]
+    assert "hasattr(m, 'gradient_checkpointing')" in block and 'm.gradient_checkpointing = True' in block
+    assert 'its training would not fit in memory' in block      # no silent fall-back to the unchecked path
+    assert s.count('gradient_checkpointing = True') == 1        # only inside the reranker-only branch
+    b = open(os.path.join(REPO, 'model', 'text_encoders', 'bert', 'bert.py')).read()
+    assert 'self.gradient_checkpointing = False' in b
+    assert 'if self.gradient_checkpointing and self.training:' in b
+    assert 'layer_outputs = grad_checkpoint(' in b and 'from utils.grad_checkpoint import checkpoint as grad_checkpoint' in b

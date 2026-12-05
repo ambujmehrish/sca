@@ -177,6 +177,19 @@ class SCA(GRAM):
                 raise ValueError('sca_rerank_only with itm_ratio <= 0 trains nothing.')
             if self.frame_slots:
                 raise ValueError('sca_rerank_only is not wired for sca_frame_slots.')
+            # Here the cross-encoder is trained at the test frame count on every condition set
+            # (8 frames x 257 patches per pair, 96 pairs per set and GPU). Keeping all 12 layers'
+            # activations for that needs more than a 64 GB GPU holds (measured: out of memory).
+            # With gradient checkpointing each layer is recomputed in the backward pass; the
+            # gradients are the same (utils/grad_checkpoint.py, dropout included).
+            stacks = [m for m in self.multimodal_encoder.modules() if hasattr(m, 'gradient_checkpointing')]
+            if not stacks:
+                raise RuntimeError('sca_rerank_only: no layer stack with gradient checkpointing in '
+                                   'multimodal_encoder -- its training would not fit in memory.')
+            for m in stacks:
+                m.gradient_checkpointing = True
+            LOGGER.info('[RERANK-ONLY] gradient checkpointing on in the cross-encoder (%d layer stack)'
+                        % len(stacks))
         elif self.itm_condition_keys:
             raise ValueError('itm_condition_keys is only read with sca_rerank_only; the joint '
                              'recipe takes itm_condition_key (one set).')

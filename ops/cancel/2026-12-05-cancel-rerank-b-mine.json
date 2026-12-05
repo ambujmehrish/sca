@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-05-cancel-rerank-b-mine",
+ "what": "replaced by 2026-12-05c-rerank-mine with a 2 h 30 limit: the smoke measured the mining rate (24.7 clips/s, about 1 h 45 for the corpus), so 5 h is not needed",
+ "requests": [
+  "2026-12-05b-rerank-mine"
+ ]
+}

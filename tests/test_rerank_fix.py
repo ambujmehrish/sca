@@ -85,6 +85,8 @@ class _Bert(nn.Module):
         super().__init__()
         self.emb = nn.Embedding(50, d)
         self.mix = nn.Linear(d, d)
+        self.encoder = nn.Identity()                 # stands for the layer stack, as the model
+        self.encoder.gradient_checkpointing = True   # sets it up in reranker-only mode
 
     def forward(self, input_ids, attention_mask, encoder_hidden_states):
         h = self.emb(input_ids) + self.mix(encoder_hidden_states.float().mean(1, keepdim=True))
@@ -372,12 +374,14 @@ def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
 def test_queued_chain_covers_the_four_stages_in_order():
     import json
     q = os.path.join(REPO, 'ops', 'queue')
-    r = {st: json.load(open(os.path.join(q, '2026-12-05c-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
+    name = {'smoke': '2026-12-05d-rerank-smoke', 'mine': '2026-12-05c-rerank-mine',
+            'train': '2026-12-05d-rerank-train', 'eval': '2026-12-05d-rerank-eval'}
+    r = {st: json.load(open(os.path.join(q, name[st] + '.json'))) for st in ('smoke', 'mine', 'train', 'eval')}
     assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
     assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
     # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
-    assert sorted(r['train']['after']) == ['2026-12-05c-rerank-mine', '2026-12-05c-rerank-smoke']
-    assert r['eval']['after'] == ['2026-12-05c-rerank-train']
+    assert sorted(r['train']['after']) == sorted([name['mine'], name['smoke']])
+    assert r['eval']['after'] == [name['train']]
     assert all('after_mode' not in x for x in r.values())            # afterok everywhere
     assert 'after' not in r['smoke'] and 'after' not in r['mine']
 
@@ -445,3 +449,60 @@ def test_reranker_only_mode_switches_checkpointing_on_and_the_joint_recipe_does_
     assert 'self.gradient_checkpointing = False' in b
     assert 'if self.gradient_checkpointing and self.training:' in b
     assert 'layer_outputs = grad_checkpoint(' in b and 'from utils.grad_checkpoint import checkpoint as grad_checkpoint' in b
+
+
+def test_cross_encoder_is_put_in_training_mode_for_the_itm_pass(tmp_path):
+    """from_pretrained leaves BERT in evaluation mode and the loop calls model.train() only after
+    a validation pass: without this step a run with no validation trains the reranker with
+    dropout off and (the layer stack checkpoints only in training mode) out of memory."""
+    pytest.importorskip('transformers')
+    import warnings
+    warnings.filterwarnings('ignore')
+    from model.text_encoders.bert.bert import BertForMaskedLM, BertConfig
+    cfg = BertConfig(hidden_size=32, num_hidden_layers=2, num_attention_heads=4, intermediate_size=64,
+                     vocab_size=100, max_position_embeddings=32)
+    cfg.add_cross_attention, cfg.is_decoder = True, True
+    BertForMaskedLM(cfg).save_pretrained(str(tmp_path))
+    bert = BertForMaskedLM.from_pretrained(str(tmp_path), config=cfg)
+    assert bert.training is False and bert.bert.encoder.training is False        # the trap
+
+    holder = SimpleNamespace(multimodal_encoder=bert)
+    with pytest.raises(RuntimeError, match='gradient checkpointing'):            # flag still off
+        SCA._cross_encoder_to_training_mode(holder)
+    bert.eval()
+    bert.bert.encoder.gradient_checkpointing = True
+    SCA._cross_encoder_to_training_mode(holder)
+    assert bert.bert.encoder.training and bert.bert.encoder.gradient_checkpointing
+
+    # and with it on, the layer stack really goes through the checkpointed path
+    import utils.grad_checkpoint as gcm
+    calls, orig = [], gcm._tuc.checkpoint
+    gcm._tuc.checkpoint = lambda fn, *a, **k: (calls.append(1), orig(fn, *a, **k))[1]
+    try:
+        cond = nn.Linear(32, 32)(torch.randn(3, 9, 32))
+        out = bert.bert(input_ids=torch.randint(5, 90, (3, 6)), attention_mask=torch.ones(3, 6, dtype=torch.long),
+                        encoder_hidden_states=cond).last_hidden_state
+        out.sum().backward()
+    finally:
+        gcm._tuc.checkpoint = orig
+    assert len(calls) == 2                                                       # one per layer
+
+
+def test_reranker_only_forward_switches_the_mode_after_stage_one():
+    s = open(os.path.join(REPO, 'model', 'sca.py')).read()
+    fwd = s[s.index('    def _forward_rerank_only(self, batch):'):s.index('    def _itm_loss(')]
+    assert fwd.index('self.stage1_slots(batch)') < fwd.index('self._cross_encoder_to_training_mode()') \
+        < fwd.index('self._itm_from_sims(')
+    assert "if self.training:\n            self._cross_encoder_to_training_mode()" in fwd
+    sh = _rerank_script()
+    assert 'the cross-encoder was not put in training mode' in sh      # the smoke refuses to pass without it
+
+
+def test_reranker_forward_leaves_the_cross_encoder_in_training_mode_even_if_it_was_loaded_in_eval():
+    f = _Fake()
+    f.multimodal_encoder.eval()                      # what from_pretrained leaves behind
+    f._forward_rerank_only(_batch())
+    assert f.multimodal_encoder.training and f.multimodal_encoder['bert'].encoder.training
+    f.multimodal_encoder['bert'].encoder.gradient_checkpointing = False
+    with pytest.raises(RuntimeError, match='would not fit in memory'):
+        f._forward_rerank_only(_batch())

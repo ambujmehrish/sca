@@ -94,6 +94,10 @@ launch() {            # launch <log> <port> <script> [args...]: one DDP run, end
       --master_port "$port" "$@"
   local rc=$?
   { grep -v -E "$PARITY_NOISE" "$log" || true; } | tail -25
+  if [ $rc -ne 0 ]; then                 # the whole first traceback, not only its last frames
+    echo "---- first traceback in $log"
+    awk '/Traceback \(most recent call last\)/ {p=1} p {print; n++} n>=70 {exit}' "$log" | cut -c1-300
+  fi
   return $rc
 }
 
@@ -119,6 +123,8 @@ PY
   grep -q '\[RERANK-ONLY\] training' "$SMOKE/train.log" && ls "$SMOKE"/ckpt/model_step_*.pt >/dev/null 2>&1 \
     || { echo "== [smoke] FAILED: no reranker-only optimizer line or no final checkpoint" >&2; exit 1; }
   grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[MINE\] [0-9]\|\[MINE\] rate\|\[SPEED\]\|\[DATA-FILTER\] finetune' "$SMOKE"/train.log "$SMOKE"/mine.log | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
+  grep -q '\[RERANK-ONLY\] cross-encoder in training mode' "$SMOKE/train.log" \
+    || { echo "== [smoke] FAILED: the cross-encoder was not put in training mode" >&2; exit 1; }
   grep -q '\[MINE\] rate' "$SMOKE/mine.log" && grep -q '\[SPEED\]' "$SMOKE/train.log" \
     || { echo "== [smoke] FAILED: no mining rate or no training speed was measured" >&2; exit 1; }
   rm -f "$SMOKE"/ckpt/*.pt; touch "$SMOKE/.ok"

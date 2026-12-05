@@ -466,6 +466,27 @@ class SCA(GRAM):
             self.multimodal_encoder.train(was)
         return feat_t, z, present, mods
 
+    def _cross_encoder_to_training_mode(self):
+        """Put the cross-encoder in training mode for the ITM pass, and insist on checkpointing.
+
+        The BERT that holds it is loaded with from_pretrained, which leaves it in EVALUATION
+        mode, and the training loop only calls model.train() after a validation pass. A run
+        without validation (this one) would therefore train the reranker with dropout off and
+        -- because the layer stack checkpoints only in training mode -- without gradient
+        checkpointing, which does not fit in memory at 8 frames (measured twice: out of memory).
+        Stage 1 is unaffected: stage1_slots() switches to evaluation mode for its own pass."""
+        self.multimodal_encoder.train()
+        stacks = [m for m in self.multimodal_encoder.modules() if hasattr(m, 'gradient_checkpointing')]
+        bad = [type(m).__name__ for m in stacks if not (m.gradient_checkpointing and m.training)]
+        if not stacks or bad:
+            raise RuntimeError('reranker-only training: the cross-encoder layer stack is not in '
+                               'training mode with gradient checkpointing on (%s); its training '
+                               'would not fit in memory.' % (bad or 'no layer stack found'))
+        if not getattr(self, '_itm_mode_logged', False):
+            self._itm_mode_logged = True
+            LOGGER.info('[RERANK-ONLY] cross-encoder in training mode (dropout on), %d layer stack '
+                        'checkpointed' % len(stacks))
+
     def stage1_scores(self, feat_t, z, present):
         """(Nt, Ng) stage-1 similarity, the score evaluation_mm ranks candidates by."""
         if self.query_weighting:
@@ -487,6 +508,8 @@ class SCA(GRAM):
             self.vision_encoder.eval()
             self.audio_encoder.eval()
         feat_t, z, present, mods = self.stage1_slots(batch)
+        if self.training:
+            self._cross_encoder_to_training_mode()
         rank = dist.get_rank() if dist.is_initialized() else 0
         B = z.shape[0]
         tau = self.sca_tau if torch.is_tensor(self.sca_tau) else torch.tensor(self.sca_tau)

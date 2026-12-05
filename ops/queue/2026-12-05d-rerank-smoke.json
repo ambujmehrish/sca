@@ -1,0 +1,13 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-05d-rerank-smoke",
+ "what": "reranker fix on the fixed SCALAR, stage 1 of 4 (third try: cross-encoder now put in training mode, so checkpointing applies): 2,048 clips, 60 steps; reports speed and peak memory",
+ "env": {
+  "P2_STAGES": "smoke"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ }
+}

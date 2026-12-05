@@ -111,8 +111,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
-   "RUNNING": 1
+   "PENDING": 4
   },
   "ended_24h": [
    {
@@ -186,6 +185,14 @@
     "jobid": "66291071",
     "name": "rerankfix",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:08:29",
+    "end": "2026-12-05T11:57:20",
+    "exit": "1:0",
+    "jobid": "66293248",
+    "name": "rerankfix",
+    "state": "FAILED"
    }
   ],
   "squeue": [
@@ -228,36 +235,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "66293250",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "66293249",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "5:36",
-    "jobid": "66293248",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2425",
-    "start": "2026-12-05T11:48:51",
-    "state": "RUNNING",
-    "time_limit": "1:00:00"
    }
   ]
  },
@@ -1886,14 +1863,14 @@
    "waiting_for": null
   },
   "2026-12-05c-rerank-eval": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T11:59:48",
+   "finished": "2026-12-05T11:59:48",
    "invalid": null,
    "jobid": "66293250",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "tched modalities | BaryBind (T-VA) | `parity/barybind_<frames>_<benchmark>` |\n| Matched modalities | SCALAR | `fixed/sca_tva_<frames>_<benchmark>` |\n\n## Rules for this file\n\n- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints\n  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run\n  counts only if its log shows every encoder's adapters receiving gradient\n  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T09:22:15",
@@ -1914,33 +1891,33 @@
    "waiting_for": null
   },
   "2026-12-05c-rerank-smoke": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T11:59:48",
+   "finished": "2026-12-05T11:59:48",
    "invalid": null,
    "jobid": "66293248",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T09:22:15",
    "waiting_for": null
   },
   "2026-12-05c-rerank-train": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T11:59:48",
+   "finished": "2026-12-05T11:59:48",
    "invalid": null,
    "jobid": "66293249",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T09:22:15",
    "waiting_for": null
   }
  },
- "updated": "2026-12-05T11:54:26"
+ "updated": "2026-12-05T11:59:48"
 }

@@ -32,3 +32,31 @@ args.run_cfg.pretrain_dir
 12/05/2026 11:52:48 - INFO - __main__ -   [MINE] rate: 5.17 s per batch of 32 clips on each of 4 ranks = 24.7 clips/s in all
 12/05/2026 11:52:51 - INFO - __main__ -   [MINE] 2048 clips ranked, 0 unreadable and excluded []; views ['va', 'vas']; k=50; stage-1 score of the nearest neighbour 0.616, of the k-th 0.534 (means)
 12/05/2026 11:52:51 - INFO - __main__ -   [MINE] wrote /leonardo_work/AIFAC_S07_041/sca/workdir_pretrain/fixed_p2_smoke/neighbours.pt
+[exit_watch] fatal error logged: allowing 120s to exit
+[exit_watch] still running 120s after a fatal error: ending it
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/leonardo_work/AIFAC_S07_041/sca/model/text_encoders/bert/bert.py", line 431, in forward
+    cross_attention_outputs = self.crossattention(
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/leonardo_work/AIFAC_S07_041/sca/model/text_encoders/bert/bert.py", line 335, in forward
+    self_outputs = self.self(
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/leonardo_work/AIFAC_S07_041/sca/model/text_encoders/bert/bert.py", line 273, in forward
+    context_layer = torch.matmul(attention_probs, value_layer)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 210.00 MiB. GPU 0 has a total capacty of 63.42 GiB of which 144.50 MiB is free. Including non-PyTorch memory, this process has 63.27 GiB memory in use. Of the allocated memory 60.77 GiB is allocated by PyTorch, and 1.02 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261205_115309-c2ytdwhl[0m
+[1;34mwandb[0m: Find logs at: [1;35m../../../leonardo_scratch/large/userexternal/amehrish/sca_runs/wandb/wandb/offline-run-20261205_115309-c2ytdwhl/logs[0m
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 182 seconds for job step to finish.
+[2026-12-05T11:56:48.737] error: *** STEP 66293248.1 ON lrdn2425 CANCELLED AT 2026-12-05T11:56:48 DUE to SIGNAL Killed ***
+srun: error: lrdn2425: task 0: Killed
+== [smoke] FAILED: training

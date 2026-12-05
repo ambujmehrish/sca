@@ -98,14 +98,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "04:03:25",
-    "end": "2026-12-04T08:41:43",
-    "exit": "0:0",
-    "jobid": "65937720",
-    "name": "fact-wavedec",
-    "state": "TIMEOUT"
-   },
-   {
     "elapsed": "04:37:49",
     "end": "2026-12-05T05:45:34",
     "exit": "0:0",
@@ -127,6 +119,14 @@
     "exit": "0:0",
     "jobid": "66271375",
     "name": "evalfix",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:05:09",
+    "end": "2026-12-05T08:46:21",
+    "exit": "0:0",
+    "jobid": "66290198",
+    "name": "diag_paths",
     "state": "COMPLETED"
    }
   ],
@@ -270,6 +270,7 @@
   "2026-12-03-diag-queue-3",
   "2026-12-03-retrain-timing",
   "2026-12-04-diag-loader",
+  "2026-12-05-diag-trainset",
   "2026-12-05-eval-fixed-fs8",
   "2026-12-05-eval-fixed-rest"
  ],
@@ -1605,6 +1606,20 @@
    "submitted": "2026-12-04T13:01:13",
    "waiting_for": null
   },
+  "2026-12-05-diag-trainset": {
+   "collected": "2026-12-05T08:51:01",
+   "finished": "2026-12-05T08:51:01",
+   "invalid": null,
+   "jobid": "66290198",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-05T08:40:51",
+   "waiting_for": null
+  },
   "2026-12-05-eval-fixed-fs8": {
    "collected": "2026-12-05T06:37:50",
    "finished": "2026-12-05T06:37:50",
@@ -1634,5 +1649,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-05T07:48:51"
+ "updated": "2026-12-05T08:51:01"
 }

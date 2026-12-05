@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-05-cancel-rerank-slow-startup",
+ "what": "replaced by 2026-12-05b-rerank-*: with the training dataset's file check answered from a directory listing, startup drops from up to 75 min to a few minutes, so the stages get much shorter limits",
+ "requests": [
+  "2026-12-05-rerank-smoke",
+  "2026-12-05-rerank-mine",
+  "2026-12-05-rerank-train",
+  "2026-12-05-rerank-eval"
+ ]
+}

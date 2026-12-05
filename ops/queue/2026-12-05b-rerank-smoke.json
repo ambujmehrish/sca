@@ -1,0 +1,13 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-05b-rerank-smoke",
+ "what": "reranker fix on the fixed SCALAR, stage 1 of 4: smoke on 2,048 clips (mine, 60 training steps, final save); reports the mining rate and training speed",
+ "env": {
+  "P2_STAGES": "smoke"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ }
+}

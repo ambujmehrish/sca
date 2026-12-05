@@ -80,6 +80,35 @@ T9=workdir_pretrain/t9_qweight_only
     awk '/loss_.*total_loss/ {exit} /^[0-9][0-9]\/[0-9][0-9]\/[0-9]{4} [0-9:]{8} - INFO/ {m=substr($0,1,16); if (m!=last) {print substr($0,1,170); last=m}}' "$f" | head -60
     grep -h "\[SPEED\]" "$f" | awk 'NR % 20 == 1' | sed 's/^.*INFO - [^ ]* -  *//' | head -14
   done
+  echo; echo "== training clips the loader could not read and replaced, per run (lines, distinct clips)"
+  for f in "$T9"/log/log.txt workdir_pretrain/fixed_t9_qweight_only/log/log.txt; do
+    [ -f "$f" ] || continue
+    printf '%s: %s lines, %s distinct\n' "$f" "$(grep -c -E "returns wrong (image/video|audio)" "$f")" \
+      "$(grep -o -E "returns wrong (image/video|audio)[^,]*" "$f" | sort -u | wc -l)"
+    grep -E "returns wrong (image/video|audio)" "$f" | sed 's/^.*INFO - [^ ]* -  *//' | sort | uniq -c | sort -rn | head -12 | cut -c1-200
+  done
+  echo; echo "== training media: size and date of a random sample of 1,500 files per directory"
+  python3 - "${DATA_ROOT:-MISSING}/vast27m_150k/clips" "${DATA_ROOT:-MISSING}/vast27m_150k/audios_wav" <<'PY'
+import collections, os, random, sys, time
+for d in sys.argv[1:]:
+    try:
+        names = sorted(e.name for e in os.scandir(d))
+    except OSError as e:
+        print(d, 'cannot list:', e); continue
+    rng = random.Random(0)
+    pick = rng.sample(names, min(1500, len(names)))
+    sizes, days, links = [], collections.Counter(), 0
+    for n in pick:
+        p = os.path.join(d, n)
+        links += os.path.islink(p)
+        st = os.stat(p)
+        sizes.append(st.st_size)
+        days[time.strftime('%Y-%m-%d', time.localtime(st.st_mtime))] += 1
+    sizes.sort()
+    print('%s: %d entries; sample %d: symbolic links %d, smaller than 2 kB %d, median %.0f kB, smallest %d B'
+          % (d, len(names), len(pick), links, sum(s < 2000 for s in sizes), sizes[len(sizes) // 2] / 1e3, sizes[0]))
+    print('   written on:', ', '.join('%s x%d' % kv for kv in sorted(days.items())))
+PY
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

@@ -372,12 +372,12 @@ def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
 def test_queued_chain_covers_the_four_stages_in_order():
     import json
     q = os.path.join(REPO, 'ops', 'queue')
-    r = {st: json.load(open(os.path.join(q, '2026-12-05-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
+    r = {st: json.load(open(os.path.join(q, '2026-12-05b-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
     assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
     assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
     # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
-    assert sorted(r['train']['after']) == ['2026-12-05-rerank-mine', '2026-12-05-rerank-smoke']
-    assert r['eval']['after'] == ['2026-12-05-rerank-train']
+    assert sorted(r['train']['after']) == ['2026-12-05b-rerank-mine', '2026-12-05b-rerank-smoke']
+    assert r['eval']['after'] == ['2026-12-05b-rerank-train']
     assert all('after_mode' not in x for x in r.values())            # afterok everywhere
     assert 'after' not in r['smoke'] and 'after' not in r['mine']
 

@@ -6,6 +6,7 @@ from data.loader import  MetaLoader, PrefetchLoader
 from data import data_registry
 from utils.distributed import DistributedSampler_wopadding
 from .logger import LOGGER
+from .fast_exists import listed_dirs, media_dirs
 
 
     
@@ -24,7 +25,9 @@ def create_train_dataloaders(args):
         dataset_ls = []
 
         name = d_cfg['name']
-        dataset = data_registry[d_cfg.type](d_cfg, args)
+        # the dataset tests every clip's files one by one; answer from one listing (same result)
+        with listed_dirs(media_dirs(d_cfg), LOGGER):
+            dataset = data_registry[d_cfg.type](d_cfg, args)
 
         # print(dataset[0])
 

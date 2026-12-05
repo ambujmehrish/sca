@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-05-diag-trainmedia",
+ "what": "read-only: are the ~1,000 extra training clips real media (loader replacements during the fixed retrain; sizes and dates of a sample of the files)",
+ "script": "diag_paths.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "collect": true
+}

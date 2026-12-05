@@ -35,6 +35,7 @@ from utils.args import get_args, logging_cfgs     # noqa: E402
 from utils.initialize import initialize           # noqa: E402
 from utils.build_model import build_model         # noqa: E402
 from utils.hard_batches import dataset_ids, merge_ranked   # noqa: E402
+from utils.fast_exists import listed_dirs, media_dirs      # noqa: E402
 from utils.logger import LOGGER                   # noqa: E402
 
 VIEWS = ('va', 'vas')        # the modality sets evaluation reranks with
@@ -106,7 +107,8 @@ def main():
 
     from data import data_registry
     d_cfg = args.data_cfg.train[0]
-    dataset = data_registry[d_cfg.type](d_cfg, args)
+    with listed_dirs(media_dirs(d_cfg), LOGGER):
+        dataset = data_registry[d_cfg.type](d_cfg, args)
     n = len(dataset) if not limit else min(limit, len(dataset))
     ids, T, Z, P, mods, bad = encode(m, dataset, list(range(n))[rank::world], d_cfg,
                                      bool(args.run_cfg.fp16))

@@ -367,4 +367,14 @@ files changed in the last 20 days: clips 137657, audios_wav 137637
 [SPEED] step 4050 of 5375: 1.72 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 22.1 GiB
 [SPEED] step 4550 of 5375: 1.72 s/step over the last 25 steps, 0.39 h of training steps left, peak GPU memory 22.1 GiB
 [SPEED] step 5050 of 5375: 1.72 s/step over the last 25 steps, 0.15 h of training steps left, peak GPU memory 22.1 GiB
+
+== training clips the loader could not read and replaced, per run (lines, distinct clips)
+workdir_pretrain/t9_qweight_only/log/log.txt: 0 lines, 0 distinct
+workdir_pretrain/fixed_t9_qweight_only/log/log.txt: 0 lines, 0 distinct
+
+== training media: size and date of a random sample of 1,500 files per directory
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips: 137656 entries; sample 1500: symbolic links 0, smaller than 2 kB 0, median 686 kB, smallest 102143 B
+   written on: 2026-11-24 x1496, 2026-11-30 x4
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries; sample 1500: symbolic links 0, smaller than 2 kB 0, median 395 kB, smallest 175768 B
+   written on: 2026-11-24 x1491, 2026-11-30 x9
 (end)

@@ -18,6 +18,7 @@ left out, and listed under 'excluded'.
 """
 import os
 import sys
+import time
 
 os.environ['WANDB_MODE'] = 'disabled'
 os.environ['WANDB_SILENT'] = 'true'
@@ -53,6 +54,7 @@ def encode(model, dataset, indices, d_cfg, fp16):
         multiprocessing_context=(os.environ.get('GRAM_MP_CTX') or None) if n_workers else None))
     want = dataset_ids(dataset)
     ids, T, Z, P, bad, mods = [], [], [], [], [], None
+    t_first = None                    # wall time after the first batch (worker start-up excluded)
     for b, batch in enumerate(loader):
         batch = edict(batch)
         if isinstance(batch.raw_captions[0], list):
@@ -74,6 +76,12 @@ def encode(model, dataset, indices, d_cfg, fp16):
             P.append(present[j].float().cpu())
         if b % 50 == 0 and dist.get_rank() == 0:
             LOGGER.info('[MINE] encoded batch %d / %d' % (b, len(batches)))
+        if t_first is None:
+            t_first = time.time()
+    if dist.get_rank() == 0 and len(batches) > 1 and t_first is not None:
+        per_batch = (time.time() - t_first) / (len(batches) - 1)
+        LOGGER.info('[MINE] rate: %.2f s per batch of %d clips on each of %d ranks = %.1f clips/s in all'
+                    % (per_batch, bs, world, bs * world / per_batch))
     return ids, torch.stack(T), torch.stack(Z), torch.stack(P), mods, bad
 
 

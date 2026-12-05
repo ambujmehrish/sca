@@ -1,0 +1,13 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-05-rerank-mine",
+ "what": "reranker fix on the fixed SCALAR, stage 2 of 4: rank the training corpus with stage 1 (8 frames), top-50 look-alikes per clip",
+ "env": {
+  "P2_STAGES": "mine"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ }
+}

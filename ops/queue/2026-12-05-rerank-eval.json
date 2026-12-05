@@ -1,0 +1,20 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-05-rerank-eval",
+ "what": "reranker fix on the fixed SCALAR, stage 4 of 4: five benchmarks at 8 frames, stage-1 unchanged check -> workdir/fixed/sca_rerank_fs8_* and experiments/results/valid/",
+ "env": {
+  "P2_STAGES": "eval"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-05-rerank-train"
+ ],
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ }
+}

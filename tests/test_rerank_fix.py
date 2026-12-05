@@ -367,3 +367,27 @@ def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, 'cell', lambda p: {'itm': 55.0, 'stage1': 43.0 if 'rerank_fs8' in p else 44.4})
     monkeypatch.setattr(sys, 'argv', ['x'])
     assert srf.main() == 1
+
+
+def test_queued_chain_covers_the_four_stages_in_order():
+    import json
+    q = os.path.join(REPO, 'ops', 'queue')
+    r = {st: json.load(open(os.path.join(q, '2026-12-05-rerank-%s.json' % st))) for st in ('smoke', 'mine', 'train', 'eval')}
+    assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
+    assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
+    # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
+    assert sorted(r['train']['after']) == ['2026-12-05-rerank-mine', '2026-12-05-rerank-smoke']
+    assert r['eval']['after'] == ['2026-12-05-rerank-train']
+    assert all('after_mode' not in x for x in r.values())            # afterok everywhere
+    assert 'after' not in r['smoke'] and 'after' not in r['mine']
+
+
+def test_smoke_measures_the_speeds_the_real_stages_need():
+    s = _rerank_script()
+    assert "t['steps'] = 60" in s                       # one [SPEED] reading needs 50 steps
+    assert "no mining rate or no training speed was measured" in s
+    m = open(os.path.join(REPO, 'scripts', 'mine_hard_negatives.py')).read()
+    assert "'[MINE] rate: %.2f s per batch of %d clips on each of %d ranks = %.1f clips/s in all'" in m
+    # two parallel jobs never write one directory: each stage claims only its own
+    assert 'if has_stage smoke; then claim_outdir "$SMOKE"' in s
+    assert 'if has_stage mine || has_stage train; then claim_outdir "$RUN"' in s

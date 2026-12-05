@@ -20,7 +20,8 @@
 # inference, on video+audio only. This fine-tunes ONLY the reranker of the trained model on the
 # candidates stage 1 actually produces:
 #
-#   1 smoke   mine 2,048 clips and run 6 training steps on them (fail early, minutes)
+#   1 smoke   mine 2,048 clips and run 60 training steps on them: fails early, and reports the
+#             mining rate (clips/s) and the training speed (s/step) the real stages will have
 #   2 mine    rank the 150k training corpus with T9's stage 1 (8 frames, query-weighted
 #             centroid, video+audio and video+audio+subtitle): each clip's top-50
 #   3 train   one epoch, batches built from those neighbours; only the cross-attention blocks,
@@ -70,7 +71,9 @@ EVAL=workdir/fixed
 FATAL_RE='Traceback \(most recent call last\)|OutOfMemoryError|ChildFailedError'
 GPUS="${SLURM_GPUS_ON_NODE:-4}"
 mkdir -p "$RUN" "$SMOKE" "$EVAL"
-claim_outdir "$RUN" || exit 2
+# one writer per directory: the smoke and the mine job may run at the same time, never two of a kind
+if has_stage smoke; then claim_outdir "$SMOKE" || exit 2; fi
+if has_stage mine || has_stage train; then claim_outdir "$RUN" || exit 2; fi
 
 check_ckpt sca || exit 2
 export SCA_P2_INIT; SCA_P2_INIT="$(realpath "$(ckpt_for sca)")"
@@ -107,7 +110,7 @@ elif [ ! -f "$SMOKE/.ok" ]; then
 import json, sys
 c = json.load(open(sys.argv[1]))
 t = c['data_cfg']['train'][0]
-t.pop('epoch'); t['steps'] = 6; t['epoch'] = 0; t['hard_batches_subset'] = True
+t.pop('epoch'); t['steps'] = 60; t['epoch'] = 0; t['hard_batches_subset'] = True
 json.dump(c, open(sys.argv[2], 'w'), indent=1)
 PY
   SCA_P2_NEIGHBOURS="$CODE_DIR/$SMOKE/neighbours.pt" \
@@ -115,7 +118,9 @@ PY
     || { echo "== [smoke] FAILED: training" >&2; exit 1; }
   grep -q '\[RERANK-ONLY\] training' "$SMOKE/train.log" && ls "$SMOKE"/ckpt/model_step_*.pt >/dev/null 2>&1 \
     || { echo "== [smoke] FAILED: no reranker-only optimizer line or no final checkpoint" >&2; exit 1; }
-  grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[MINE\] [0-9]' "$SMOKE"/train.log "$SMOKE"/mine.log | sed 's/^.*INFO - [^ ]* -  *//'
+  grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[MINE\] [0-9]\|\[MINE\] rate\|\[SPEED\]\|\[DATA-FILTER\] finetune' "$SMOKE"/train.log "$SMOKE"/mine.log | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
+  grep -q '\[MINE\] rate' "$SMOKE/mine.log" && grep -q '\[SPEED\]' "$SMOKE/train.log" \
+    || { echo "== [smoke] FAILED: no mining rate or no training speed was measured" >&2; exit 1; }
   rm -f "$SMOKE"/ckpt/*.pt; touch "$SMOKE/.ok"
   echo "== [smoke] OK $(date +%T)"
 else echo "== [smoke] already done, skip"; fi

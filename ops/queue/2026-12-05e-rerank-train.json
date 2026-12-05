@@ -1,0 +1,16 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-05e-rerank-train",
+ "what": "reranker fix on the fixed SCALAR, stage 3 of 4: fine-tune only the reranker for one epoch on the mined batches, final checkpoint (smoke: 9 s/step at worst, 16.9 GiB)",
+ "env": {
+  "P2_STAGES": "train"
+ },
+ "sbatch": {
+  "time": "03:15:00"
+ },
+ "after": [
+  "2026-12-05c-rerank-mine"
+ ]
+}

@@ -375,12 +375,13 @@ def test_queued_chain_covers_the_four_stages_in_order():
     import json
     q = os.path.join(REPO, 'ops', 'queue')
     name = {'smoke': '2026-12-05d-rerank-smoke', 'mine': '2026-12-05c-rerank-mine',
-            'train': '2026-12-05d-rerank-train', 'eval': '2026-12-05d-rerank-eval'}
+            'train': '2026-12-05e-rerank-train', 'eval': '2026-12-05e-rerank-eval'}
     r = {st: json.load(open(os.path.join(q, name[st] + '.json'))) for st in ('smoke', 'mine', 'train', 'eval')}
     assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
     assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
     # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
-    assert sorted(r['train']['after']) == sorted([name['mine'], name['smoke']])
+    # the smoke (2026-12-05d) passed before this training request was written, so only mine is awaited
+    assert r['train']['after'] == [name['mine']]
     assert r['eval']['after'] == [name['train']]
     assert all('after_mode' not in x for x in r.values())            # afterok everywhere
     assert 'after' not in r['smoke'] and 'after' not in r['mine']

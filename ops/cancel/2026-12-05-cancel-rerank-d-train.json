@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-05-cancel-rerank-d-train",
+ "what": "replaced by 2026-12-05e-rerank-train/eval: the smoke passed and measured the training speed, so the training limit drops from 4 h to 3 h 15",
+ "requests": [
+  "2026-12-05d-rerank-train",
+  "2026-12-05d-rerank-eval"
+ ]
+}

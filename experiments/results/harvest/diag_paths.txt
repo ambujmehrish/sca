@@ -7,7 +7,7 @@ workdir_pretrain/t9_qweight_only -> /leonardo_scratch/large/userexternal/amehris
 == workdir_pretrain/t9_qweight_only (top two levels)
 total 20
 drwxr-xr-x. 4 amehrish interactive 4096 Nov 26 15:52 .
-drwxr-xr-x. 6 amehrish interactive 4096 Dec  3 17:14 ..
+drwxr-xr-x. 7 amehrish interactive 4096 Dec  5 01:07 ..
 -rw-r--r--. 1 amehrish interactive    9 Nov 26 15:52 .owner
 drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 19:15 ckpt
 drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 15:52 log
@@ -25,6 +25,7 @@ drwxr-xr-x. 4 amehrish interactive       4096 Nov 26 15:52 ..
 
 == training arms that still have log/hps.json
 workdir_pretrain/fixed_smoke_t9_qweight_only/log/hps.json
+workdir_pretrain/fixed_t9_qweight_only/log/hps.json
 workdir_pretrain/s1_t9_seed51/log/hps.json
 workdir_pretrain/s2_t9_seed52/log/hps.json
 workdir_pretrain/t9_qweight_only/log/hps.json
@@ -299,4 +300,71 @@ utils/initialize.py-38-
 11/26/2026 18:25:08 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 3553--===========
 11/26/2026 19:14:54 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 5330--===========
 11/26/2026 19:14:54 - INFO - __main__ -   {'forward_r1': 4.3, 'forward_recall': '4.3/14.3/22.4', 'forward_ravg': 13.7}
+
+== training set kept by the dataset, per run (the [DATA-FILTER] line of each training log)
+workdir_pretrain/t9_qweight_only/log/log.txt: 11/26/2026 16:42:37 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 136674 (dropped 13480 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_t9_qweight_only/train_run.1205_0107.log: 12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_t9_qweight_only/log/log.txt: 12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_smoke_t9_qweight_only/train_run.1203_1714.log: 12/03/2026 17:41:02 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_smoke_t9_qweight_only/log/log.txt: 12/03/2026 17:41:02 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+
+== training media on disk now (files per directory)
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips 137656 files, newest: 2026-11-30 01:24:18
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav 137636 files, newest: 2026-11-30 01:24:18
+files changed in the last 20 days: clips 137657, audios_wav 137637
+
+== the dataset's filter rule (data/IndexAnno.py around DATA-FILTER)
+68-                    self.annos_new.append(key)
+69-            if self.name == "audiocaps_ret":     # audio-captioning: audio is the anchor; video optional -> masked
+70-                path = os.path.join(d_cfg['audio'],f"{key['video_id']}.wav")
+71-                if os.path.exists(path) and os.path.getsize(path) > 2000:     # drop only 0-dur/stub audio
+72-                    self.annos_new.append(key)
+73-            if self.name == "finetune_area":
+74-                path = os.path.join(d_cfg['audio'],f"{key['clip_id']}.wav")
+75-                if os.path.exists(path):
+76-                    path = os.path.join(d_cfg['vision'],f"{key['clip_id']}.mp4")
+77-                    if os.path.exists(path):
+78-                        self.annos_new.append(key)
+79-
+80-            if self.name == "vast27m":     # our VAST-150k: keep every clip that has VIDEO; audio is
+81-                clip_ok = os.path.exists(os.path.join(d_cfg['vision'], f"{key['clip_id']}.mp4"))
+82-                if clip_ok:                 # optional -> a missing .wav is zero-filled and masked out of
+83-                    self.annos_new.append(key)  # that clip's volume (per-clip arity). No modality filter.
+84-
+85-            if self.name == "vgg_ret":     # VGGSound-5K T-AV classification: keep clips with video+audio
+86-                vid_ok = os.path.exists(os.path.join(d_cfg['vision'], f"{key['video_id']}.mp4"))
+87-                wav_ok = os.path.exists(os.path.join(d_cfg['audio'],  f"{key['video_id']}.wav"))
+88-                if vid_ok and wav_ok:
+89-                    self.annos_new.append(key)
+90-
+91-
+92-
+93-        _orig = len(self.annos)
+94-        self.annos = self.annos_new
+95-        _kept = len(self.annos)
+96:        LOGGER.info(f"[DATA-FILTER] {self.name}: annotation {_orig} -> kept {_kept} "
+97-                    f"(dropped {_orig - _kept} clips missing the ANCHOR modality only). "
+98-                    f"Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).")
+99-        self.idx = list(range(len(self.annos)))
+100-        self.dataset_name = d_cfg['name']
+101-        self.training = d_cfg.training
+102-
+
+== startup of the fixed retrain: every distinct log minute before the first training step
+-- workdir_pretrain/fixed_t9_qweight_only/train_run.1205_0107.log
+12/05/2026 01:08:06 - INFO - __main__ -   ==================model_configs==================
+12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-
+12/05/2026 02:23:23 - INFO - __main__ -   msrvtt_ret Using clip mean and std.
+12/05/2026 02:24:10 - INFO - __main__ -   Unexpected keys ['vision_encoder.text.logit_scale']
+[SPEED] step 50 of 5375: 1.55 s/step over the last 25 steps, 2.29 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 550 of 5375: 1.55 s/step over the last 25 steps, 2.08 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 1050 of 5375: 1.61 s/step over the last 25 steps, 1.93 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 1550 of 5375: 1.52 s/step over the last 25 steps, 1.62 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 2050 of 5375: 2.04 s/step over the last 25 steps, 1.89 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 2550 of 5375: 1.71 s/step over the last 25 steps, 1.34 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 3050 of 5375: 1.75 s/step over the last 25 steps, 1.13 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 3550 of 5375: 1.68 s/step over the last 25 steps, 0.85 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 4050 of 5375: 1.72 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 4550 of 5375: 1.72 s/step over the last 25 steps, 0.39 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 5050 of 5375: 1.72 s/step over the last 25 steps, 0.15 h of training steps left, peak GPU memory 22.1 GiB
 (end)

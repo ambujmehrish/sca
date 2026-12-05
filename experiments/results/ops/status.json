@@ -111,7 +111,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -235,6 +235,36 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66310745",
+    "name": "rerankfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66310750",
+    "name": "rerankfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66310747",
+    "name": "rerankfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
    }
   ]
  },
@@ -360,7 +390,10 @@
   "2026-12-05c-rerank-eval",
   "2026-12-05c-rerank-mine",
   "2026-12-05c-rerank-smoke",
-  "2026-12-05c-rerank-train"
+  "2026-12-05c-rerank-train",
+  "2026-12-05d-rerank-eval",
+  "2026-12-05d-rerank-smoke",
+  "2026-12-05d-rerank-train"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1917,7 +1950,49 @@
    "submit_error": null,
    "submitted": "2026-12-05T09:22:15",
    "waiting_for": null
+  },
+  "2026-12-05d-rerank-eval": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66310750",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-05T12:55:44",
+   "waiting_for": null
+  },
+  "2026-12-05d-rerank-smoke": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66310745",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-05T12:55:44",
+   "waiting_for": null
+  },
+  "2026-12-05d-rerank-train": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66310747",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-05T12:55:44",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-05T11:59:48"
+ "updated": "2026-12-05T12:55:44"
 }

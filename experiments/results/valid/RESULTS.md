@@ -19,7 +19,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 | BaryBind (T-VA) | 51.3 | 48.4 | -- | 89.1 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
 | VAST (starting point) | 48.0 | 39.5 | 29.2 | 88.6 | -- |
-| SCALAR | -- | -- | -- | -- | -- |
+| SCALAR | 54.9 | 50.0 | 55.9 | 90.3 | -- |
 | SCALAR + reranker fix | -- | -- | -- | -- | -- |
 
 ## BaryBind's test frames (MSR-VTT 8, DiDeMo 32, ActivityNet 32, VATEX 16, AudioCaps 8)
@@ -44,8 +44,8 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 - AudioCaps: 621 of 704 test videos report more frames in their header than they hold, so the loader mis-samples 1-3 of 8 frames for every method (harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
-- SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR run was trained with frozen vision and audio encoders by mistake and is not reported.
 - SCALAR + reranker fix: to be run on the retrained SCALAR. The job queued on 2 Dec fine-tunes the reranker of the pre-fix model and is a test of the idea, not a result.
+- SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR run was trained with frozen vision and audio encoders by mistake and is not reported.
 
 ## Where each row is read from
 

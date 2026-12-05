@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-05-diag-trainset",
+ "what": "read-only: why the fixed retrain kept more training clips than the 26 Nov run (5,375 vs 5,335 steps), and where its 74-minute startup went",
+ "script": "diag_paths.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "collect": true
+}

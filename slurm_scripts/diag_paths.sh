@@ -57,6 +57,29 @@ T9=workdir_pretrain/t9_qweight_only
       tr '\r' '\n' < "$f" | grep -oE "[0-9]+/[0-9]+ \[[0-9:]+<[0-9:]+, +[0-9.]+(s/it|it/s)\]" | awk -F/ '$1 % 500 == 0' | head -14
     done
   done
+  echo; echo "== training set kept by the dataset, per run (the [DATA-FILTER] line of each training log)"
+  for d in "$T9" workdir_pretrain/t9_qweight_only_seed51 workdir_pretrain/t9_qweight_only_seed52 \
+           workdir_pretrain/fixed_t9_qweight_only workdir_pretrain/fixed_smoke_t9_qweight_only; do
+    for f in "$d"/train_run.*.log "$d"/log/log*.txt; do
+      [ -f "$f" ] || continue
+      grep -h -m1 "\[DATA-FILTER\] finetune_area" "$f" | cut -c1-260 | sed "s|^|$f: |"
+    done
+  done
+  echo; echo "== training media on disk now (files per directory)"
+  for d in "${DATA_ROOT:-MISSING}/vast27m_150k/clips" "${DATA_ROOT:-MISSING}/vast27m_150k/audios_wav"; do
+    printf '%-70s %s files, newest: %s\n' "$d" "$(ls -U "$d" 2>/dev/null | wc -l)" \
+      "$(ls -t "$d" 2>/dev/null | head -1 | xargs -I{} stat -c '%y {}' "$d/{}" 2>/dev/null | cut -c1-19)"
+  done
+  echo "files changed in the last 20 days: clips $(find "${DATA_ROOT:-MISSING}/vast27m_150k/clips" -maxdepth 1 -newermt '20 days ago' 2>/dev/null | wc -l), audios_wav $(find "${DATA_ROOT:-MISSING}/vast27m_150k/audios_wav" -maxdepth 1 -newermt '20 days ago' 2>/dev/null | wc -l)"
+  echo; echo "== the dataset's filter rule (data/IndexAnno.py around DATA-FILTER)"
+  grep -n -B28 -A6 "DATA-FILTER" data/IndexAnno.py 2>/dev/null | cut -c1-200 | head -90
+  echo; echo "== startup of the fixed retrain: every distinct log minute before the first training step"
+  for f in workdir_pretrain/fixed_t9_qweight_only/train_run.*.log; do
+    [ -f "$f" ] || continue
+    echo "-- $f"
+    awk '/loss_.*total_loss/ {exit} /^[0-9][0-9]\/[0-9][0-9]\/[0-9]{4} [0-9:]{8} - INFO/ {m=substr($0,1,16); if (m!=last) {print substr($0,1,170); last=m}}' "$f" | head -60
+    grep -h "\[SPEED\]" "$f" | awk 'NR % 20 == 1' | sed 's/^.*INFO - [^ ]* -  *//' | head -14
+  done
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

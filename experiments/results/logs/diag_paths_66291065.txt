@@ -1,0 +1,380 @@
+== symlinks
+workdir                          -> /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir
+workdir_pretrain                 -> /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain
+slurm_scripts/logs               -> /leonardo_scratch/large/userexternal/amehrish/sca_runs/slurm_logs
+workdir_pretrain/t9_qweight_only -> /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/t9_qweight_only
+
+== workdir_pretrain/t9_qweight_only (top two levels)
+total 20
+drwxr-xr-x. 4 amehrish interactive 4096 Nov 26 15:52 .
+drwxr-xr-x. 7 amehrish interactive 4096 Dec  5 01:07 ..
+-rw-r--r--. 1 amehrish interactive    9 Nov 26 15:52 .owner
+drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 19:15 ckpt
+drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 15:52 log
+total 104
+drwxr-xr-x. 2 amehrish interactive  4096 Nov 26 15:52 .
+drwxr-xr-x. 4 amehrish interactive  4096 Nov 26 15:52 ..
+-rw-r--r--. 1 amehrish interactive  5005 Nov 26 15:52 hps.json
+-rw-r--r--. 1 amehrish interactive 81975 Nov 26 19:14 log.txt
+total 10976364
+drwxr-xr-x. 2 amehrish interactive       4096 Nov 26 19:15 .
+drwxr-xr-x. 4 amehrish interactive       4096 Nov 26 15:52 ..
+-rw-r--r--. 1 amehrish interactive 5600811256 Nov 26 18:25 best_ret%tvas--msrvtt_ret_ret_area_forward.pt
+-rw-r--r--. 1 amehrish interactive 5600766739 Nov 26 19:15 model_step_5330.pt
+-rw-r--r--. 1 amehrish interactive   38182618 Nov 26 19:15 optimizer_step_5330.pt
+
+== training arms that still have log/hps.json
+workdir_pretrain/fixed_smoke_t9_qweight_only/log/hps.json
+workdir_pretrain/fixed_t9_qweight_only/log/hps.json
+workdir_pretrain/s1_t9_seed51/log/hps.json
+workdir_pretrain/s2_t9_seed52/log/hps.json
+workdir_pretrain/t9_qweight_only/log/hps.json
+
+== eval cells of T9 that recorded their resolved config
+workdir/e1_frames/t9_qweight_only_activitynet/log/hps.json
+workdir/e1_frames/t9_qweight_only_audiocaps/log/hps.json
+workdir/e1_frames/t9_qweight_only_didemo/log/hps.json
+workdir/e1_frames/t9_qweight_only_msrvtt/log/hps.json
+workdir/e1_frames/t9_qweight_only_vatex/log/hps.json
+
+== data loader: caption choice and test-time resampling (data/IndexAnno.py)
+32:        self.annos_new = []
+36:        # A clip that passes the .wav filter but has no loadable video makes read() return None,
+37:        # and __getitem__ then resamples a RANDOM other clip -> that clip appears twice and this
+52:                path = os.path.join(d_cfg['audio'],f"{key['video_id']}.wav")
+54:                    self.annos_new.append(key)
+55:            # video-retrieval sets: require ONLY the anchor modality (video); a missing .wav is
+59:                    self.annos_new.append(key)
+62:                    self.annos_new.append(key)
+65:                    self.annos_new.append(key)
+68:                    self.annos_new.append(key)
+70:                path = os.path.join(d_cfg['audio'],f"{key['video_id']}.wav")
+72:                    self.annos_new.append(key)
+74:                path = os.path.join(d_cfg['audio'],f"{key['clip_id']}.wav")
+78:                        self.annos_new.append(key)
+82:                if clip_ok:                 # optional -> a missing .wav is zero-filled and masked out of
+83:                    self.annos_new.append(key)  # that clip's volume (per-clip arity). No modality filter.
+87:                wav_ok = os.path.exists(os.path.join(d_cfg['audio'],  f"{key['video_id']}.wav"))
+89:                    self.annos_new.append(key)
+94:        self.annos = self.annos_new
+101:        self.training = d_cfg.training
+125:        raw_captions = None
+146:            raw_captions = anno['desc']
+149:            raw_captions = anno['caption'] 
+152:            raw_captions = anno['vast_cap'] 
+153:        raw_captions= raw_captions[0] if isinstance(raw_captions, list) else raw_captions
+154:        num_samples = len(raw_captions) if isinstance(raw_captions, list) else 1
+165:                vision_cap = random.choice(anno['vision_cap'])
+173:                audio_cap = random.choice(anno['audio_cap'])
+179:            if self.training:
+182:                    answer = random.choice(anno['answer'])
+200:                if vision_pixels is None: ###wrong img/video, resample when training and raise error when testing
+201:                    if self.training: 
+202:                        resample_idx = random.choice(self.idx)
+203:                        LOGGER.info(f'current idx {id_} from {self.dataset_name} returns wrong image/video, use {resample_idx} instead.')
+204:                        return self.__getitem__(resample_idx)
+206:                        resample_idx = random.choice(self.idx)
+207:                        LOGGER.info(f'current idx {id_} from {self.dataset_name} returns wrong image/video,!!!!!!!!!!!!!!!!!!!!!!!! use {resample_idx} instead.')
+208:                        return self.__getitem__(resample_idx)
+209:                        # raise ValueError
+213:            if audio_spectrograms is None: ### wrong audio, resample when training and raise error when testing
+214:                if self.training:
+215:                    resample_idx = random.choice(self.idx)
+216:                    LOGGER.info(f'current idx {id_} from {self.dataset_name} returns wrong audio, use {resample_idx} instead.')
+217:                    return self.__getitem__(resample_idx)
+219:                    raise ValueError                
+220:        #print(raw_captions)
+221:        return id_, raw_captions, vision_pixels, id_txt, question, answer, question_id, \
+231:            'raw_captions', 
+
+== eval logs reporting a replaced test item ('returns wrong'), per log
+
+== training loader: how epochs and seeds are handled (data/loader.py, whole file)
+     1	import random
+     2	import torch
+     3	from torch.utils.data import DataLoader
+     4	from utils.distributed import any_broadcast
+     5	from torch.utils.data.distributed import DistributedSampler
+     6	
+     7	
+     8	class MetaLoader(object):
+     9	    """ wraps multiple data loaders """
+    10	    def __init__(self, loaders, accum_steps=1, distributed=False):
+    11	        assert isinstance(loaders, dict)
+    12	        self.name2loader = {}
+    13	        self.name2iter = {}
+    14	        self.sampling_pools = []
+    15	        self.name2labelname={}
+    16	        for idx, (n, l) in enumerate(loaders.items()):
+    17	            if isinstance(l, tuple):
+    18	                l, r = l
+    19	            elif isinstance(l, DataLoader):
+    20	                r = 1
+    21	            else:
+    22	                raise ValueError()
+    23	            self.name2loader[n] = l
+    24	            self.name2iter[n] = iter(l)
+    25	            self.sampling_pools.extend([n]*r)
+    26	            # import ipdb 
+    27	            # ipdb.set_trace()
+    28	  
+    29	
+    30	        self.accum_steps = accum_steps
+    31	        self.distributed = distributed
+    32	        self.step = 0
+    33	        self.epoch = 0
+    34	
+    35	
+    36	    def __iter__(self):
+    37	        """ this iterator will run indefinitely """
+    38	        task = self.sampling_pools[0]
+    39	        while True:
+    40	            if self.step % self.accum_steps == 0:
+    41	                task = random.choice(self.sampling_pools)
+    42	                if self.distributed:
+    43	                    # make sure all process is training same task
+    44	                    task = any_broadcast(task, 0)
+    45	            self.step += 1
+    46	            iter_ = self.name2iter[task]
+    47	            try:
+    48	                batch = next(iter_)
+    49	            except StopIteration:
+    50	                self.epoch = self.epoch + 1
+    51	                if isinstance(self.name2loader[task].sampler, DistributedSampler):
+    52	                    self.name2loader[task].sampler.set_epoch(self.epoch)
+    53	                else:
+    54	                    pass
+    55	                iter_ = iter(self.name2loader[task])
+    56	                batch = next(iter_)
+    57	                self.name2iter[task] = iter_
+    58	
+    59	
+    60	            yield task, batch
+    61	
+    62	
+    63	def move_to_cuda(batch):
+    64	    if isinstance(batch, torch.Tensor):
+    65	        return batch.cuda(non_blocking=True)
+    66	    elif isinstance(batch, list):
+    67	        new_batch = [move_to_cuda(t) for t in batch]
+    68	    elif isinstance(batch, tuple):
+    69	        new_batch = tuple(move_to_cuda(t) for t in batch)
+    70	    elif isinstance(batch, dict):
+    71	        new_batch = {n: move_to_cuda(t) for n, t in batch.items()}
+    72	    else:
+    73	        return batch
+    74	    return new_batch
+    75	
+    76	
+    77	def record_cuda_stream(batch):
+    78	    if isinstance(batch, torch.Tensor):
+    79	        batch.record_stream(torch.cuda.current_stream())
+    80	    elif isinstance(batch, list) or isinstance(batch, tuple):
+    81	        for t in batch:
+    82	            record_cuda_stream(t)
+    83	    elif isinstance(batch, dict):
+    84	        for t in batch.values():
+    85	            record_cuda_stream(t)
+    86	    else:
+    87	        pass
+    88	
+    89	
+    90	class PrefetchLoader(object):
+    91	    """
+    92	    overlap compute and cuda data transfer
+    93	    (copied and then modified from nvidia apex)
+    94	    """
+    95	    def __init__(self, loader):
+    96	        self.loader = loader
+    97	        self.stream = torch.cuda.Stream()
+    98	
+    99	    def __iter__(self):
+   100	        loader_it = iter(self.loader)
+   101	        self.preload(loader_it)
+   102	        batch = self.next(loader_it)
+   103	        while batch is not None:
+   104	            yield batch
+   105	            batch = self.next(loader_it)
+   106	
+   107	    def __len__(self):
+   108	        return len(self.loader)
+   109	
+   110	    def preload(self, it):
+   111	        try:
+   112	            self.batch = next(it)
+   113	        except StopIteration:
+   114	            self.batch = None
+   115	            return
+   116	        # if record_stream() doesn't work, another option is to make sure
+   117	        # device inputs are created on the main stream.
+   118	        # self.next_input_gpu = torch.empty_like(self.next_input,
+   119	        #                                        device='cuda')
+   120	        # self.next_target_gpu = torch.empty_like(self.next_target,
+   121	        #                                         device='cuda')
+   122	        # Need to make sure the memory allocated for next_* is not still in use
+   123	        # by the main stream at the time we start copying to next_*:
+   124	        # self.stream.wait_stream(torch.cuda.current_stream())
+   125	        with torch.cuda.stream(self.stream):
+   126	            self.batch = move_to_cuda(self.batch)
+   127	            # more code for the alternative if record_stream() doesn't work:
+   128	            # copy_ will record the use of the pinned source tensor in this
+   129	            # side stream.
+   130	            # self.next_input_gpu.copy_(self.next_input, non_blocking=True)
+   131	            # self.next_target_gpu.copy_(self.next_target, non_blocking=True)
+   132	            # self.next_input = self.next_input_gpu
+   133	            # self.next_target = self.next_target_gpu
+   134	
+   135	    def next(self, it):
+   136	
+   137	        torch.cuda.current_stream().wait_stream(self.stream)
+   138	        batch = self.batch
+   139	        if batch is not None:
+   140	            record_cuda_stream(batch)
+   141	        self.preload(it)
+   142	        return batch
+   143	
+   144	        
+   145	
+   146	    def __getattr__(self, name):
+   147	        method = self.loader.__getattribute__(name)
+   148	        return method
+
+== seeds, epochs and worker seeding across the cluster-local loader code
+data/IndexAnno.py:103:        self.worker_init_fn =  None
+data/IndexAnno.py:165:                vision_cap = random.choice(anno['vision_cap'])
+data/IndexAnno.py:173:                audio_cap = random.choice(anno['audio_cap'])
+data/IndexAnno.py:182:                    answer = random.choice(anno['answer'])
+data/IndexAnno.py:202:                        resample_idx = random.choice(self.idx)
+data/IndexAnno.py:206:                        resample_idx = random.choice(self.idx)
+data/IndexAnno.py:215:                    resample_idx = random.choice(self.idx)
+data/IndexSrc.py:109:            sample_idx = [random.choice(i) for i in frames_splited]
+data/IndexSrc.py:127:                    raw_captions = random.choice(chosen_ls) 
+data/IndexSrc.py:131:                    raw_captions = random.choice(chosen_ls)                           
+data/IndexSrc.py:180:    dataset.worker_init_fn = None
+data/audio_mapper.py:89:                sample_idx = [random.choice(i) for i in total_slice_num]
+data/chronodepth.py:15:# def seed_all(seed: int = 0):
+data/chronodepth.py:17:#     Set random seeds of all components.
+data/chronodepth.py:19:#     random.seed(seed)
+data/chronodepth.py:20:#     np.random.seed(seed)
+data/chronodepth.py:21:#     torch.manual_seed(seed)
+data/chronodepth.py:22:#     torch.cuda.manual_seed_all(seed)
+data/chronodepth.py:39:    "seed": 1234,
+data/chronodepth.py:63:# if cfg.seed is None:
+data/chronodepth.py:65:#     cfg.seed = int(time.time())
+data/chronodepth.py:66:# seed_all(cfg.seed)
+data/chronodepth.py:68:# generator = torch.Generator(device).manual_seed(cfg.seed)
+data/create_depth.py:15:def set_random_seed(seed):
+data/create_depth.py:16:    random.seed(seed)
+data/create_depth.py:17:    np.random.seed(seed)
+data/create_depth.py:18:    torch.manual_seed(seed)
+data/create_depth.py:19:    torch.cuda.manual_seed_all(seed)
+data/create_depth.py:23:set_random_seed(args.run_cfg.seed)
+data/loader.py:33:        self.epoch = 0
+data/loader.py:41:                task = random.choice(self.sampling_pools)
+data/loader.py:50:                self.epoch = self.epoch + 1
+data/loader.py:52:                    self.name2loader[task].sampler.set_epoch(self.epoch)
+data/vision_mapper.py:211:                            sample_idx = [random.choice(i) for i in frames_splited]
+data/vision_mapper.py:232:                            idx = random.choice(frames_ids) 
+data/vision_mapper.py:279:                    #         sample_idx = [random.choice(i) for i in frames_splited]
+data/vision_mapper.py:297:                            sample_idx = [random.choice(i) for i in frames_splited]
+
+== where the run seeds its generators
+utils/distributed.py:159:            g.manual_seed(self.seed + self.epoch)
+utils/distributed.py-160-            indices = torch.randperm(len(self.dataset), generator=g).tolist()  # type: ignore[arg-type]
+--
+utils/initialize.py:23:    set_random_seed(opts.run_cfg.seed)
+utils/initialize.py-24-    torch.backends.cudnn.benchmark = True
+--
+utils/initialize.py:33:def set_random_seed(seed):
+utils/initialize.py:34:    random.seed(seed)
+utils/initialize.py:35:    np.random.seed(seed)
+utils/initialize.py:36:    torch.manual_seed(seed)
+utils/initialize.py:37:    torch.cuda.manual_seed_all(seed)
+utils/initialize.py-38-
+
+== timing of the earlier T9 runs: start, first step, validations, end (each run log)
+-- workdir_pretrain/t9_qweight_only/log/log.txt (344 lines)
+11/26/2026 15:52:36 - INFO - __main__ -   ==================model_configs==================
+148:11/26/2026 16:45:05 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 3.7394771575927734, 'loss_ret%tv%ta--finetune_are
+11/26/2026 17:34:05 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 1776--===========
+11/26/2026 18:25:08 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 3553--===========
+11/26/2026 19:14:54 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 5330--===========
+11/26/2026 19:14:54 - INFO - __main__ -   {'forward_r1': 4.3, 'forward_recall': '4.3/14.3/22.4', 'forward_ravg': 13.7}
+
+== training set kept by the dataset, per run (the [DATA-FILTER] line of each training log)
+workdir_pretrain/t9_qweight_only/log/log.txt: 11/26/2026 16:42:37 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 136674 (dropped 13480 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_t9_qweight_only/train_run.1205_0107.log: 12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_t9_qweight_only/log/log.txt: 12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_smoke_t9_qweight_only/train_run.1203_1714.log: 12/03/2026 17:41:02 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+workdir_pretrain/fixed_smoke_t9_qweight_only/log/log.txt: 12/03/2026 17:41:02 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+
+== training media on disk now (files per directory)
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips 137656 files, newest: 2026-11-30 01:24:18
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav 137636 files, newest: 2026-11-30 01:24:18
+files changed in the last 20 days: clips 137657, audios_wav 137637
+
+== the dataset's filter rule (data/IndexAnno.py around DATA-FILTER)
+68-                    self.annos_new.append(key)
+69-            if self.name == "audiocaps_ret":     # audio-captioning: audio is the anchor; video optional -> masked
+70-                path = os.path.join(d_cfg['audio'],f"{key['video_id']}.wav")
+71-                if os.path.exists(path) and os.path.getsize(path) > 2000:     # drop only 0-dur/stub audio
+72-                    self.annos_new.append(key)
+73-            if self.name == "finetune_area":
+74-                path = os.path.join(d_cfg['audio'],f"{key['clip_id']}.wav")
+75-                if os.path.exists(path):
+76-                    path = os.path.join(d_cfg['vision'],f"{key['clip_id']}.mp4")
+77-                    if os.path.exists(path):
+78-                        self.annos_new.append(key)
+79-
+80-            if self.name == "vast27m":     # our VAST-150k: keep every clip that has VIDEO; audio is
+81-                clip_ok = os.path.exists(os.path.join(d_cfg['vision'], f"{key['clip_id']}.mp4"))
+82-                if clip_ok:                 # optional -> a missing .wav is zero-filled and masked out of
+83-                    self.annos_new.append(key)  # that clip's volume (per-clip arity). No modality filter.
+84-
+85-            if self.name == "vgg_ret":     # VGGSound-5K T-AV classification: keep clips with video+audio
+86-                vid_ok = os.path.exists(os.path.join(d_cfg['vision'], f"{key['video_id']}.mp4"))
+87-                wav_ok = os.path.exists(os.path.join(d_cfg['audio'],  f"{key['video_id']}.wav"))
+88-                if vid_ok and wav_ok:
+89-                    self.annos_new.append(key)
+90-
+91-
+92-
+93-        _orig = len(self.annos)
+94-        self.annos = self.annos_new
+95-        _kept = len(self.annos)
+96:        LOGGER.info(f"[DATA-FILTER] {self.name}: annotation {_orig} -> kept {_kept} "
+97-                    f"(dropped {_orig - _kept} clips missing the ANCHOR modality only). "
+98-                    f"Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).")
+99-        self.idx = list(range(len(self.annos)))
+100-        self.dataset_name = d_cfg['name']
+101-        self.training = d_cfg.training
+102-
+
+== startup of the fixed retrain: every distinct log minute before the first training step
+-- workdir_pretrain/fixed_t9_qweight_only/train_run.1205_0107.log
+12/05/2026 01:08:06 - INFO - __main__ -   ==================model_configs==================
+12/05/2026 02:22:38 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-
+12/05/2026 02:23:23 - INFO - __main__ -   msrvtt_ret Using clip mean and std.
+12/05/2026 02:24:10 - INFO - __main__ -   Unexpected keys ['vision_encoder.text.logit_scale']
+[SPEED] step 50 of 5375: 1.55 s/step over the last 25 steps, 2.29 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 550 of 5375: 1.55 s/step over the last 25 steps, 2.08 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 1050 of 5375: 1.61 s/step over the last 25 steps, 1.93 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 1550 of 5375: 1.52 s/step over the last 25 steps, 1.62 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 2050 of 5375: 2.04 s/step over the last 25 steps, 1.89 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 2550 of 5375: 1.71 s/step over the last 25 steps, 1.34 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 3050 of 5375: 1.75 s/step over the last 25 steps, 1.13 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 3550 of 5375: 1.68 s/step over the last 25 steps, 0.85 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 4050 of 5375: 1.72 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 4550 of 5375: 1.72 s/step over the last 25 steps, 0.39 h of training steps left, peak GPU memory 22.1 GiB
+[SPEED] step 5050 of 5375: 1.72 s/step over the last 25 steps, 0.15 h of training steps left, peak GPU memory 22.1 GiB
+
+== training clips the loader could not read and replaced, per run (lines, distinct clips)
+workdir_pretrain/t9_qweight_only/log/log.txt: 0 lines, 0 distinct
+workdir_pretrain/fixed_t9_qweight_only/log/log.txt: 0 lines, 0 distinct
+
+== training media: size and date of a random sample of 1,500 files per directory
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips: 137656 entries; sample 1500: symbolic links 0, smaller than 2 kB 0, median 686 kB, smallest 102143 B
+   written on: 2026-11-24 x1496, 2026-11-30 x4
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries; sample 1500: symbolic links 0, smaller than 2 kB 0, median 395 kB, smallest 175768 B
+   written on: 2026-11-24 x1491, 2026-11-30 x9
+(end)

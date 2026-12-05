@@ -104,8 +104,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 7,
-   "RUNNING": 1
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -137,6 +136,14 @@
     "end": "2026-12-05T08:46:21",
     "exit": "0:0",
     "jobid": "66290198",
+    "name": "diag_paths",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:03:38",
+    "end": "2026-12-05T09:00:07",
+    "exit": "0:0",
+    "jobid": "66291065",
     "name": "diag_paths",
     "state": "COMPLETED"
    },
@@ -210,16 +217,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "66291072",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "66291070",
     "name": "rerankfix",
     "nodes": "1",
@@ -229,14 +226,14 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "0:04",
-    "jobid": "66291065",
-    "name": "diag_paths",
+    "elapsed": "0:00",
+    "jobid": "66291072",
+    "name": "rerankfix",
     "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-12-05T08:56:29",
-    "state": "RUNNING",
-    "time_limit": "20:00"
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
    }
   ]
  },
@@ -1693,14 +1690,14 @@
    "waiting_for": null
   },
   "2026-12-05-diag-trainmedia": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T09:01:40",
+   "finished": "2026-12-05T09:01:40",
    "invalid": null,
    "jobid": "66291065",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:56:26",
@@ -1861,5 +1858,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-05T08:56:26"
+ "updated": "2026-12-05T09:01:40"
 }

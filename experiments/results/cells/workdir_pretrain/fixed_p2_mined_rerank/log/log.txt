@@ -185,3 +185,151 @@
 12/06/2026 08:05:10 - INFO - __main__ -   [SPEED] step 700 of 1075: 3.88 s/step over the last 25 steps, 0.40 h of training steps left, peak GPU memory 16.9 GiB
 12/06/2026 08:06:57 - INFO - __main__ -   [SPEED] step 725 of 1075: 4.25 s/step over the last 25 steps, 0.41 h of training steps left, peak GPU memory 16.9 GiB
 12/06/2026 08:08:11 - INFO - __main__ -   [SEGMENT] stopped at step 741 of 1075 after 50 min; state saved, resume to continue
+12/06/2026 08:11:24 - INFO - __main__ -   ==================model_configs==================
+
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_model_type : sca
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_itm_ratio : 0.1
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_frozen_vision : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_frozen_audio : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_checkpointing : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_max_caption_len : 40
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_max_omni_caption_len : 70
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_max_subtitle_len : 70
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_contra_dim : 512
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_inherit_keys : ['vision_encoder_type', 'audio_encoder_type', 'audio_melbins', 'audio_target_length']
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_frame_embedding_type : adaptive
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_vision_resolution : 224
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_vision_encoder_type : evaclip01_giant
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_audio_encoder_type : beats
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_audio_melbins : 64
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_audio_target_length : 1024
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_beam_size : 3
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_captioner_mode : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_generate_nums : 1
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_ret_bidirection_evaluation : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_itm_rerank_num : 50
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_evaluation_type : evaluation_mm
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_score_mode : centroid
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_alpha : 1.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_beta : 1.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_delta : 0.5
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_lambda : 0.1
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_tau : 0.07
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_tau_learnable : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_tau_star : 0.5
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_calibration : regression
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_cal_w : 1.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_warmup_steps : 500
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_mask_p_full_start : 1.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_mask_p_full_end : 0.5
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_mask_schedule_steps : 2000
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_mask_mode : uniform
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_mask_n_drop : 1
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_num_concepts : 0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_eta : 0.99
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_eps_floor : 0.05
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_l_mask_term1 : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_l_mask_term2 : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_l_unif_weighted : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_l_unif_t : 2.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_use_lora : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_lora_r_vision : 8
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_lora_r_audio : 8
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_lora_r_text : 8
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_lora_alpha : 16
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_lora_dropout : 0.0
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_s_star_path : /leonardo_work/AIFAC_S07_041/sca_caches/s_star_150k.pt
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_cal_known_only : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_default : ./config/sca/default_model_cfg.json
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_frame_slots : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_query_weighting : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_tau_w : 0.1
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_dump_frame_feats : False
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_sca_rerank_only : True
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_itm_condition_keys : ['va', 'vas']
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_itm_neg_topk : 50
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_max_vision_sample_num : 8
+12/06/2026 08:11:24 - INFO - __main__ -   model_cfg_max_audio_sample_num : 1
+12/06/2026 08:11:24 - INFO - __main__ -   ==================run_configs==================
+
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_checkpoint : /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_output_dir : workdir_pretrain/fixed_p2_mined_rerank
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_gradient_accumulation_steps : 1
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_clip_lr : 5e-07
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_optim : adamw
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_learning_rate : 2e-05
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_betas : [0.9, 0.98]
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_weight_decay : 0.01
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_grad_norm : 2.0
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_warmup_ratio : 0.1
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_resume : True
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_seed : 50
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_fp16 : True
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_bf16 : False
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_zero_shot : False
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_scheduler : warmup_linear
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_new_lr : 0
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_new_params_name : []
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_valid_freq : 10
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_save_steps : 0
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_dataset_mix_type : random
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_remove_before_ckpt : True
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_first_eval : False
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_pretrain_dir : 
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_num_train_steps : 0
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_save_best : False
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_pin_mem : True
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_vision_resolution : 224
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_use_ddp : True
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_mode : training
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_log_steps : 100
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_default : ./config/sca/default_run_cfg.json
+12/06/2026 08:11:24 - INFO - __main__ -   run_cfg_save_final : True
+12/06/2026 08:11:24 - INFO - __main__ -   ==================data_configs==================
+
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_type : annoindexed
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_training : True
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_name : finetune_area
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_txt : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_vision : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_audio : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_datatype : video_rawvideo
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_vision_format : video_rawvideo
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_vision_sample_num : 8
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_audio_sample_num : 1
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_task : ret%tv%ta
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_epoch : 1
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_n_workers : 8
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_batch_size : 128
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_hard_batches : /leonardo_work/AIFAC_S07_041/sca/workdir_pretrain/fixed_p2_mined_rerank/neighbours.pt
+12/06/2026 08:11:24 - INFO - __main__ -   data_cfg_finetune_area_train_hard_batch_group : 51
+12/06/2026 08:11:25 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips: 137656 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 08:11:25 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 08:11:25 - INFO - __main__ -   finetune_area Using clip mean and std.
+12/06/2026 08:11:25 - INFO - __main__ -   finetune_area transforms none
+12/06/2026 08:11:28 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/06/2026 08:11:28 - INFO - __main__ -   Create Dataset finetune_area Success
+12/06/2026 08:11:30 - INFO - __main__ -   [HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51; resuming after batch 741
+12/06/2026 08:11:30 - INFO - __main__ -    loader ret%tv%ta--finetune_area , ratio 1075 , bs_pergpu None, n_workers 8
+12/06/2026 08:12:41 - INFO - __main__ -   [RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+12/06/2026 08:12:41 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
+12/06/2026 08:12:41 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
+12/06/2026 08:12:41 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+12/06/2026 08:12:45 - INFO - __main__ -   choose previous model: workdir_pretrain/fixed_p2_mined_rerank/ckpt/model_step_741.pt
+12/06/2026 08:12:45 - INFO - __main__ -   choose previous optimizer: workdir_pretrain/fixed_p2_mined_rerank/ckpt/optimizer_step_741.pt
+12/06/2026 08:13:03 - INFO - __main__ -   Unexpected keys []
+12/06/2026 08:13:03 - INFO - __main__ -   missing_keys  []
+12/06/2026 08:13:08 - INFO - __main__ -   [RERANK-ONLY] training 31237634 parameters in ['audio_frame_embedding', 'audio_type_embeddings', 'crossattention', 'hidden_trans_audio_multimodal', 'hidden_trans_subtitle_multimodal', 'hidden_trans_vision_multimodal', 'itm_head', 'subtitle_type_embeddings', 'vision_frame_embedding', 'vision_type_embeddings']; 1345307436 frozen
+12/06/2026 08:13:08 - INFO - __main__ -   [LoRA] 0 adapter tensors at lr 2.0000000000000003e-06; backbones ('vision_encoder', 'audio_encoder', 'multimodal_encoder') frozen
+12/06/2026 08:13:08 - INFO - __main__ -   ==================learning_rate_settings==================
+
+12/06/2026 08:13:08 - INFO - __main__ -     basic_lr : 2e-05
+12/06/2026 08:13:08 - INFO - __main__ -     clip_lr_visual : 5e-07
+12/06/2026 08:13:08 - INFO - __main__ -     clip_lr_visual_len : 0
+12/06/2026 08:13:08 - INFO - __main__ -     new_lr : 0
+12/06/2026 08:13:08 - INFO - __main__ -     new_params_name: []
+12/06/2026 08:13:08 - INFO - __main__ -   [SEGMENT] resumed at step 741 of 1075; trainable weights are bit-identical to the saved segment (sha256 fc36fd03a3a9fd03); gradient scaler restored
+12/06/2026 08:13:08 - INFO - __main__ -   [SEGMENT] this process trains for at most 50 min, then saves and stops (steps 741..1075 left)
+12/06/2026 08:13:13 - INFO - __main__ -   [RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+12/06/2026 08:13:15 - INFO - __main__ -   [GRAD] trainable tensors with gradient after the first backward: audio_frame_embedding 1/1, audio_type_embeddings 1/1, crossattention 120/120, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 4/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, subtitle_type_embeddings 1/1, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+12/06/2026 08:13:36 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.01807691715657711, 'loss_ret%tv%ta--finetune_area/total_loss': 0.01807691715657711}

@@ -29,7 +29,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 | GRAM | 52.5 | 53.4 | 61.0 | 90.7 | -- |
 | BaryBind (T-VA) | 51.3 | 52.0 | -- | 89.6 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
-| SCALAR | -- | -- | -- | -- | -- |
+| SCALAR | 54.9 | -- | -- | 91.2 | -- |
 
 ## Matched modalities (T-VA) on the two subtitle benchmarks
 
@@ -37,7 +37,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 |---|---|---|---|
 | GRAM | 53.2 | 88.6 | 90.0 |
 | BaryBind (T-VA) | 51.3 | 89.1 | 89.6 |
-| SCALAR | -- | -- | -- |
+| SCALAR | 52.7 | 89.1 | 89.8 |
 
 ## Why a cell is `--`
 

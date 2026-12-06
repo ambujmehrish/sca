@@ -129,3 +129,28 @@
 12/06/2026 07:14:06 - INFO - __main__ -   Create Dataset audiocaps_ret Success. Len 704
 12/06/2026 07:14:07 - INFO - __main__ -   evaluate on ret%tva--audiocaps_ret task
 12/06/2026 07:14:07 - INFO - __main__ -   start running ret%tva validation...
+12/06/2026 07:16:15 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_gramian_value========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'value': 0.5764083862304688}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_ret_area_forward========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'volume_T2D_r1': 25.4, 'volume_T2D_recall': '25.4/54.7/69.9', 'volume_T2D_ravg': 50.0}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_ret_area_backard========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'forward_r1': 15.8, 'forward_recall': '15.8/37.1/51.0', 'forward_ravg': 34.6}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_ret_itm_area========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'volume_ITM_T2D_r1': 34.5, 'volume_ITM_T2D_recall': '34.5/62.9/73.9', 'volume_ITM_T2D_ravg': 57.1, 'volume_ITM_D2T_r1': 33.7, 'volume_ITM_D2T_recall': '33.7/60.2/68.6', 'volume_ITM_D2T_ravg': 54.2}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_cosine_TV========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'forward_r1': 11.8, 'forward_recall': '11.8/36.8/51.0', 'forward_ravg': 33.2}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_cosine_VT========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'forward_r1': 7.2, 'forward_recall': '7.2/23.7/34.8', 'forward_ravg': 21.9}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_cosine_TA========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'forward_r1': 25.0, 'forward_recall': '25.0/56.0/67.2', 'forward_ravg': 49.4}
+12/06/2026 07:18:15 - INFO - __main__ -   ==== evaluation--ret%tva--audiocaps_ret_cosine_AT========
+
+12/06/2026 07:18:15 - INFO - __main__ -   {'forward_r1': 26.3, 'forward_recall': '26.3/53.7/64.6', 'forward_ravg': 48.2}

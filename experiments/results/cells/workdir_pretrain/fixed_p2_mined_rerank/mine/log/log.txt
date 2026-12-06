@@ -120,3 +120,7 @@
 12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
 12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
 12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+12/06/2026 07:14:38 - INFO - __main__ -   Unexpected keys []
+12/06/2026 07:14:38 - INFO - __main__ -   missing_keys  []
+12/06/2026 07:15:01 - INFO - __main__ -   [MINE] 137628 clips ranked, 8 unreadable and excluded ['DYY8KovKO3M.52', 'J9dUhX5qC-4.16', 'PTnWkQoD4FE.495', 'PVZQi3s1Cr8.27', 'eqAxonbXylc.56', 'f28ru88Ri0k.34', 'rr5gcGAGFlw.46', 'uFCptSipOAs.53']; views ['va', 'vas']; k=50; stage-1 score of the nearest neighbour 0.655, of the k-th 0.614 (means)
+12/06/2026 07:15:01 - INFO - __main__ -   [MINE] wrote /leonardo_work/AIFAC_S07_041/sca/workdir_pretrain/fixed_p2_mined_rerank/neighbours.pt

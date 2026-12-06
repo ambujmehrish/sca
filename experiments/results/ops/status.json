@@ -115,11 +115,18 @@
     "66291073"
    ],
    "skipped": {}
+  },
+  "2026-12-06-cancel-eval-fixed-rest": {
+   "at": "2026-12-06T06:18:18",
+   "jobs": [
+    "66271377"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 5
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -137,6 +144,14 @@
     "jobid": "66271375",
     "name": "evalfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-06T06:18:20",
+    "exit": "0:0",
+    "jobid": "66271377",
+    "name": "evalfix",
+    "state": "CANCELLED"
    },
    {
     "elapsed": "00:05:09",
@@ -206,16 +221,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "66271377",
-    "name": "evalfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:15:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "66086583",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -236,6 +241,26 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "66401986",
+    "name": "evalfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66401985",
+    "name": "evalfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "66319442",
     "name": "rerankfix",
     "nodes": "1",
@@ -243,6 +268,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66401987",
+    "name": "evalfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:45:00"
    },
    {
     "elapsed": "0:00",
@@ -383,7 +418,10 @@
   "2026-12-05d-rerank-smoke",
   "2026-12-05d-rerank-train",
   "2026-12-05e-rerank-eval",
-  "2026-12-05e-rerank-train"
+  "2026-12-05e-rerank-train",
+  "2026-12-06-eval-fixed-fsbb-anet",
+  "2026-12-06-eval-fixed-fsbb-didemo",
+  "2026-12-06-eval-fixed-tva"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -1760,14 +1798,14 @@
    "waiting_for": null
   },
   "2026-12-05-eval-fixed-rest": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T06:18:18",
+   "finished": "2026-12-06T06:18:18",
    "invalid": null,
    "jobid": "66271377",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "tched modalities | BaryBind (T-VA) | `parity/barybind_<frames>_<benchmark>` |\n| Matched modalities | SCALAR | `fixed/sca_tva_<frames>_<benchmark>` |\n\n## Rules for this file\n\n- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints\n  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run\n  counts only if its log shows every encoder's adapters receiving gradient\n  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T05:20:46",
@@ -2010,7 +2048,49 @@
    "submit_error": null,
    "submitted": "2026-12-05T14:28:13",
    "waiting_for": null
+  },
+  "2026-12-06-eval-fixed-fsbb-anet": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66401987",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-06T06:18:18",
+   "waiting_for": null
+  },
+  "2026-12-06-eval-fixed-fsbb-didemo": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66401986",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-06T06:18:18",
+   "waiting_for": null
+  },
+  "2026-12-06-eval-fixed-tva": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66401985",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-06T06:18:18",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-06T06:13:00"
+ "updated": "2026-12-06T06:18:18"
 }

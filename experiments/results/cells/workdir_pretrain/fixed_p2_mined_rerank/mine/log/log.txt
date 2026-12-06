@@ -116,3 +116,7 @@
 12/06/2026 07:14:09 - INFO - __main__ -   data_cfg_finetune_area_train_batch_size : 128
 12/06/2026 07:14:09 - INFO - __main__ -   data_cfg_finetune_area_train_hard_batches : unused
 12/06/2026 07:14:09 - INFO - __main__ -   data_cfg_finetune_area_train_hard_batch_group : 51
+12/06/2026 07:14:34 - INFO - __main__ -   [RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
+12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
+12/06/2026 07:14:34 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers

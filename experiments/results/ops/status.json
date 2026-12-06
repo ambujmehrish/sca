@@ -123,14 +123,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "04:37:49",
-    "end": "2026-12-05T05:45:34",
-    "exit": "0:0",
-    "jobid": "65949845",
-    "name": "retrainfix",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:04",
     "end": "2026-12-05T22:17:47",
     "exit": "1:0",
@@ -218,7 +210,7 @@
     "name": "evalfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-06T05:12:14",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:15:00"
    },
@@ -228,7 +220,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-06T05:12:14",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -238,7 +230,7 @@
     "name": "rerankfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-06T05:12:14",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:30:00"
    },
@@ -2020,5 +2012,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-06T05:12:11"
+ "updated": "2026-12-06T06:13:00"
 }

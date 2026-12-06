@@ -86,8 +86,71 @@ def encode(model, dataset, indices, d_cfg, fp16):
     return ids, torch.stack(T), torch.stack(Z), torch.stack(P), mods, bad
 
 
+def parse_shard(text):
+    """'i/n' -> (i, n): this job encodes the clips at positions i, i+n, i+2n, ... of the corpus."""
+    try:
+        i, n = (int(x) for x in text.split('/'))
+    except ValueError:
+        raise SystemExit("FATAL: MINE_SHARD=%r: expected i/n, e.g. 0/4" % text)
+    if not 0 <= i < n:
+        raise SystemExit('FATAL: MINE_SHARD=%r: need 0 <= i < n' % text)
+    return i, n
+
+
+def enc_path(out, shard, n_shards, rank):
+    return '%s.enc.%dof%d.r%d' % (out, shard, n_shards, rank)
+
+
+def done_path(out, shard, n_shards):
+    return '%s.enc.%dof%d.done' % (out, shard, n_shards)
+
+
+def load_encodings(out, n_shards):
+    """Every shard's per-rank encodings, in a fixed order, after checking that they belong
+    together: all shards present and complete, same corpus, checkpoint, frames and modalities."""
+    import json
+    parts, metas = [], []
+    for sh in range(n_shards):
+        d = done_path(out, sh, n_shards)
+        if not os.path.isfile(d):
+            raise RuntimeError('shard %d of %d has not finished (%s missing): every shard must be '
+                               'encoded before the neighbours are ranked.' % (sh, n_shards, d))
+        meta = json.load(open(d))
+        metas.append(meta)
+        for r in range(int(meta['world'])):
+            parts.append(torch.load(enc_path(out, sh, n_shards, r), map_location='cpu'))
+    for key in ('corpus', 'checkpoint', 'frames', 'mods', 'limit'):
+        if len({json.dumps(m[key]) for m in metas}) != 1:
+            raise RuntimeError('the shards disagree on %s: %s' % (key, [m[key] for m in metas]))
+    got = sum(len(p['ids']) + len(p['bad']) for p in parts)
+    if got != int(metas[0]['corpus']):
+        raise RuntimeError('the shards hold %d clips, the corpus has %d' % (got, metas[0]['corpus']))
+    return parts, metas[0]
+
+
+def rank_neighbours(score, T, Z_all, P_all, mods, views, k, offset, chunk=256):
+    """Top-k look-alikes of the queries T (rows offset.. of the corpus): one ranking per view,
+    interleaved. score(t, Z, P) is the stage-1 score. -> (rows, nearest score, k-th score)."""
+    rows, first, last = [], [], []
+    for i in range(0, T.shape[0], chunk):
+        t = T[i:i + chunk]
+        ranked = []
+        for v in views:
+            cols = torch.tensor([mods.index(c) for c in v], device=Z_all.device)
+            s = score(t, Z_all[:, cols], P_all[:, cols])
+            s[torch.arange(t.shape[0]), offset + i + torch.arange(t.shape[0])] = float('-inf')
+            top = s.topk(k, dim=1)
+            ranked.append(top.indices.cpu())
+            first.append(top.values[:, 0].cpu())
+            last.append(top.values[:, -1].cpu())
+        for j in range(t.shape[0]):
+            rows.append(merge_ranked([r[j].tolist() for r in ranked], k))
+    return rows, first, last
+
+
 @torch.no_grad()
 def main():
+    import json
     args = get_args()
     initialize(args)
     logging_cfgs(args)
@@ -96,6 +159,10 @@ def main():
         sys.exit('FATAL: set MINE_OUT to the neighbour file to write')
     k = int(os.environ.get('MINE_K', '50'))
     limit = int(os.environ.get('MINE_LIMIT', '0'))
+    shard_env = os.environ.get('MINE_SHARD', '')       # "i/n": encode that part only, rank later
+    merge_n = int(os.environ.get('MINE_MERGE', '0'))   # n: rank from the n encoded shards
+    if shard_env and merge_n:
+        sys.exit('FATAL: MINE_SHARD and MINE_MERGE are separate jobs')
     rank, world = dist.get_rank(), dist.get_world_size()
 
     model, _, _ = build_model(args)
@@ -104,64 +171,82 @@ def main():
     if not getattr(m, 'rerank_only', False):
         sys.exit('FATAL: mine with the phase-2 config (sca_rerank_only), so the model, the '
                  'checkpoint and the training entry are the ones phase 2 trains with')
-
-    from data import data_registry
     d_cfg = args.data_cfg.train[0]
-    with listed_dirs(media_dirs(d_cfg), LOGGER):
-        dataset = data_registry[d_cfg.type](d_cfg, args)
-    n = len(dataset) if not limit else min(limit, len(dataset))
-    ids, T, Z, P, mods, bad = encode(m, dataset, list(range(n))[rank::world], d_cfg,
-                                     bool(args.run_cfg.fp16))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    torch.save({'ids': ids, 'T': T, 'Z': Z, 'P': P, 'mods': mods, 'bad': bad}, '%s.enc%d' % (out, rank))
-    dist.barrier()
 
-    shards = [torch.load('%s.enc%d' % (out, r), map_location='cpu') for r in range(world)]
-    all_ids = [i for s in shards for i in s['ids']]
+    if merge_n:
+        n_shards = merge_n
+    else:
+        from data import data_registry
+        with listed_dirs(media_dirs(d_cfg), LOGGER):
+            dataset = data_registry[d_cfg.type](d_cfg, args)
+        n = len(dataset) if not limit else min(limit, len(dataset))
+        shard, n_shards = parse_shard(shard_env) if shard_env else (0, 1)
+        ids, T, Z, P, mods, bad = encode(m, dataset, list(range(n))[shard::n_shards][rank::world],
+                                         d_cfg, bool(args.run_cfg.fp16))
+        torch.save({'ids': ids, 'T': T, 'Z': Z, 'P': P, 'mods': mods, 'bad': bad},
+                   enc_path(out, shard, n_shards, rank))
+        dist.barrier()
+        if rank == 0:
+            mine = [torch.load(enc_path(out, shard, n_shards, r), map_location='cpu') for r in range(world)]
+            meta = {'corpus': n, 'world': world, 'mods': mods, 'limit': limit,
+                    'checkpoint': str(args.run_cfg.checkpoint), 'frames': int(d_cfg['vision_sample_num']),
+                    'encoded': sum(len(x['ids']) for x in mine), 'unreadable': sum(len(x['bad']) for x in mine)}
+            with open(done_path(out, shard, n_shards) + '.tmp', 'w') as f:
+                json.dump(meta, f)
+            os.replace(done_path(out, shard, n_shards) + '.tmp', done_path(out, shard, n_shards))
+            LOGGER.info('[MINE] shard %d of %d: %d clips encoded, %d unreadable (corpus %d)'
+                        % (shard, n_shards, meta['encoded'], meta['unreadable'], n))
+        dist.barrier()
+        if shard_env:                                   # an encode-only job ends here
+            for h in LOGGER.handlers:
+                h.flush()
+            sys.stdout.flush()
+            os._exit(0)
+
+    parts, meta = load_encodings(out, n_shards)
+    mods = meta['mods']
+    if merge_n and (meta['checkpoint'] != str(args.run_cfg.checkpoint)
+                    or int(meta['frames']) != int(d_cfg['vision_sample_num'])):
+        raise RuntimeError('the shards were encoded with %s at %s frames; this job is configured for %s at %s'
+                           % (meta['checkpoint'], meta['frames'], args.run_cfg.checkpoint,
+                              d_cfg['vision_sample_num']))
+    all_ids = [i for s in parts for i in s['ids']]
     if len(set(all_ids)) != len(all_ids):
         raise RuntimeError('a clip was encoded twice')
-    Z_all = torch.cat([s['Z'] for s in shards]).cuda()
-    P_all = torch.cat([s['P'] for s in shards]).cuda()
-    offset = sum(len(s['ids']) for s in shards[:rank])
+    T_all = torch.cat([s['T'] for s in parts])
+    Z_all = torch.cat([s['Z'] for s in parts]).cuda()
+    P_all = torch.cat([s['P'] for s in parts]).cuda()
     views = [v for v in VIEWS if all(c in mods for c in v)]
     if 'va' not in views:
         raise RuntimeError('the training entry carries no video+audio (modalities %s)' % mods)
     if k >= len(all_ids):
         raise RuntimeError('k=%d neighbours from a pool of %d clips' % (k, len(all_ids)))
 
-    rows, first, last = [], [], []
-    T_r = T.cuda()
-    for i in range(0, T_r.shape[0], 256):
-        t = T_r[i:i + 256]
-        ranked = []
-        for v in views:
-            cols = torch.tensor([mods.index(c) for c in v], device=Z_all.device)
-            s = m.stage1_scores(t, Z_all[:, cols], P_all[:, cols])
-            s[torch.arange(t.shape[0]), offset + i + torch.arange(t.shape[0])] = float('-inf')
-            top = s.topk(k, dim=1)
-            ranked.append(top.indices.cpu())
-            first.append(top.values[:, 0].cpu())
-            last.append(top.values[:, -1].cpu())
-        for j in range(t.shape[0]):
-            rows.append(merge_ranked([r[j].tolist() for r in ranked], k))
-    torch.save({'neighbours': torch.tensor(rows, dtype=torch.long),
+    # each rank ranks a contiguous block of the queries
+    lo, hi = len(all_ids) * rank // world, len(all_ids) * (rank + 1) // world
+    rows, first, last = rank_neighbours(m.stage1_scores, T_all[lo:hi].cuda(), Z_all, P_all, mods, views, k, lo)
+    torch.save({'neighbours': torch.tensor(rows, dtype=torch.long).reshape(-1, k),
                 'first': torch.cat(first), 'last': torch.cat(last)}, '%s.nbr%d' % (out, rank))
     dist.barrier()
 
     if rank == 0:
-        parts = [torch.load('%s.nbr%d' % (out, r), map_location='cpu') for r in range(world)]
-        nb = torch.cat([p['neighbours'] for p in parts])
-        excluded = sorted(i for s in shards for i in s['bad'])
+        nparts = [torch.load('%s.nbr%d' % (out, r), map_location='cpu') for r in range(world)]
+        nb = torch.cat([p['neighbours'] for p in nparts])
+        excluded = sorted(i for s in parts for i in s['bad'])
         assert nb.shape == (len(all_ids), k), nb.shape
         torch.save({'ids': all_ids, 'neighbours': nb, 'excluded': excluded, 'k': k,
-                    'views': views, 'mods': mods, 'limit': limit,
-                    'checkpoint': str(args.run_cfg.checkpoint),
-                    'frames': int(d_cfg['vision_sample_num'])}, out + '.tmp')
+                    'views': views, 'mods': mods, 'limit': meta['limit'],
+                    'checkpoint': meta['checkpoint'], 'frames': int(meta['frames']),
+                    'shards': n_shards}, out + '.tmp')
         os.replace(out + '.tmp', out)
         for r in range(world):
-            os.remove('%s.enc%d' % (out, r))
             os.remove('%s.nbr%d' % (out, r))
-        f, l = torch.cat([p['first'] for p in parts]), torch.cat([p['last'] for p in parts])
+        for sh in range(n_shards):
+            for r in range(int(json.load(open(done_path(out, sh, n_shards)))['world'])):
+                os.remove(enc_path(out, sh, n_shards, r))
+            os.remove(done_path(out, sh, n_shards))
+        f, l = torch.cat([p['first'] for p in nparts]), torch.cat([p['last'] for p in nparts])
         LOGGER.info('[MINE] %d clips ranked, %d unreadable and excluded %s; views %s; k=%d; '
                     'stage-1 score of the nearest neighbour %.3f, of the k-th %.3f (means)'
                     % (len(all_ids), len(excluded), excluded[:10], views, k, f.mean(), l.mean()))

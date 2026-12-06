@@ -37,6 +37,12 @@
 #              start far sooner than long ones on this cluster, so the stages are queued as
 #              separate jobs; a stage whose input is missing stops with an error.
 #   FIX_ARM    the fixed arm to start from (default T9_qweight_only)
+#   P2_SEGMENT_MINUTES  the train stage stops after this many minutes of training, saves its
+#              exact state and exits; the next job with the train stage resumes at that step
+#              (utils/segment.py). Queue as many such jobs as the epoch needs.
+#   P2_MINE_SHARD  "i/n": the mine stage only ENCODES part i of n of the corpus (parallel short
+#                  jobs); P2_MINE_MERGE "n": the mine stage ranks the neighbours from the n
+#                  encoded parts. Without either, one job does both.
 #
 # Outputs: workdir_pretrain/fixed_p2_mined_rerank (neighbours, checkpoint),
 #          workdir/fixed/sca_rerank_fs8_<benchmark> (the cells experiments/results/valid/RESULTS.md
@@ -72,8 +78,17 @@ FATAL_RE='Traceback \(most recent call last\)|OutOfMemoryError|ChildFailedError'
 GPUS="${SLURM_GPUS_ON_NODE:-4}"
 mkdir -p "$RUN" "$SMOKE" "$EVAL"
 # one writer per directory: the smoke and the mine job may run at the same time, never two of a kind
+MINE_SHARD_SPEC="${P2_MINE_SHARD:-}"; MINE_MERGE_N="${P2_MINE_MERGE:-}"
+[ -z "$MINE_SHARD_SPEC" ] || [ -z "$MINE_MERGE_N" ] || { echo "FATAL: P2_MINE_SHARD and P2_MINE_MERGE are separate jobs" >&2; exit 2; }
+if [ -n "$MINE_SHARD_SPEC" ]; then
+  case "$MINE_SHARD_SPEC" in [0-9]*/[0-9]*) ;; *) echo "FATAL: P2_MINE_SHARD='$MINE_SHARD_SPEC': expected i/n" >&2; exit 2 ;; esac
+  [ "$STAGES" = mine ] || { echo "FATAL: P2_MINE_SHARD goes with P2_STAGES=mine alone" >&2; exit 2; }
+fi
 if has_stage smoke; then claim_outdir "$SMOKE" || exit 2; fi
-if has_stage mine || has_stage train; then claim_outdir "$RUN" || exit 2; fi
+if [ -n "$MINE_SHARD_SPEC" ]; then                       # parallel shard jobs: each owns its own marker
+  SHARD_TAG="${MINE_SHARD_SPEC%/*}of${MINE_SHARD_SPEC#*/}"
+  mkdir -p "$RUN/shard_$SHARD_TAG"; claim_outdir "$RUN/shard_$SHARD_TAG" || exit 2
+elif has_stage mine || has_stage train; then claim_outdir "$RUN" || exit 2; fi
 
 check_ckpt sca || exit 2
 export SCA_P2_INIT; SCA_P2_INIT="$(realpath "$(ckpt_for sca)")"
@@ -134,31 +149,56 @@ else echo "== [smoke] already done, skip"; fi
 # ---- 2. mine the whole training corpus
 NB="$CODE_DIR/$RUN/neighbours.pt"
 if ! has_stage mine; then echo "== [mine] not in this job"
-elif [ ! -f "$NB" ]; then
-  echo "== [mine] START $(date +%T)"
-  MINE_OUT="$NB" SCA_P2_NEIGHBOURS=unused \
+elif [ -f "$NB" ]; then echo "== [mine] already done, skip"
+elif [ -n "$MINE_SHARD_SPEC" ]; then
+  DONE="$NB.enc.$SHARD_TAG.done"
+  if [ -f "$DONE" ]; then echo "== [mine shard $MINE_SHARD_SPEC] already encoded, skip"
+  else
+    echo "== [mine shard $MINE_SHARD_SPEC] START $(date +%T)"
+    MINE_OUT="$NB" MINE_SHARD="$MINE_SHARD_SPEC" SCA_P2_NEIGHBOURS=unused \
+      launch "$RUN/mine.shard_$SHARD_TAG.log" 9813 scripts/mine_hard_negatives.py --config "$CFG" --output_dir "$RUN/mine_$SHARD_TAG" \
+      || { echo "== [mine shard $MINE_SHARD_SPEC] FAILED" >&2; exit 1; }
+    [ -f "$DONE" ] || { echo "== [mine shard $MINE_SHARD_SPEC] FAILED: no completion marker" >&2; exit 1; }
+    echo "== [mine shard $MINE_SHARD_SPEC] OK $(date +%T)"
+  fi
+  grep -h '\[MINE\] rate\|\[MINE\] shard' "$RUN/mine.shard_$SHARD_TAG.log" 2>/dev/null | sed 's/^.*INFO - [^ ]* -  *//'
+else
+  echo "== [mine] START $(date +%T)${MINE_MERGE_N:+  (ranking from $MINE_MERGE_N encoded shards)}"
+  MINE_OUT="$NB" MINE_MERGE="${MINE_MERGE_N:-0}" SCA_P2_NEIGHBOURS=unused \
     launch "$RUN/mine.log" 9813 scripts/mine_hard_negatives.py --config "$CFG" --output_dir "$RUN/mine" \
     || { echo "== [mine] FAILED" >&2; exit 1; }
   [ -f "$NB" ] || { echo "== [mine] FAILED: no neighbour file" >&2; exit 1; }
   echo "== [mine] OK $(date +%T)"
-else echo "== [mine] already done, skip"; fi
+fi
 grep -h '\[MINE\] [0-9]' "$RUN/mine.log" 2>/dev/null | sed 's/^.*INFO - [^ ]* -  *//'
 
 # ---- 3. fine-tune the reranker, one epoch, final checkpoint
+SEG_MIN="${P2_SEGMENT_MINUTES:-}"
 if ! has_stage train; then echo "== [train] not in this job"
-elif ! ls "$RUN"/ckpt/model_step_*.pt >/dev/null 2>&1 || [ ! -f "$RUN/.trained" ]; then
+elif [ ! -f "$RUN/.trained" ]; then
   [ -f "$NB" ] || { echo "FATAL: [train] needs the mined neighbours ($NB); run the mine stage first" >&2; exit 2; }
-  echo "== [train] START $(date +%T)"
-  rm -f "$RUN"/ckpt/*.pt
-  SCA_P2_NEIGHBOURS="$NB" launch "$RUN/train.log" 9814 ./run.py --config "$CFG" --output_dir "$RUN" \
+  RESUME=""
+  if [ -n "$SEG_MIN" ] && [ -f "$RUN/ckpt/segment.json" ] && ls "$RUN"/ckpt/optimizer_step_*.pt >/dev/null 2>&1; then
+    RESUME="--resume"; echo "== [train] RESUME $(date +%T)  previous segment: $(cat "$RUN/ckpt/segment.json")"
+  else
+    echo "== [train] START $(date +%T)${SEG_MIN:+  (in segments of $SEG_MIN min)}"
+    rm -f "$RUN"/ckpt/*.pt "$RUN"/ckpt/segment.json
+  fi
+  TLOG="$RUN/train.$(( $(ls "$RUN"/train.*.log 2>/dev/null | wc -l) + 1 )).log"
+  # shellcheck disable=SC2086
+  SCA_SEGMENT_MINUTES="$SEG_MIN" SCA_P2_NEIGHBOURS="$NB" launch "$TLOG" 9814 ./run.py --config "$CFG" --output_dir "$RUN" $RESUME \
     || { echo "== [train] FAILED" >&2; exit 1; }
-  grep -q '\[SAVE\] final checkpoint' "$RUN/train.log" && ls "$RUN"/ckpt/model_step_*.pt >/dev/null 2>&1 \
-    || { echo "== [train] FAILED: no final checkpoint" >&2; exit 1; }
-  touch "$RUN/.trained"
-  echo "== [train] OK $(date +%T)"
+  grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[SAVE\]\|\[SEGMENT\]\|\[SPEED\]' "$TLOG" \
+    | sed 's/^.*INFO - [^ ]* -  *//' | awk '!/\[SPEED\]/ || ++n % 8 == 1'
+  if grep -q '\[SAVE\] final checkpoint' "$TLOG" && ls "$RUN"/ckpt/model_step_*.pt >/dev/null 2>&1; then
+    touch "$RUN/.trained"
+    echo "== [train] OK $(date +%T): training finished"
+  elif [ -n "$SEG_MIN" ] && grep -q '\[SEGMENT\] stopped at step' "$TLOG" && [ -f "$RUN/ckpt/segment.json" ]; then
+    echo "== [train] SEGMENT DONE $(date +%T): training not finished yet, the next train job continues"
+  else
+    echo "== [train] FAILED: neither a final checkpoint nor a saved segment" >&2; exit 1
+  fi
 else echo "== [train] already done, skip"; fi
-[ -f "$RUN/train.log" ] && grep -h '\[RERANK-ONLY\]\|\[HARD-BATCH\]\|\[SAVE\]\|\[SPEED\]' "$RUN/train.log" \
-  | sed 's/^.*INFO - [^ ]* -  *//' | awk '!/\[SPEED\]/ || ++n % 8 == 1'
 
 rc_all=0
 if has_stage eval; then

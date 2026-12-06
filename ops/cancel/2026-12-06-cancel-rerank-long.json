@@ -1,0 +1,9 @@
+{
+ "id": "2026-12-06-cancel-rerank-long",
+ "what": "replaced by short jobs (2026-12-06-rerank-*): mining in four parallel parts plus a merge, training in resumable 50-minute segments; the 2 h 30 and 3 h 15 jobs waited a day without starting",
+ "requests": [
+  "2026-12-05c-rerank-mine",
+  "2026-12-05e-rerank-train",
+  "2026-12-05e-rerank-eval"
+ ]
+}

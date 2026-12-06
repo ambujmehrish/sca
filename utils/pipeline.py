@@ -12,6 +12,7 @@ from .save import ModelSaver
 from .tool import NoOp
 from .logger import LOGGER, RunningMeter
 from .sched import get_lr_sched
+from . import segment
 from torch.cuda.amp import autocast, GradScaler
 import wandb
 
@@ -31,6 +32,17 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
     global_step = start_step
 
     scaler = GradScaler()
+    # training in short resumable segments (utils/segment.py); off unless SCA_SEGMENT_MINUTES is set
+    seg, segment_stopped = None, False
+    seg_minutes = segment.minutes_from_env()
+    if seg_minutes:
+        ckpt_dir = os.path.join(run_cfg.output_dir, 'ckpt')
+        if start_step > 0:
+            segment.restore(ckpt_dir, model, scaler, start_step, LOGGER)
+        seg = segment.Segment(ckpt_dir, seg_minutes, LOGGER)
+        if dist.get_rank() == 0:
+            LOGGER.info('[SEGMENT] this process trains for at most %.0f min, then saves and stops '
+                        '(steps %d..%d left)' % (seg_minutes, start_step, run_cfg.num_train_steps))
     speed_mark = None            # (wall time, step) of the last [SPEED] line, rank 0
 
     best_indicator = {}
@@ -173,7 +185,13 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
 
         if global_step >= run_cfg.num_train_steps:
             break
+        if seg is not None and seg.time_is_up():
+            seg.save(model, optimizer, scaler, global_step, run_cfg.num_train_steps, model_saver)
+            segment_stopped = True
+            break
     pbar.close()
+    if segment_stopped:
+        return          # not the end of training: no final checkpoint is written
     # save_final: write the last step's weights when no validation runs during training (the
     # loop above only saves at validation steps). Off by default.
     if getattr(run_cfg, 'save_final', False):

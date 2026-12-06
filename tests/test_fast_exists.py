@@ -113,4 +113,5 @@ def test_both_training_dataset_constructions_use_it():
     train = b[b.index('def create_train_dataloaders'):b.index('def create_val_dataloaders')]
     assert 'with listed_dirs(media_dirs(d_cfg), LOGGER):\n            dataset = data_registry[d_cfg.type](d_cfg, args)' in train
     m = open(os.path.join(REPO, 'scripts', 'mine_hard_negatives.py')).read()
-    assert 'with listed_dirs(media_dirs(d_cfg), LOGGER):\n        dataset = data_registry[d_cfg.type](d_cfg, args)' in m
+    assert 'with listed_dirs(media_dirs(d_cfg), LOGGER):\n            dataset = data_registry[d_cfg.type](d_cfg, args)' in m
+    assert m.count('data_registry[d_cfg.type](d_cfg, args)') == 1          # the only construction, and it is wrapped

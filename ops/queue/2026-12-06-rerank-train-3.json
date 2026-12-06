@@ -1,0 +1,17 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-06-rerank-train-3",
+ "what": "reranker fix on the fixed SCALAR: fine-tune only the reranker, segment 3 of up to 4 (50 min of training each, exact resume); a segment after the end does nothing",
+ "env": {
+  "P2_STAGES": "train",
+  "P2_SEGMENT_MINUTES": "50"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-06-rerank-train-2"
+ ]
+}

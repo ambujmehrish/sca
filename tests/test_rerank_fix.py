@@ -330,7 +330,7 @@ def test_rerank_fix_stages_can_run_as_separate_jobs():
     # a stage whose input is missing stops; it never falls back to something else
     assert '[train] needs the mined neighbours' in s and '[eval] needs the fine-tuned reranker' in s
     train = s[s.index('# ---- 3. fine-tune'):s.index('rc_all=0')]
-    assert train.index('[ -f "$NB" ] ||') < train.index('launch "$RUN/train.log"')
+    assert train.index('[ -f "$NB" ] ||') < train.index('launch "$TLOG"')
     ev = s[s.index('if has_stage eval; then'):]
     assert ev.index('"$RUN/.trained"') < ev.index('run_cell')
 
@@ -371,20 +371,28 @@ def test_rerank_summary_fails_when_stage_one_moved(tmp_path, monkeypatch):
     assert srf.main() == 1
 
 
-def test_queued_chain_covers_the_four_stages_in_order():
+def test_queued_chain_covers_mining_training_and_eval_in_order():
     import json
     q = os.path.join(REPO, 'ops', 'queue')
-    name = {'smoke': '2026-12-05d-rerank-smoke', 'mine': '2026-12-05c-rerank-mine',
-            'train': '2026-12-05e-rerank-train', 'eval': '2026-12-05e-rerank-eval'}
-    r = {st: json.load(open(os.path.join(q, name[st] + '.json'))) for st in ('smoke', 'mine', 'train', 'eval')}
-    assert [r[st]['env']['P2_STAGES'] for st in r] == ['smoke', 'mine', 'train', 'eval']
-    assert all(x['script'] == 'rerank_fix.sh' and x['account'] == 'IscrC_HYMISS' for x in r.values())
-    # training starts only after BOTH the smoke passed and the neighbours exist; eval only after training
-    # the smoke (2026-12-05d) passed before this training request was written, so only mine is awaited
-    assert r['train']['after'] == [name['mine']]
-    assert r['eval']['after'] == [name['train']]
-    assert all('after_mode' not in x for x in r.values())            # afterok everywhere
-    assert 'after' not in r['smoke'] and 'after' not in r['mine']
+    load = lambda n: json.load(open(os.path.join(q, '2026-12-06-rerank-%s.json' % n)))
+    shards = [load('mine-s%d' % i) for i in range(4)]
+    assert [s['env']['P2_MINE_SHARD'] for s in shards] == ['0/4', '1/4', '2/4', '3/4']
+    assert all(s['env']['P2_STAGES'] == 'mine' and 'after' not in s for s in shards)     # parallel
+    merge = load('mine-merge')
+    assert merge['env'] == {'P2_STAGES': 'mine', 'P2_MINE_MERGE': '4'}
+    assert sorted(merge['after']) == sorted(s['id'] for s in shards)
+    prev = merge['id']
+    for n in range(1, 5):                                  # each segment waits for the one before
+        t = load('train-%d' % n)
+        assert t['env'] == {'P2_STAGES': 'train', 'P2_SEGMENT_MINUTES': '50'} and t['after'] == [prev]
+        prev = t['id']
+    ev = load('eval')
+    assert ev['env']['P2_STAGES'] == 'eval' and ev['after'] == [prev]
+    jobs = shards + [merge, ev] + [load('train-%d' % n) for n in range(1, 5)]
+    assert all(j['script'] == 'rerank_fix.sh' and j['account'] == 'IscrC_HYMISS' and 'after_mode' not in j for j in jobs)
+    # every job is short enough to start within hours on this cluster
+    mins = lambda j: sum(int(x) * m for x, m in zip(j['sbatch']['time'].split(':'), (60, 1, 0)))
+    assert all(mins(j) <= 75 for j in jobs)
 
 
 def test_smoke_measures_the_speeds_the_real_stages_need():
@@ -507,3 +515,96 @@ def test_reranker_forward_leaves_the_cross_encoder_in_training_mode_even_if_it_w
     f.multimodal_encoder['bert'].encoder.gradient_checkpointing = False
     with pytest.raises(RuntimeError, match='would not fit in memory'):
         f._forward_rerank_only(_batch())
+
+
+# ---- mining in parallel shards (6 Dec: jobs over ~1 h 15 wait a day, shorter ones start in hours)
+
+def _mine_module():
+    import importlib
+    cwd = os.getcwd()
+    try:
+        sys.path.insert(0, os.path.join(REPO, 'scripts'))
+        return importlib.import_module('mine_hard_negatives')
+    finally:
+        os.chdir(cwd)
+
+
+def _toy_corpus(n=48, d=6, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    ids = ['clip.%d' % i for i in range(n)]
+    T = F_normalize(torch.randn(n, d, generator=g))
+    Z = F_normalize(torch.randn(n, 3, d, generator=g))
+    P = torch.ones(n, 3)
+    return ids, T, Z, P
+
+
+def F_normalize(x):
+    return x / x.norm(dim=-1, keepdim=True)
+
+
+def _neighbour_ids(mh, order, ids, T, Z, P, k=5):
+    """Rank with the corpus laid out in `order` (the order the encodings are concatenated in)."""
+    o = torch.tensor(order)
+    score = lambda t, z, p: t @ F_normalize((z * p.unsqueeze(-1)).sum(1)).T
+    rows, _, _ = mh.rank_neighbours(score, T[o], Z[o], P[o], list('vas'), ['va', 'vas'], k, 0, chunk=7)
+    return {ids[order[r]]: [ids[order[j]] for j in row] for r, row in enumerate(rows)}
+
+
+def test_sharded_mining_ranks_exactly_like_one_pass():
+    mh = _mine_module()
+    ids, T, Z, P = _toy_corpus()
+    n, world = len(ids), 4
+    one_pass = [i for r in range(world) for i in list(range(n))[0::1][r::world]]
+    sharded = [i for sh in range(3) for r in range(world) for i in list(range(n))[sh::3][r::world]]
+    assert sorted(one_pass) == sorted(sharded) == list(range(n)) and one_pass != sharded
+    a, b = _neighbour_ids(mh, one_pass, ids, T, Z, P), _neighbour_ids(mh, sharded, ids, T, Z, P)
+    assert a == b
+    assert all(c not in nb and len(set(nb)) == 5 for c, nb in a.items())      # never its own neighbour
+
+
+def test_parse_shard():
+    mh = _mine_module()
+    assert mh.parse_shard('0/4') == (0, 4) and mh.parse_shard('3/4') == (3, 4)
+    for bad in ('4/4', '-1/4', 'x', '1', '1/0'):
+        with pytest.raises(SystemExit):
+            mh.parse_shard(bad)
+
+
+def _write_shards(mh, out, n_shards=2, world=2, n=20, drop=None, **override):
+    import json
+    for sh in range(n_shards):
+        if sh == drop:
+            continue
+        for r in range(world):
+            idx = list(range(n))[sh::n_shards][r::world]
+            torch.save({'ids': ['c%d' % i for i in idx], 'T': torch.zeros(len(idx), 4), 'Z': torch.zeros(len(idx), 3, 4),
+                        'P': torch.ones(len(idx), 3), 'mods': list('vas'), 'bad': []}, mh.enc_path(out, sh, n_shards, r))
+        meta = {'corpus': n, 'world': world, 'mods': list('vas'), 'limit': 0, 'checkpoint': 'ckpt.pt', 'frames': 8}
+        meta.update({k: v[sh] if isinstance(v, list) else v for k, v in override.items()})
+        json.dump(meta, open(mh.done_path(out, sh, n_shards), 'w'))
+
+
+def test_merge_refuses_incomplete_or_mismatched_shards(tmp_path):
+    mh = _mine_module()
+    out = str(tmp_path / 'neighbours.pt')
+    _write_shards(mh, out)
+    parts, meta = mh.load_encodings(out, 2)
+    assert sum(len(p['ids']) for p in parts) == 20 and meta['frames'] == 8
+    _write_shards(mh, str(tmp_path / 'a.pt'), drop=1)
+    with pytest.raises(RuntimeError, match='has not finished'):
+        mh.load_encodings(str(tmp_path / 'a.pt'), 2)
+    _write_shards(mh, str(tmp_path / 'b.pt'), checkpoint=['ckpt.pt', 'other.pt'])
+    with pytest.raises(RuntimeError, match='disagree on checkpoint'):
+        mh.load_encodings(str(tmp_path / 'b.pt'), 2)
+    _write_shards(mh, str(tmp_path / 'c.pt'), corpus=21)
+    with pytest.raises(RuntimeError, match='the corpus has 21'):
+        mh.load_encodings(str(tmp_path / 'c.pt'), 2)
+
+
+def test_launcher_shard_and_merge_modes():
+    s = _rerank_script()
+    assert 'MINE_OUT="$NB" MINE_SHARD="$MINE_SHARD_SPEC"' in s and 'MINE_MERGE="${MINE_MERGE_N:-0}"' in s
+    # parallel shard jobs each claim their own directory, not the run directory
+    assert 'claim_outdir "$RUN/shard_$SHARD_TAG"' in s
+    assert 'P2_MINE_SHARD goes with P2_STAGES=mine alone' in s
+    assert '[ -f "$DONE" ] || { echo "== [mine shard $MINE_SHARD_SPEC] FAILED: no completion marker"' in s

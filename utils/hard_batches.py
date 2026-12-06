@@ -97,7 +97,7 @@ class NeighbourBatchSampler(Sampler):
     once per epoch; the tail that does not fill a batch is dropped, as with drop_last.
     """
 
-    def __init__(self, members, nbrs, batch_size, world_size, rank, group, seed=0):
+    def __init__(self, members, nbrs, batch_size, world_size, rank, group, seed=0, skip=0):
         if group < 2:
             raise ValueError('group=%d: a group is a clip plus at least one neighbour.' % group)
         if not 0 <= rank < world_size:
@@ -109,6 +109,11 @@ class NeighbourBatchSampler(Sampler):
         if len(self.members) < self.global_batch:
             raise ValueError('%d clips cannot fill one global batch of %d.'
                              % (len(self.members), self.global_batch))
+        # a resumed run has already trained `skip` global batches: continue with the next one
+        # (same epoch, same batches -- the order depends only on seed and epoch)
+        if skip < 0:
+            raise ValueError('skip=%d' % skip)
+        self.epoch, self._skip = divmod(int(skip), len(self))
 
     def __len__(self):
         return len(self.members) // self.global_batch
@@ -137,7 +142,8 @@ class NeighbourBatchSampler(Sampler):
         return batches
 
     def __iter__(self):
-        batches = self.global_batches(self.epoch)
+        batches = self.global_batches(self.epoch)[self._skip:]
+        self._skip = 0
         self.epoch += 1
         for b in batches:
             yield b[self.rank::self.world_size]

@@ -134,10 +134,15 @@ def build_hard_batch_loader(dataset, collate_fn, batch_size, n_workers, worker_i
         raise ValueError('batch_size %d is not divisible by %d ranks.' % (batch_size, world))
     members, nbrs = load_neighbours(d_cfg['hard_batches'], dataset,
                                     allow_subset=bool(d_cfg.get('hard_batches_subset', False)))
+    skip = 0
+    if getattr(args.run_cfg, 'resume', False):          # continue after the batches already trained
+        from utils.segment import latest_optimizer_step
+        skip = latest_optimizer_step(os.path.join(args.run_cfg.output_dir, 'ckpt')) or 0
     sampler = NeighbourBatchSampler(members, nbrs, batch_size // world, world, dist.get_rank(),
-                                    int(d_cfg['hard_batch_group']), seed=int(args.run_cfg.seed))
+                                    int(d_cfg['hard_batch_group']), seed=int(args.run_cfg.seed), skip=skip)
     LOGGER.info('[HARD-BATCH] %d clips with mined neighbours, %d global batches of %d per epoch, '
-                'groups of %d' % (len(members), len(sampler), batch_size, sampler.group))
+                'groups of %d%s' % (len(members), len(sampler), batch_size, sampler.group,
+                                    '; resuming after batch %d' % skip if skip else ''))
     mp_ctx = (os.environ.get('GRAM_MP_CTX') or None) if n_workers else None
     return DataLoader(dataset, batch_sampler=sampler, num_workers=n_workers, pin_memory=True,
                       collate_fn=collate_fn, worker_init_fn=worker_init_fn,

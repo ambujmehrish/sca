@@ -1,0 +1,14 @@
+{
+ "script": "rerank_fix.sh",
+ "account": "IscrC_HYMISS",
+ "collect": true,
+ "id": "2026-12-06-rerank-mine-s2",
+ "what": "reranker fix on the fixed SCALAR: encode part 3 of 4 of the training corpus with stage 1 (8 frames); the four parts run in parallel",
+ "env": {
+  "P2_STAGES": "mine",
+  "P2_MINE_SHARD": "2/4"
+ },
+ "sbatch": {
+  "time": "00:45:00"
+ }
+}

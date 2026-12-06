@@ -1,0 +1,22 @@
+{
+ "script": "eval_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true,
+ "id": "2026-12-06-eval-fixed-fsbb-didemo",
+ "what": "fixed SCALAR (final step): DiDeMo at 32 frames (BaryBind's frame count)",
+ "env": {
+  "FIX_EVAL_PARTS": "fsbb",
+  "FIX_EVAL_FSBB": "didemo"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "after": [
+  "2026-12-06-eval-fixed-tva"
+ ],
+ "after_mode": "afterany"
+}

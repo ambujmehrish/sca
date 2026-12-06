@@ -1,0 +1,18 @@
+{
+ "script": "eval_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true,
+ "id": "2026-12-06-eval-fixed-tva",
+ "what": "fixed SCALAR (final step): matched T-VA cells, then BaryBind's frame counts on MSR-VTT, VATEX and AudioCaps",
+ "env": {
+  "FIX_EVAL_PARTS": "tva fsbb",
+  "FIX_EVAL_FSBB": "msrvtt vatex audiocaps"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ }
+}

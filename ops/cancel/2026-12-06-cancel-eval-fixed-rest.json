@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-06-cancel-eval-fixed-rest",
+ "what": "replaced by three short jobs running the same cells: the 2 h 15 job has been pending for over a day while jobs of 1 h 15 or less start within hours",
+ "requests": [
+  "2026-12-05-eval-fixed-rest"
+ ]
+}

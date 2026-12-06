@@ -151,3 +151,18 @@ def test_eval_launcher_runs_only_the_requested_parts():
     assert (a['env']['FIX_EVAL_PARTS'] + ' ' + b['env']['FIX_EVAL_PARTS']).split() == ['fs8', 'tva', 'fsbb']
     assert a['after'] == ['2026-12-02-retrain-fixed-t9'] and 'after_mode' not in a   # afterok
     assert b['after'] == [a['id']]
+
+
+def test_eval_launcher_can_run_single_benchmarks_of_the_barybind_frames_part():
+    s = open(os.path.join(REPO, 'slurm_scripts/eval_fixed.sh')).read()
+    assert 'FSBB="${FIX_EVAL_FSBB:-msrvtt didemo vatex audiocaps activitynet}"' in s     # default: all five
+    assert "FATAL: unknown benchmark '$b' in FIX_EVAL_FSBB" in s
+    assert 'for bench in $FSBB; do\n        run_cell "workdir/fixed/sca_fsbb_$bench"' in s
+    # the three queued short jobs cover T-VA and every fsbb benchmark exactly once
+    q = os.path.join(REPO, 'ops', 'queue')
+    jobs = [json.load(open(os.path.join(q, '2026-12-06-eval-fixed-%s.json' % n)))
+            for n in ('tva', 'fsbb-didemo', 'fsbb-anet')]
+    assert 'tva' in jobs[0]['env']['FIX_EVAL_PARTS'].split()
+    covered = sum((j['env']['FIX_EVAL_FSBB'].split() for j in jobs), [])
+    assert sorted(covered) == ['activitynet', 'audiocaps', 'didemo', 'msrvtt', 'vatex']
+    assert all('fsbb' in j['env']['FIX_EVAL_PARTS'].split() for j in jobs)

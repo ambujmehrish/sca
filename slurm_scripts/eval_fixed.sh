@@ -22,6 +22,8 @@
 #   FIX_EVAL_PARTS  which protocols this job runs, in order (default "fs8 tva fsbb"). Short jobs
 #                   start much sooner than long ones on this cluster, so the three protocols can
 #                   be queued as separate short jobs; a finished cell is never run twice.
+#   FIX_EVAL_FSBB   benchmarks of the fsbb part this job runs (default all five). ActivityNet at
+#                   32 frames alone takes over an hour, so it gets its own job.
 set -uo pipefail
 source "${SCA_ENV_RC:-/leonardo_work/AIFAC_S07_041/sca_env.rc}"
 cd "$CODE_DIR"
@@ -52,7 +54,11 @@ PARTS="${FIX_EVAL_PARTS:-fs8 tva fsbb}"
 for part in $PARTS; do
   case "$part" in fs8|tva|fsbb) ;; *) echo "FATAL: unknown part '$part' in FIX_EVAL_PARTS (fs8, tva, fsbb)" >&2; exit 2 ;; esac
 done
-echo "parts: $PARTS"
+FSBB="${FIX_EVAL_FSBB:-msrvtt didemo vatex audiocaps activitynet}"
+for b in $FSBB; do
+  case "$b" in msrvtt|didemo|vatex|audiocaps|activitynet) ;; *) echo "FATAL: unknown benchmark '$b' in FIX_EVAL_FSBB" >&2; exit 2 ;; esac
+done
+echo "parts: $PARTS   fsbb benchmarks: $FSBB"
 rc_all=0
 for part in $PARTS; do
   case "$part" in
@@ -65,7 +71,7 @@ for part in $PARTS; do
       run_cell workdir/fixed/sca_tva_fs8_vatex  "$(cfg_for sca vatex tva_fs8)"  "$CKPT" || rc_all=1
       run_cell workdir/fixed/sca_tva_fsbb_vatex "$(cfg_for sca vatex tva_fsbb)" "$CKPT" || rc_all=1 ;;
     fsbb)
-      for bench in msrvtt didemo vatex audiocaps activitynet; do
+      for bench in $FSBB; do
         run_cell "workdir/fixed/sca_fsbb_$bench" "$(cfg_for sca "$bench" fsbb)" "$CKPT" || rc_all=1
       done ;;
   esac

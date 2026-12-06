@@ -1,0 +1,40 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+stages: mine
+sca -> workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+init (fixed SCALAR, final checkpoint): /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+config                               : config/sca/reranker/P2_mined_rerank.json
+base adapters: trained in all three encoders (workdir_pretrain/fixed_p2_mined_rerank/base_lora_weights.txt)
+== [smoke] not in this job
+== [mine shard 0/4] START 06:31:29
+12/06/2026 06:31:59 - INFO - __main__ -   [RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+12/06/2026 06:31:59 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
+12/06/2026 06:31:59 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
+args.run_cfg.pretrain_dir 
+args.run_cfg.pretrain_dir 
+12/06/2026 06:31:59 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+args.run_cfg.pretrain_dir 
+args.run_cfg.pretrain_dir 
+12/06/2026 06:32:03 - INFO - __main__ -   Unexpected keys []
+12/06/2026 06:32:03 - INFO - __main__ -   missing_keys  []
+12/06/2026 06:32:07 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips: 137656 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 06:32:09 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 06:32:09 - INFO - __main__ -   finetune_area Using clip mean and std.
+12/06/2026 06:32:09 - INFO - __main__ -   finetune_area transforms none
+12/06/2026 06:32:13 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/06/2026 06:33:27 - INFO - __main__ -   [MINE] encoded batch 0 / 269
+12/06/2026 06:36:39 - INFO - __main__ -   [MINE] encoded batch 50 / 269
+12/06/2026 06:38:49 - INFO - __main__ -   current idx J9dUhX5qC-4.16 from finetune_area returns wrong image/video, use 98578 instead.
+12/06/2026 06:39:47 - INFO - __main__ -   [MINE] encoded batch 100 / 269
+12/06/2026 06:40:33 - INFO - __main__ -   current idx rr5gcGAGFlw.46 from finetune_area returns wrong image/video, use 134604 instead.
+12/06/2026 06:42:54 - INFO - __main__ -   [MINE] encoded batch 150 / 269
+12/06/2026 06:46:06 - INFO - __main__ -   [MINE] encoded batch 200 / 269
+12/06/2026 06:49:25 - INFO - __main__ -   [MINE] encoded batch 250 / 269
+12/06/2026 06:50:58 - INFO - __main__ -   [MINE] rate: 3.92 s per batch of 32 clips on each of 4 ranks = 32.7 clips/s in all
+12/06/2026 06:51:22 - INFO - __main__ -   [MINE] shard 0 of 4: 34407 clips encoded, 2 unreadable (corpus 137636)
+== [mine shard 0/4] OK 06:51:29
+[MINE] rate: 3.92 s per batch of 32 clips on each of 4 ranks = 32.7 clips/s in all
+[MINE] shard 0 of 4: 34407 clips encoded, 2 unreadable (corpus 137636)
+== [train] not in this job
+== [eval] not in this job
+EXIT=0 DONE 06:51:29

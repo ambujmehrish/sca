@@ -1,0 +1,40 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+stages: mine
+sca -> workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+init (fixed SCALAR, final checkpoint): /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+config                               : config/sca/reranker/P2_mined_rerank.json
+base adapters: trained in all three encoders (workdir_pretrain/fixed_p2_mined_rerank/base_lora_weights.txt)
+== [smoke] not in this job
+== [mine shard 1/4] START 06:32:08
+[av1 @ 0x56276a0ae280] Failed to get pixel format.
+[av1 @ 0x56276a0ae280] Your platform doesn't suppport hardware accelerated AV1 decoding.
+[av1 @ 0x56276a0ae280] Failed to get pixel format.
+[av1 @ 0x56276a0ae280] Missing Sequence Header.
+12/06/2026 06:37:39 - INFO - __main__ -   current idx PVZQi3s1Cr8.27 from finetune_area returns wrong image/video, use 25008 instead.
+12/06/2026 06:40:17 - INFO - __main__ -   [MINE] encoded batch 100 / 269
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+[h264 @ 0x55c7bf317080] Missing reference picture, default is 65536
+[h264 @ 0x55c7bc7795c0] Missing reference picture, default is 65536
+12/06/2026 06:43:21 - INFO - __main__ -   [MINE] encoded batch 150 / 269
+12/06/2026 06:44:22 - INFO - __main__ -   current idx DYY8KovKO3M.52 from finetune_area returns wrong image/video, use 131871 instead.
+12/06/2026 06:46:31 - INFO - __main__ -   [MINE] encoded batch 200 / 269
+12/06/2026 06:49:40 - INFO - __main__ -   [MINE] encoded batch 250 / 269
+12/06/2026 06:51:05 - INFO - __main__ -   current idx PTnWkQoD4FE.495 from finetune_area returns wrong image/video, use 108806 instead.
+12/06/2026 06:51:14 - INFO - __main__ -   [MINE] rate: 3.85 s per batch of 32 clips on each of 4 ranks = 33.3 clips/s in all
+12/06/2026 06:51:59 - INFO - __main__ -   [MINE] shard 1 of 4: 34406 clips encoded, 3 unreadable (corpus 137636)
+== [mine shard 1/4] OK 06:52:09
+[MINE] rate: 3.85 s per batch of 32 clips on each of 4 ranks = 33.3 clips/s in all
+[MINE] shard 1 of 4: 34406 clips encoded, 3 unreadable (corpus 137636)
+== [train] not in this job
+== [eval] not in this job
+EXIT=0 DONE 06:52:09

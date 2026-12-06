@@ -10,3 +10,40 @@ base adapters: trained in all three encoders (workdir_pretrain/fixed_p2_mined_re
 == [mine] not in this job
 [MINE] 137628 clips ranked, 8 unreadable and excluded ['DYY8KovKO3M.52', 'J9dUhX5qC-4.16', 'PTnWkQoD4FE.495', 'PVZQi3s1Cr8.27', 'eqAxonbXylc.56', 'f28ru88Ri0k.34', 'rr5gcGAGFlw.46', 'uFCptSipOAs.53']; views ['va', 'vas']; k=50; stage-1 score of the nearest neighbour 0.655, of the k-th 0.614 (means)
 == [train] RESUME 08:11:16  previous segment: {"global_step": 741, "num_train_steps": 1075, "fingerprint": "fc36fd03a3a9fd03764aeb9f16122b33d5a29ea6b5973d3b81c757b3b01b981e", "minutes": 50.0}
+12/06/2026 08:16:53 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.01991868019104004, 'loss_ret%tv%ta--finetune_area/total_loss': 0.01991868019104004}
+ 76%|███████▌  | 816/1075 [04:57<17:46,  4.12s/it]12/06/2026 08:18:05 - INFO - __main__ -   [SPEED] step 816 of 1075: 4.24 s/step over the last 25 steps, 0.30 h of training steps left, peak GPU memory 16.9 GiB
+ 78%|███████▊  | 841/1075 [06:39<15:27,  3.96s/it]12/06/2026 08:19:48 - INFO - __main__ -   [SPEED] step 841 of 1075: 4.11 s/step over the last 25 steps, 0.27 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:20:21 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.022228719666600227, 'loss_ret%tv%ta--finetune_area/total_loss': 0.022228719666600227}
+ 81%|████████  | 866/1075 [08:19<11:40,  3.35s/it]12/06/2026 08:21:27 - INFO - __main__ -   [SPEED] step 866 of 1075: 3.98 s/step over the last 25 steps, 0.23 h of training steps left, peak GPU memory 16.9 GiB
+ 83%|████████▎ | 891/1075 [10:02<10:08,  3.31s/it]12/06/2026 08:23:11 - INFO - __main__ -   [SPEED] step 891 of 1075: 4.13 s/step over the last 25 steps, 0.21 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:23:45 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.016401993110775948, 'loss_ret%tv%ta--finetune_area/total_loss': 0.016401993110775948}
+ 85%|████████▌ | 916/1075 [11:43<08:09,  3.08s/it]12/06/2026 08:24:52 - INFO - __main__ -   [SPEED] step 916 of 1075: 4.06 s/step over the last 25 steps, 0.18 h of training steps left, peak GPU memory 16.9 GiB
+ 88%|████████▊ | 941/1075 [13:35<15:20,  6.87s/it]12/06/2026 08:26:43 - INFO - __main__ -   [SPEED] step 941 of 1075: 4.45 s/step over the last 25 steps, 0.17 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:27:18 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.011881157755851746, 'loss_ret%tv%ta--finetune_area/total_loss': 0.011881157755851746}
+ 89%|████████▉ | 962/1075 [14:56<06:19,  3.35s/it][h264 @ 0x55e612757bc0] Missing reference picture, default is 65536
+[h264 @ 0x55e61848e0c0] Missing reference picture, default is 65536
+[h264 @ 0x55e612757bc0] Missing reference picture, default is 65536
+[h264 @ 0x55e61848e0c0] Missing reference picture, default is 65536
+ 90%|████████▉ | 965/1075 [15:14<10:46,  5.88s/it] 90%|████████▉ | 966/1075 [15:16<08:58,  4.94s/it]12/06/2026 08:28:25 - INFO - __main__ -   [SPEED] step 966 of 1075: 4.06 s/step over the last 25 steps, 0.12 h of training steps left, peak GPU memory 16.9 GiB
+ 92%|█████████▏| 991/1075 [16:56<06:21,  4.54s/it]12/06/2026 08:30:05 - INFO - __main__ -   [SPEED] step 991 of 1075: 3.99 s/step over the last 25 steps, 0.09 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:30:39 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.012565978802740574, 'loss_ret%tv%ta--finetune_area/total_loss': 0.012565978802740574}
+ 94%|█████████▍| 1015/1075 [18:32<04:03,  4.06s/it] 95%|█████████▍| 1016/1075 [18:35<03:36,  3.68s/it]12/06/2026 08:31:43 - INFO - __main__ -   [SPEED] step 1016 of 1075: 3.96 s/step over the last 25 steps, 0.06 h of training steps left, peak GPU memory 16.9 GiB
+[h264 @ 0x55f2c403ed80] Missing reference picture, default is 65536
+[h264 @ 0x55f2c7b21e80] Missing reference picture, default is 65536
+ 97%|█████████▋| 1041/1075 [20:12<02:03,  3.64s/it]12/06/2026 08:33:21 - INFO - __main__ -   [SPEED] step 1041 of 1075: 3.89 s/step over the last 25 steps, 0.04 h of training steps left, peak GPU memory 16.9 GiB
+ 98%|█████████▊| 1049/1075 [20:43<01:27,  3.38s/it]12/06/2026 08:33:53 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.014652268029749393, 'loss_ret%tv%ta--finetune_area/total_loss': 0.014652268029749393}
+ 99%|█████████▉| 1066/1075 [21:52<00:29,  3.33s/it]12/06/2026 08:35:01 - INFO - __main__ -   [SPEED] step 1066 of 1075: 3.99 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 16.9 GiB
+100%|██████████| 1075/1075 [24:10<00:00, 36.93s/it]100%|██████████| 1075/1075 [24:10<00:00,  4.34s/it]
+12/06/2026 08:37:27 - INFO - __main__ -   [SAVE] final checkpoint at step 1075
+[HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51; resuming after batch 741
+[RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+[RERANK-ONLY] training 31237634 parameters in ['audio_frame_embedding', 'audio_type_embeddings', 'crossattention', 'hidden_trans_audio_multimodal', 'hidden_trans_subtitle_multimodal', 'hidden_trans_vision_multimodal', 'itm_head', 'subtitle_type_embeddings', 'vision_frame_embedding', 'vision_type_embeddings']; 1345307436 frozen
+[SEGMENT] resumed at step 741 of 1075; trainable weights are bit-identical to the saved segment (sha256 fc36fd03a3a9fd03); gradient scaler restored
+[SEGMENT] this process trains for at most 50 min, then saves and stops (steps 741..1075 left)
+[RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+[SPEED] step 791 of 1075: 4.05 s/step over the last 25 steps, 0.32 h of training steps left, peak GPU memory 16.9 GiB
+[SPEED] step 991 of 1075: 3.99 s/step over the last 25 steps, 0.09 h of training steps left, peak GPU memory 16.9 GiB
+[SAVE] final checkpoint at step 1075
+== [train] OK 08:38:17: training finished
+== [eval] not in this job
+EXIT=0 DONE 08:38:17

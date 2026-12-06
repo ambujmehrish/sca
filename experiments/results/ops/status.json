@@ -136,7 +136,7 @@
  "cluster": {
   "counts": {
    "PENDING": 4,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -290,6 +290,14 @@
     "jobid": "66402609",
     "name": "rerankfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:27:42",
+    "end": "2026-12-06T08:38:17",
+    "exit": "0:0",
+    "jobid": "66402610",
+    "name": "rerankfix",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -328,13 +336,13 @@
     "jobid": "66402611",
     "name": "rerankfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "32:35",
+    "elapsed": "58:06",
     "jobid": "66401987",
     "name": "evalfix",
     "nodes": "1",
@@ -342,16 +350,6 @@
     "start": "2026-12-06T07:43:15",
     "state": "RUNNING",
     "time_limit": "1:45:00"
-   },
-   {
-    "elapsed": "5:15",
-    "jobid": "66402610",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2279",
-    "start": "2026-12-06T08:10:35",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
    }
   ]
  },
@@ -2264,14 +2262,14 @@
    "waiting_for": null
   },
   "2026-12-06-rerank-train-2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T08:41:19",
+   "finished": "2026-12-06T08:41:19",
    "invalid": null,
    "jobid": "66402610",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-06T06:28:35",
@@ -2306,5 +2304,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-06T08:15:49"
+ "updated": "2026-12-06T08:41:19"
 }

@@ -29,7 +29,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 | GRAM | 52.5 | 53.4 | 61.0 | 90.7 | -- |
 | BaryBind (T-VA) | 51.3 | 52.0 | -- | 89.6 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
-| SCALAR | 54.9 | -- | -- | 91.2 | -- |
+| SCALAR | 54.9 | 53.0 | -- | 91.2 | -- |
 
 ## Matched modalities (T-VA) on the two subtitle benchmarks
 

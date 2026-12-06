@@ -29,7 +29,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 | GRAM | 52.5 | 53.4 | 61.0 | 90.7 | -- |
 | BaryBind (T-VA) | 51.3 | 52.0 | -- | 89.6 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
-| SCALAR | 54.9 | 53.0 | -- | 91.2 | -- |
+| SCALAR | 54.9 | 53.0 | 60.1 | 91.2 | -- |
 
 ## Matched modalities (T-VA) on the two subtitle benchmarks
 
@@ -45,7 +45,6 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 - SCALAR + reranker fix: the reranker of the retrained SCALAR, fine-tuned on mined hard negatives (slurm_scripts/rerank_fix.sh); not finished yet.
-- SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR run was trained with frozen vision and audio encoders by mistake and is not reported.
 
 ## Where each row is read from
 

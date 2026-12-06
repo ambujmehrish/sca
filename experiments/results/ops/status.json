@@ -135,8 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
-   "RUNNING": 1
+   "PENDING": 2
   },
   "ended_24h": [
    {
@@ -162,22 +161,6 @@
     "jobid": "66291065",
     "name": "diag_paths",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-05T08:56:32",
-    "exit": "0:0",
-    "jobid": "66291067",
-    "name": "rerankfix",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-05T08:56:32",
-    "exit": "0:0",
-    "jobid": "66291068",
-    "name": "rerankfix",
-    "state": "CANCELLED"
    },
    {
     "elapsed": "00:00:00",
@@ -232,6 +215,14 @@
     "end": "2026-12-06T07:36:13",
     "exit": "0:0",
     "jobid": "66401986",
+    "name": "evalfix",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:09:44",
+    "end": "2026-12-06T08:52:59",
+    "exit": "0:0",
+    "jobid": "66401987",
     "name": "evalfix",
     "state": "COMPLETED"
    },
@@ -298,6 +289,14 @@
     "jobid": "66402611",
     "name": "rerankfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:41",
+    "end": "2026-12-06T08:53:57",
+    "exit": "0:0",
+    "jobid": "66402612",
+    "name": "rerankfix",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -316,30 +315,10 @@
     "jobid": "66402613",
     "name": "rerankfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "66402612",
-    "name": "rerankfix",
-    "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "1:08:27",
-    "jobid": "66401987",
-    "name": "evalfix",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2058",
-    "start": "2026-12-06T07:43:15",
-    "state": "RUNNING",
-    "time_limit": "1:45:00"
    }
   ]
  },
@@ -2112,14 +2091,14 @@
    "waiting_for": null
   },
   "2026-12-06-eval-fixed-fsbb-anet": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T08:57:00",
+   "finished": "2026-12-06T08:57:00",
    "invalid": null,
    "jobid": "66401987",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "tched modalities | BaryBind (T-VA) | `parity/barybind_<frames>_<benchmark>` |\n| Matched modalities | SCALAR | `fixed/sca_tva_<frames>_<benchmark>` |\n\n## Rules for this file\n\n- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints\n  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run\n  counts only if its log shows every encoder's adapters receiving gradient\n  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-06T06:18:18",
@@ -2280,19 +2259,19 @@
    "waiting_for": null
   },
   "2026-12-06-rerank-train-4": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T08:57:00",
+   "finished": "2026-12-06T08:57:00",
    "invalid": null,
    "jobid": "66402612",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-06T06:28:35",
    "waiting_for": null
   }
  },
- "updated": "2026-12-06T08:51:41"
+ "updated": "2026-12-06T08:57:00"
 }

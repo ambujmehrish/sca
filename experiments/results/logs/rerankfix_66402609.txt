@@ -10,3 +10,41 @@ base adapters: trained in all three encoders (workdir_pretrain/fixed_p2_mined_re
 == [mine] not in this job
 [MINE] 137628 clips ranked, 8 unreadable and excluded ['DYY8KovKO3M.52', 'J9dUhX5qC-4.16', 'PTnWkQoD4FE.495', 'PVZQi3s1Cr8.27', 'eqAxonbXylc.56', 'f28ru88Ri0k.34', 'rr5gcGAGFlw.46', 'uFCptSipOAs.53']; views ['va', 'vas']; k=50; stage-1 score of the nearest neighbour 0.655, of the k-th 0.614 (means)
 == [train] START 07:16:28  (in segments of 50 min)
+ 58%|█████▊    | 625/1075 [42:12<38:44,  5.17s/it]12/06/2026 08:00:13 - INFO - __main__ -   [SPEED] step 625 of 1075: 4.44 s/step over the last 25 steps, 0.56 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:01:50 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.011351021938025951, 'loss_ret%tv%ta--finetune_area/total_loss': 0.011351021938025951}
+ 60%|██████    | 650/1075 [43:50<32:30,  4.59s/it]12/06/2026 08:01:51 - INFO - __main__ -   [SPEED] step 650 of 1075: 3.91 s/step over the last 25 steps, 0.46 h of training steps left, peak GPU memory 16.9 GiB
+ 63%|██████▎   | 674/1075 [45:29<38:03,  5.69s/it] 63%|██████▎   | 675/1075 [45:32<32:03,  4.81s/it]12/06/2026 08:03:34 - INFO - __main__ -   [SPEED] step 675 of 1075: 4.10 s/step over the last 25 steps, 0.46 h of training steps left, peak GPU memory 16.9 GiB
+12/06/2026 08:05:09 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_itm': 0.012471727095544338, 'loss_ret%tv%ta--finetune_area/total_loss': 0.012471727095544338}
+ 65%|██████▌   | 700/1075 [47:09<22:12,  3.55s/it]12/06/2026 08:05:10 - INFO - __main__ -   [SPEED] step 700 of 1075: 3.88 s/step over the last 25 steps, 0.40 h of training steps left, peak GPU memory 16.9 GiB
+ 67%|██████▋   | 725/1075 [48:55<21:39,  3.71s/it]12/06/2026 08:06:57 - INFO - __main__ -   [SPEED] step 725 of 1075: 4.25 s/step over the last 25 steps, 0.41 h of training steps left, peak GPU memory 16.9 GiB
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+[h264 @ 0x5575fd15b9c0] Missing reference picture, default is 65536
+[h264 @ 0x5575fdabdb40] Missing reference picture, default is 65536
+12/06/2026 08:08:11 - INFO - __main__ -   [SEGMENT] stopped at step 741 of 1075 after 50 min; state saved, resume to continue
+ 69%|██████▉   | 741/1075 [50:10<22:36,  4.06s/it]
+[HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51
+[RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+[RERANK-ONLY] training 31237634 parameters in ['audio_frame_embedding', 'audio_type_embeddings', 'crossattention', 'hidden_trans_audio_multimodal', 'hidden_trans_subtitle_multimodal', 'hidden_trans_vision_multimodal', 'itm_head', 'subtitle_type_embeddings', 'vision_frame_embedding', 'vision_type_embeddings']; 1345307436 frozen
+[SEGMENT] this process trains for at most 50 min, then saves and stops (steps 0..1075 left)
+[RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+[SPEED] step 50 of 1075: 4.01 s/step over the last 25 steps, 1.14 h of training steps left, peak GPU memory 16.9 GiB
+[SPEED] step 250 of 1075: 4.20 s/step over the last 25 steps, 0.96 h of training steps left, peak GPU memory 16.9 GiB
+[SPEED] step 450 of 1075: 3.89 s/step over the last 25 steps, 0.68 h of training steps left, peak GPU memory 16.9 GiB
+[SPEED] step 650 of 1075: 3.91 s/step over the last 25 steps, 0.46 h of training steps left, peak GPU memory 16.9 GiB
+[SEGMENT] stopped at step 741 of 1075 after 50 min; state saved, resume to continue
+== [train] SEGMENT DONE 08:08:59: training not finished yet, the next train job continues
+== [eval] not in this job
+EXIT=0 DONE 08:08:59

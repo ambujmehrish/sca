@@ -135,8 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
+   "PENDING": 1
   },
   "ended_24h": [
    {
@@ -274,6 +273,14 @@
     "jobid": "66402612",
     "name": "rerankfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:46:44",
+    "end": "2026-12-06T10:21:43",
+    "exit": "0:0",
+    "jobid": "66402613",
+    "name": "rerankfix",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -286,16 +293,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "3:00:00"
-   },
-   {
-    "elapsed": "43:22",
-    "jobid": "66402613",
-    "name": "rerankfix",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2346",
-    "start": "2026-12-06T09:34:59",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
    }
   ]
  },
@@ -2110,14 +2107,14 @@
    "waiting_for": null
   },
   "2026-12-06-rerank-eval": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T10:23:36",
+   "finished": "2026-12-06T10:23:36",
    "invalid": null,
    "jobid": "66402613",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "tched modalities | BaryBind (T-VA) | `parity/barybind_<frames>_<benchmark>` |\n| Matched modalities | SCALAR | `fixed/sca_tva_<frames>_<benchmark>` |\n\n## Rules for this file\n\n- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints\n  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run\n  counts only if its log shows every encoder's adapters receiving gradient\n  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-06T06:28:35",
@@ -2250,5 +2247,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-06T10:18:19"
+ "updated": "2026-12-06T10:23:36"
 }

@@ -1,0 +1,14 @@
+FINAL two-stage T->V R@1, 8 frames, final checkpoints
+                             MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+SCALAR                          54.9         50.0         55.9         90.3           --
+SCALAR + reranker fix           45.6         46.9         50.7         74.2           --
+GRAM                            52.5         50.8         56.3         90.0           --
+
+Change from the reranker fix (two-stage R@1)
+                    MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+fix - SCALAR           -9.3         -3.1         -5.2        -16.1           --
+
+CHECK, not a result: stage-1 R@1 after the fix vs before (phase 2 trains nothing stage 1 reads)
+               MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps
+stage 1    same (44.4)  same (34.8)  same (34.7)  same (82.6)  same (25.4)
+

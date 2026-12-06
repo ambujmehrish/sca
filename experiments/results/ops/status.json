@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4,
+   "PENDING": 3,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -154,14 +154,6 @@
     "jobid": "66271377",
     "name": "evalfix",
     "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:05:09",
-    "end": "2026-12-05T08:46:21",
-    "exit": "0:0",
-    "jobid": "66290198",
-    "name": "diag_paths",
-    "state": "COMPLETED"
    },
    {
     "elapsed": "00:03:38",
@@ -298,6 +290,14 @@
     "jobid": "66402610",
     "name": "rerankfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:40",
+    "end": "2026-12-06T08:49:45",
+    "exit": "0:0",
+    "jobid": "66402611",
+    "name": "rerankfix",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -326,23 +326,13 @@
     "jobid": "66402612",
     "name": "rerankfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "66402611",
-    "name": "rerankfix",
-    "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "58:06",
+    "elapsed": "1:08:27",
     "jobid": "66401987",
     "name": "evalfix",
     "nodes": "1",
@@ -2276,14 +2266,14 @@
    "waiting_for": null
   },
   "2026-12-06-rerank-train-3": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T08:51:41",
+   "finished": "2026-12-06T08:51:41",
    "invalid": null,
    "jobid": "66402611",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-06T06:28:35",
@@ -2304,5 +2294,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-06T08:41:19"
+ "updated": "2026-12-06T08:51:41"
 }

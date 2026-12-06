@@ -7,3 +7,34 @@ config                               : config/sca/reranker/P2_mined_rerank.json
 base adapters: trained in all three encoders (workdir_pretrain/fixed_p2_mined_rerank/base_lora_weights.txt)
 == [smoke] not in this job
 == [mine shard 3/4] START 06:52:35
+12/06/2026 06:53:10 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips: 137656 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 06:53:10 - INFO - __main__ -   [FAST-EXISTS] /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries listed (0 symbolic links go to the real check); 400 sampled names agree with the filesystem
+12/06/2026 06:53:10 - INFO - __main__ -   finetune_area Using clip mean and std.
+12/06/2026 06:53:10 - INFO - __main__ -   finetune_area transforms none
+12/06/2026 06:53:13 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/06/2026 06:54:30 - INFO - __main__ -   [MINE] encoded batch 0 / 269
+12/06/2026 06:55:12 - INFO - __main__ -   current idx eqAxonbXylc.56 from finetune_area returns wrong image/video, use 41375 instead.
+12/06/2026 06:57:18 - INFO - __main__ -   current idx f28ru88Ri0k.34 from finetune_area returns wrong image/video, use 2090 instead.
+12/06/2026 06:57:35 - INFO - __main__ -   [MINE] encoded batch 50 / 269
+[h264 @ 0x5609f88b9a00] Missing reference picture, default is 65536
+[h264 @ 0x5609f938a580] Missing reference picture, default is 65536
+12/06/2026 07:01:01 - INFO - __main__ -   [MINE] encoded batch 100 / 269
+12/06/2026 07:04:08 - INFO - __main__ -   [MINE] encoded batch 150 / 269
+12/06/2026 07:07:53 - INFO - __main__ -   [MINE] encoded batch 200 / 269
+[h264 @ 0x564868917540] Missing reference picture, default is 65536
+[h264 @ 0x564867317b00] Missing reference picture, default is 65536
+[h264 @ 0x564868917540] Missing reference picture, default is 65536
+[h264 @ 0x564867317b00] Missing reference picture, default is 65536
+[h264 @ 0x564868917540] Missing reference picture, default is 65536
+[h264 @ 0x564867317b00] Missing reference picture, default is 65536
+[h264 @ 0x564868917540] Missing reference picture, default is 65536
+[h264 @ 0x564867317b00] Missing reference picture, default is 65536
+12/06/2026 07:11:15 - INFO - __main__ -   [MINE] encoded batch 250 / 269
+12/06/2026 07:12:24 - INFO - __main__ -   [MINE] rate: 4.01 s per batch of 32 clips on each of 4 ranks = 31.9 clips/s in all
+12/06/2026 07:12:25 - INFO - __main__ -   [MINE] shard 3 of 4: 34407 clips encoded, 2 unreadable (corpus 137636)
+== [mine shard 3/4] OK 07:12:35
+[MINE] rate: 4.01 s per batch of 32 clips on each of 4 ranks = 31.9 clips/s in all
+[MINE] shard 3 of 4: 34407 clips encoded, 2 unreadable (corpus 137636)
+== [train] not in this job
+== [eval] not in this job
+EXIT=0 DONE 07:12:35

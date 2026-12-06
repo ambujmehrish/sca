@@ -4392,3 +4392,7 @@ collector: committed locally (local results (runner))
 2026-12-06T06:38:58 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=2
 2026-12-06T06:44:00 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=2
 2026-12-06T06:49:03 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=11 RUNNING=3
+2026-12-06T06:54:05 submitted=0 finished=2 collected=2 invalid=0 | cluster: PENDING=9 RUNNING=3
+2026-12-06T06:59:15 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=9 RUNNING=3
+2026-12-06T07:04:17 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=9 RUNNING=3
+2026-12-06T07:09:20 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=9 RUNNING=3

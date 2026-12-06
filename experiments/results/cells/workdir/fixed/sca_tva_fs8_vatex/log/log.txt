@@ -129,3 +129,28 @@
 12/06/2026 06:53:08 - INFO - __main__ -   Create Dataset vatex_ret Success. Len 431
 12/06/2026 06:53:09 - INFO - __main__ -   evaluate on ret%tva--vatex_ret task
 12/06/2026 06:53:09 - INFO - __main__ -   start running ret%tva validation...
+12/06/2026 06:55:09 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_gramian_value========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'value': 0.43660449981689453}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_area_forward========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'volume_T2D_r1': 82.6, 'volume_T2D_recall': '82.6/97.9/99.5', 'volume_T2D_ravg': 93.3}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_area_backard========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'forward_r1': 55.0, 'forward_recall': '55.0/86.5/94.2', 'forward_ravg': 78.6}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_ret_itm_area========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'volume_ITM_T2D_r1': 89.1, 'volume_ITM_T2D_recall': '89.1/98.4/99.8', 'volume_ITM_T2D_ravg': 95.7, 'volume_ITM_D2T_r1': 86.5, 'volume_ITM_D2T_recall': '86.5/97.2/98.1', 'volume_ITM_D2T_ravg': 94.0}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_TV========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'forward_r1': 82.1, 'forward_recall': '82.1/98.1/99.5', 'forward_ravg': 93.3}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_VT========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'forward_r1': 58.2, 'forward_recall': '58.2/88.9/94.2', 'forward_ravg': 80.4}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_TA========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'forward_r1': 12.5, 'forward_recall': '12.5/33.9/46.2', 'forward_ravg': 30.9}
+12/06/2026 06:56:21 - INFO - __main__ -   ==== evaluation--ret%tva--vatex_ret_cosine_AT========
+
+12/06/2026 06:56:21 - INFO - __main__ -   {'forward_r1': 12.1, 'forward_recall': '12.1/31.3/44.3', 'forward_ravg': 29.2}

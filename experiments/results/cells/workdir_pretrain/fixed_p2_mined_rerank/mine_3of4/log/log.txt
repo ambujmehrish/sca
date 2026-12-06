@@ -127,3 +127,11 @@
 12/06/2026 06:53:10 - INFO - __main__ -   finetune_area Using clip mean and std.
 12/06/2026 06:53:10 - INFO - __main__ -   finetune_area transforms none
 12/06/2026 06:53:13 - INFO - __main__ -   [DATA-FILTER] finetune_area: annotation 150154 -> kept 137636 (dropped 12518 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/06/2026 06:54:30 - INFO - __main__ -   [MINE] encoded batch 0 / 269
+12/06/2026 06:57:35 - INFO - __main__ -   [MINE] encoded batch 50 / 269
+12/06/2026 07:01:01 - INFO - __main__ -   [MINE] encoded batch 100 / 269
+12/06/2026 07:04:08 - INFO - __main__ -   [MINE] encoded batch 150 / 269
+12/06/2026 07:07:53 - INFO - __main__ -   [MINE] encoded batch 200 / 269
+12/06/2026 07:11:15 - INFO - __main__ -   [MINE] encoded batch 250 / 269
+12/06/2026 07:12:24 - INFO - __main__ -   [MINE] rate: 4.01 s per batch of 32 clips on each of 4 ranks = 31.9 clips/s in all
+12/06/2026 07:12:25 - INFO - __main__ -   [MINE] shard 3 of 4: 34407 clips encoded, 2 unreadable (corpus 137636)

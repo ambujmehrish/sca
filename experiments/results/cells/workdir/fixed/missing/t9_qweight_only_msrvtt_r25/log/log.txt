@@ -1,0 +1,160 @@
+12/07/2026 16:21:51 - INFO - __main__ -   ==================model_configs==================
+
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_model_type : sca
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_itm_ratio : 0.1
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_frozen_vision : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_frozen_audio : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_checkpointing : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_max_caption_len : 40
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_max_omni_caption_len : 70
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_max_subtitle_len : 70
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_contra_dim : 512
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_inherit_keys : ['vision_encoder_type', 'audio_encoder_type', 'audio_melbins', 'audio_target_length']
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_frame_embedding_type : adaptive
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_vision_resolution : 224
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_vision_encoder_type : evaclip01_giant
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_audio_encoder_type : beats
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_audio_melbins : 64
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_audio_target_length : 1024
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_beam_size : 3
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_captioner_mode : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_generate_nums : 1
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_ret_bidirection_evaluation : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_itm_rerank_num : 50
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_evaluation_type : evaluation_mm
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_score_mode : centroid
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_alpha : 1.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_beta : 1.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_delta : 0.5
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_lambda : 0.1
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_tau : 0.07
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_tau_learnable : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_tau_star : 0.5
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_calibration : regression
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_cal_w : 1.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_warmup_steps : 500
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_mask_p_full_start : 1.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_mask_p_full_end : 0.5
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_mask_schedule_steps : 2000
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_mask_mode : uniform
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_mask_n_drop : 1
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_num_concepts : 0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_eta : 0.99
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_eps_floor : 0.05
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_l_mask_term1 : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_l_mask_term2 : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_l_unif_weighted : False
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_l_unif_t : 2.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_use_lora : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_lora_r_vision : 8
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_lora_r_audio : 8
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_lora_r_text : 8
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_lora_alpha : 16
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_lora_dropout : 0.0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_s_star_path : /leonardo_work/AIFAC_S07_041/sca_caches/s_star_150k.pt
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_cal_known_only : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_default : ./config/sca/default_model_cfg.json
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_query_weighting : True
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_sca_tau_w : 0.1
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_eval_mask_rate : 0.25
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_eval_mask_seed : 0
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_max_vision_sample_num : 8
+12/07/2026 16:21:51 - INFO - __main__ -   model_cfg_max_audio_sample_num : 1
+12/07/2026 16:21:51 - INFO - __main__ -   ==================run_configs==================
+
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_checkpoint : workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_output_dir : workdir/fixed/missing/t9_qweight_only_msrvtt_r25
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_gradient_accumulation_steps : 1
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_clip_lr : 5e-07
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_optim : adamw
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_learning_rate : 0.0001
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_betas : [0.9, 0.98]
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_weight_decay : 0.01
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_grad_norm : 2.0
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_warmup_ratio : 0.1
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_resume : False
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_seed : 50
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_fp16 : True
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_bf16 : False
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_zero_shot : False
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_scheduler : warmup_linear
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_new_lr : 0
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_new_params_name : []
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_valid_freq : 10
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_save_steps : 0
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_dataset_mix_type : random
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_remove_before_ckpt : True
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_first_eval : True
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_pretrain_dir : 
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_num_train_steps : 0
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_save_best : False
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_pin_mem : True
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_vision_resolution : 224
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_use_ddp : True
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_mode : testing
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_log_steps : 100
+12/07/2026 16:21:51 - INFO - __main__ -   run_cfg_default : ./config/sca/default_run_cfg.json
+12/07/2026 16:21:51 - INFO - __main__ -   ==================data_configs==================
+
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_type : annoindexed
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_training : False
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_name : msrvtt_ret
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_txt : datasets/annotations/msrvtt/descs_ret_test.json
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_vision_transforms : crop_flip
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_vision_format : video_rawvideo
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_vision : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/MSRVTT/videos/all
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_audio : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_vision_sample_num : 8
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_audio_sample_num : 1
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_task : ret%tvas
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_n_workers : 8
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_train_batch_size : 32
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_type : annoindexed
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_training : False
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_name : msrvtt_ret
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_txt : datasets/annotations/msrvtt/descs_ret_test.json
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_vision_transforms : crop_flip
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_vision_format : video_rawvideo
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_vision : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/MSRVTT/videos/all
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_audio : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_vision_sample_num : 8
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_audio_sample_num : 1
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_task : ret%tvas
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_n_workers : 8
+12/07/2026 16:21:51 - INFO - __main__ -   data_cfg_msrvtt_ret_val_batch_size : 32
+12/07/2026 16:22:15 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
+12/07/2026 16:22:15 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
+12/07/2026 16:22:15 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+12/07/2026 16:22:18 - INFO - __main__ -   Unexpected keys []
+12/07/2026 16:22:18 - INFO - __main__ -   missing_keys  []
+12/07/2026 16:22:20 - INFO - __main__ -   msrvtt_ret Using clip mean and std.
+12/07/2026 16:22:20 - INFO - __main__ -   msrvtt_ret transforms crop_flip
+12/07/2026 16:22:20 - INFO - __main__ -   [DATA-FILTER] msrvtt_ret: annotation 1000 -> kept 1000 (dropped 0 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/07/2026 16:22:20 - INFO - __main__ -   Create Dataset msrvtt_ret Success. Len 1000
+12/07/2026 16:22:21 - INFO - __main__ -   evaluate on ret%tvas--msrvtt_ret task
+12/07/2026 16:22:21 - INFO - __main__ -   start running ret%tvas validation...
+12/07/2026 16:24:39 - INFO - __main__ -   [SCORE] task=tvas mode=centroid over T+VAS = 4-modal
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_gramian_value========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'value': 0.4864022433757782}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_forward========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'volume_T2D_r1': 40.9, 'volume_T2D_recall': '40.9/66.6/74.6', 'volume_T2D_ravg': 60.7}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_area_backard========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'forward_r1': 28.1, 'forward_recall': '28.1/51.8/62.9', 'forward_ravg': 47.6}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_ret_itm_area========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'volume_ITM_T2D_r1': 48.5, 'volume_ITM_T2D_recall': '48.5/67.8/76.4', 'volume_ITM_T2D_ravg': 64.2, 'volume_ITM_D2T_r1': 45.5, 'volume_ITM_D2T_recall': '45.5/66.0/72.7', 'volume_ITM_D2T_ravg': 61.4}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TV========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'forward_r1': 38.5, 'forward_recall': '38.5/64.6/74.0', 'forward_ravg': 59.0}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_VT========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'forward_r1': 27.5, 'forward_recall': '27.5/51.4/62.0', 'forward_ravg': 47.0}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_TA========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'forward_r1': 5.4, 'forward_recall': '5.4/13.9/19.1', 'forward_ravg': 12.8}
+12/07/2026 16:27:33 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_cosine_AT========
+
+12/07/2026 16:27:33 - INFO - __main__ -   {'forward_r1': 3.8, 'forward_recall': '3.8/13.0/20.4', 'forward_ravg': 12.4}

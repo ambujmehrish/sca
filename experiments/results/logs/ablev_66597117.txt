@@ -1,0 +1,54 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+model: T9_qweight_only   checkpoint: workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt   part: missing   benchmarks: activitynet
+query weighting in training: yes -> scored with benchmark_eval/configs_qweight
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+LoRA adapters and encoder weights of trained checkpoints, against the initialisation
+init: /leonardo_work/AIFAC_S07_041/GRAM/code/pretrained_models/VAST_foundation/pretrain_vast/ckpt/model_step_204994.pt
+
+== workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt  (1595 tensors)
+encoder                lora_B all-zero      max |B| |       base  identical    changed
+vision_encoder             80        0    3.282e-03 |          0          0          0
+audio_encoder              24        0    2.262e-03 |        250        250          0
+multimodal_encoder         48        0    4.314e-03 |        324        324          0
+trainable heads (positive control: these should have changed):
+  contra_temp                                          max |change| 0.000e+00
+  vision_frame_embedding                               (not comparable: absent in init)
+  audio_frame_embedding                                (not comparable: shape differs)
+  vision_type_embeddings                               (not comparable: absent in init)
+  audio_type_embeddings                                max |change| 4.108e-03
+  subtitle_type_embeddings                             max |change| 0.000e+00
+  sca_tau                                              (not comparable: absent in init)
+  contra_head_t.linear.weight                          max |change| 2.313e-02
+  contra_head_s.linear.weight                          max |change| 2.582e-02
+  contra_head_v.linear.weight                          max |change| 1.040e-02
+  contra_head_a.linear.weight                          max |change| 1.396e-02
+  contra_head_d.linear.weight                          (not comparable: absent in init)
+  contra_head_va.weight                                max |change| 0.000e+00
+  contra_head_va.bias                                  max |change| 0.000e+00
+  contra_head_vs.weight                                max |change| 0.000e+00
+  contra_head_vs.bias                                  max |change| 0.000e+00
+  contra_head_vas.weight                               max |change| 0.000e+00
+  contra_head_vas.bias                                 max |change| 0.000e+00
+  itm_head.linear1.weight                              max |change| 9.300e-03
+  itm_head.linear1.bias                                max |change| 5.269e-03
+  itm_head.layernorm.weight                            max |change| 5.449e-03
+  itm_head.layernorm.bias                              max |change| 2.452e-03
+  itm_head.linear2.weight                              max |change| 6.964e-03
+  itm_head.linear2.bias                                max |change| 2.218e-03
+  hidden_trans_vision_multimodal.0.weight              (not comparable: absent in init)
+  hidden_trans_vision_multimodal.0.bias                (not comparable: absent in init)
+  hidden_trans_vision_multimodal.1.weight              (not comparable: absent in init)
+  hidden_trans_vision_multimodal.1.bias                (not comparable: absent in init)
+  hidden_trans_audio_multimodal.0.weight               max |change| 8.474e-03
+  hidden_trans_audio_multimodal.0.bias                 max |change| 3.860e-03
+  hidden_trans_audio_multimodal.1.weight               max |change| 5.038e-03
+  hidden_trans_audio_multimodal.1.bias                 max |change| 4.099e-03
+  hidden_trans_subtitle_multimodal.0.weight            max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.0.bias              max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.1.weight            max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.1.bias              max |change| 0.000e+00
+
+== [workdir/fixed/missing/t9_qweight_only_activitynet_r90] START 16:26:34  cfg=benchmark_eval/configs_missing/r90/sca_activitynet.json  ckpt=workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt  

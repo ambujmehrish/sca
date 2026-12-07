@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-07-a-missing-gram-didemo",
+ "what": "Part A: missing-modality sweep, GRAM, didemo, rates r00 r25 r50 r75 r90",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "gram",
+  "ABL_PART": "missing",
+  "ABL_BENCHES": "didemo",
+  "ABL_RATES": "r00 r25 r50 r75 r90",
+  "GRAM_RELEASED_CKPT": "/leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "collect": true,
+ "after": [
+  "2026-12-07-a-missing-gram-check"
+ ]
+}

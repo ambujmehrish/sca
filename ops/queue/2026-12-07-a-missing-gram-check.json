@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-07-a-missing-gram-check",
+ "what": "Part A check: GRAM, MSR-VTT, no clip masked -- must reproduce Table 1 before the sweep runs",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "gram",
+  "ABL_PART": "missing",
+  "ABL_BENCHES": "msrvtt",
+  "ABL_RATES": "r00",
+  "GRAM_RELEASED_CKPT": "/leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true
+}

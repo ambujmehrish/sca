@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-07-a-missing-scalar-anet-2",
+ "what": "Part A: missing-modality sweep, SCALAR, activitynet, rates r50 r75",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "T9_qweight_only",
+  "ABL_PART": "missing",
+  "ABL_BENCHES": "activitynet",
+  "ABL_RATES": "r50 r75"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "collect": true,
+ "after": [
+  "2026-12-07-a-missing-scalar-check"
+ ]
+}

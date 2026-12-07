@@ -99,7 +99,13 @@ if [ "$PART" = std ]; then
 else
   [ "$KIND" = gram ] || [ "$QW" = yes ] || {
     echo "FATAL: the missing-modality configs score SCALAR with query weighting; $MODEL was trained without it" >&2; exit 2; }
-  python3 scripts/make_missing_configs.py || exit 2      # the GRAM side is generated; never stale
+  if [ "$KIND" = gram ]; then                            # the GRAM side is generated; never stale
+    if command -v flock >/dev/null; then
+      flock benchmark_eval/configs_missing/.lock python3 scripts/make_missing_configs.py || exit 2
+    else
+      python3 scripts/make_missing_configs.py || exit 2
+    fi
+  fi
   for bench in $BENCHES; do
     for rate in $RATES; do
       out="workdir/fixed/missing/${NAME}_${bench}_${rate}"

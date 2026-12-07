@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-07-a-scalar-scores",
+ "what": "Part A: fixed SCALAR, 8 frames, 4 benchmarks, score matrices saved (rerank depth, paired tests)",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "T9_qweight_only",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "collect": true
+}

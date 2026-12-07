@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-07-a-missing-scalar-check",
+ "what": "Part A check: SCALAR, MSR-VTT, no clip masked -- must reproduce Table 1 before the sweep runs",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "T9_qweight_only",
+  "ABL_PART": "missing",
+  "ABL_BENCHES": "msrvtt",
+  "ABL_RATES": "r00"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true
+}

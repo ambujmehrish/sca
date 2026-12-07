@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-07-a-analysis",
+ "what": "Part A: rerank depth and paired tests from the saved score matrices (CPU, no model run)",
+ "script": "analyze_dumps.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "after": [
+  "2026-12-07-a-scalar-scores"
+ ],
+ "collect": true
+}

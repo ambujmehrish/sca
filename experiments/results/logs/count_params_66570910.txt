@@ -1,0 +1,37 @@
+SCALAR   : workdir_pretrain/fixed_t9_qweight_only/ckpt
+GRAM     : /leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt
+PMRL     : /leonardo_work/AIFAC_S07_041/pmrl_weights/model_ckpts/pmrl_base.pt
+BaryBind : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt
+scalar    trained    11,911,684 of 1,400,054,121  (0.851%)  workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+gram      trained 1,396,646,248 of 1,396,646,248  (100.000%)  <external>/GRAM_pretrained_TVAS/ckpt/model_step_459.pt
+pmrl      trained 1,396,646,248 of 1,396,646,248  (100.000%)  <external>/pmrl_weights/model_ckpts/pmrl_base.pt
+barybind  trained 1,398,711,660 of 1,398,711,660  (100.000%)  <external>/sca_runs/barybind_ckpt/barybindTVA.pt
+scalar: adapters 2,686,976
+   trained  vision_encoder adapters                1,802,240
+   trained  contra_head_vas                        1,507,840
+   trained  contra_head_va                         1,114,624
+   trained  contra_head_vs                         1,114,624
+   trained  hidden_trans_vision_multimodal         1,083,648
+   trained  contra_head_v                            720,896
+   trained  contra_head_d                            720,896
+   trained  itm_head                                 593,666
+   trained  hidden_trans_audio_multimodal            592,128
+   trained  hidden_trans_subtitle_multimodal         592,128
+   trained  multimodal_encoder adapters              589,824
+   trained  contra_head_t                            393,216
+   trained  contra_head_s                            393,216
+   trained  contra_head_a                            393,216
+   trained  audio_encoder adapters                   294,912
+   trained  vision_frame_embedding                     1,536
+   trained  audio_frame_embedding                        768
+   trained  vision_type_embeddings                       768
+   trained  audio_type_embeddings                        768
+   trained  subtitle_type_embeddings                     768
+   trained  contra_temp                                    1
+   trained  sca_tau                                        1
+   frozen   vision_encoder                     1,136,435,841
+   frozen   multimodal_encoder                   161,352,564
+   frozen   audio_encoder                         90,354,032
+   optimizer: {"file": "workdir_pretrain/fixed_t9_qweight_only/ckpt/optimizer_step_5369.pt", "tensors_registered": 339, "tensors_updated": 326, "updated": 6860802}
+written: experiments/results/valid/trained_params.json
+count_trained_params exit 0

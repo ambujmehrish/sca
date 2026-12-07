@@ -1,0 +1,70 @@
+{
+ "rows": {
+  "barybind": {
+   "all": 1398711660,
+   "checkpoint": "<external>/sca_runs/barybind_ckpt/barybindTVA.pt",
+   "recipe": "updates every parameter",
+   "tensors": 1315,
+   "trained": 1398711660
+  },
+  "gram": {
+   "all": 1396646248,
+   "checkpoint": "<external>/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+   "recipe": "updates every parameter",
+   "tensors": 1286,
+   "trained": 1396646248
+  },
+  "pmrl": {
+   "all": 1396646248,
+   "checkpoint": "<external>/pmrl_weights/model_ckpts/pmrl_base.pt",
+   "recipe": "updates every parameter",
+   "tensors": 1286,
+   "trained": 1396646248
+  },
+  "scalar": {
+   "adapters": 2686976,
+   "all": 1400054121,
+   "checkpoint": "workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt",
+   "frozen": 1388142437,
+   "frozen_groups": {
+    "audio_encoder": 90354032,
+    "multimodal_encoder": 161352564,
+    "vision_encoder": 1136435841
+   },
+   "optimizer": {
+    "file": "workdir_pretrain/fixed_t9_qweight_only/ckpt/optimizer_step_5369.pt",
+    "tensors_registered": 339,
+    "tensors_updated": 326,
+    "updated": 6860802
+   },
+   "recipe": "adapters on three frozen backbones + modules outside them",
+   "tensors": 1592,
+   "trained": 11911684,
+   "trained_groups": {
+    "audio_encoder adapters": 294912,
+    "audio_frame_embedding": 768,
+    "audio_type_embeddings": 768,
+    "contra_head_a": 393216,
+    "contra_head_d": 720896,
+    "contra_head_s": 393216,
+    "contra_head_t": 393216,
+    "contra_head_v": 720896,
+    "contra_head_va": 1114624,
+    "contra_head_vas": 1507840,
+    "contra_head_vs": 1114624,
+    "contra_temp": 1,
+    "hidden_trans_audio_multimodal": 592128,
+    "hidden_trans_subtitle_multimodal": 592128,
+    "hidden_trans_vision_multimodal": 1083648,
+    "itm_head": 593666,
+    "multimodal_encoder adapters": 589824,
+    "sca_tau": 1,
+    "subtitle_type_embeddings": 768,
+    "vision_encoder adapters": 1802240,
+    "vision_frame_embedding": 1536,
+    "vision_type_embeddings": 768
+   }
+  }
+ },
+ "rule": "trained = parameters the recipe's optimizer may update, counted as floating-point tensors of the evaluated checkpoint; integer tensors are not parameters and are not counted"
+}

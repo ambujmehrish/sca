@@ -152,56 +152,6 @@ try:
 except Exception as e:                                          # the annotation layout is not ours: report, do not guess
     print('caption comparison not done:', type(e).__name__, str(e)[:160])
 PY
-  echo; echo "== trained parameters of the fixed SCALAR model (final checkpoint, counted by the optimizer's own rule)"
-  python3 - workdir_pretrain/fixed_t9_qweight_only/ckpt <<'PY'
-import collections, os, re, sys
-import torch
-ckpt_dir = sys.argv[1]
-steps = sorted(int(m.group(1)) for m in (re.match(r'model_step_(\d+)\.pt$', n) for n in os.listdir(ckpt_dir)) if m) \
-    if os.path.isdir(ckpt_dir) else []
-if not steps:
-    print(ckpt_dir, 'has no model_step_N.pt'); sys.exit(0)
-path = os.path.join(ckpt_dir, 'model_step_%d.pt' % steps[-1])
-try:
-    sd = torch.load(path, map_location='cpu', mmap=True)      # shapes only are needed
-except TypeError:
-    sd = torch.load(path, map_location='cpu')
-sd = sd.get('model', sd)
-# utils/build_optimizer.py: with adapters on, a tensor trains unless its name contains one of the
-# three backbone names and is not an adapter tensor. Integer tensors are buffers, not parameters.
-BACKBONES = ('vision_encoder', 'audio_encoder', 'multimodal_encoder')
-train, frozen, skipped = collections.Counter(), collections.Counter(), 0
-for k, v in sd.items():
-    k = k[7:] if k.startswith('module.') else k
-    if not torch.is_tensor(v) or not v.is_floating_point():
-        skipped += 1; continue
-    in_backbone = next((b for b in BACKBONES if b in k), None)
-    if in_backbone and 'lora_' not in k:
-        frozen[in_backbone] += v.numel()
-    else:
-        train[(in_backbone + ' adapters') if in_backbone else k.split('.')[0]] += v.numel()
-n_train, n_frozen = sum(train.values()), sum(frozen.values())
-print('%s' % path)
-print('trained %d, frozen %d, all %d: trained share %.3f%%   (%d non-float tensors not counted; '
-      'floating-point buffers, if any, are counted with their group)'
-      % (n_train, n_frozen, n_train + n_frozen, 100.0 * n_train / (n_train + n_frozen), skipped))
-print('adapters only: %d' % sum(v for k, v in train.items() if k.endswith(' adapters')))
-for k, v in sorted(train.items(), key=lambda kv: -kv[1]):
-    print('  trained  %-34s %12d' % (k, v))
-for k, v in sorted(frozen.items(), key=lambda kv: -kv[1]):
-    print('  frozen   %-34s %12d' % (k, v))
-opt = os.path.join(ckpt_dir, 'optimizer_step_%d.pt' % steps[-1])
-if os.path.isfile(opt):
-    o = torch.load(opt, map_location='cpu')
-    o = o.get('optimizer', o)
-    st = o.get('state', {})
-    upd = sum(e['exp_avg'].numel() for e in st.values() if torch.is_tensor(e.get('exp_avg')))
-    reg = sum(len(g['params']) for g in o.get('param_groups', []))
-    print('optimizer file: %d tensors registered, %d received at least one update, holding %d parameters'
-          % (reg, len(st), upd))
-else:
-    print(opt, 'MISSING')
-PY
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

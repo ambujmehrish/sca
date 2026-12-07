@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-07-count-params",
+ "what": "read-only: parameters each Table 1 row trains, measured from the evaluated checkpoints (SCALAR, GRAM, PMRL, BaryBind)",
+ "script": "count_params.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "GRAM_RELEASED_CKPT": "/leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true
+}

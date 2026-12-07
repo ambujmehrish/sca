@@ -85,6 +85,16 @@ ABLATION = [
     ('no semantic loss', 'fixed/abl/g8_sem0_fs8_%s'),
     ('no uniformity loss', 'fixed/abl/g6_lambda0_fs8_%s'),
 ]
+# Missing-modality sweep (slurm_scripts/ablation_eval.sh, part "missing"): a share of the gallery
+# clips loses one modality, the same clips for every model. Third field: the model's Table 1
+# cells -- the 0% cell must reproduce them, or the whole row is refused.
+# Two evaluations of one checkpoint differ by up to 0.2 R@1 (15 repeated cells measured), so the
+# 0% cell counts as reproducing Table 1 within 0.3.
+CONTROL_TOL = 0.3
+MISSING_RATES = (('r00', '0%'), ('r25', '25%'), ('r50', '50%'), ('r75', '75%'), ('r90', '90%'))
+MISSING = [('SCALAR', 'fixed/missing/t9_qweight_only_%s_%s', 'fixed/sca_fs8_%s'),
+           ('GRAM', 'fixed/missing/gram_%s_%s', 'rerank_swap/own_gram_%s'),
+           ('SCALAR, no masked training views', 'fixed/missing/g11_train_nomask_%s_%s', None)]
 ABLATION_PENDING = 'Ablation arms without numbers: not trained and evaluated yet.'
 PARAMS_JSON = os.path.join(REPO, 'experiments/results/valid/trained_params.json')
 NOT_TRAINED = 'VAST is the checkpoint every method starts from; no recipe in this table trains it.'
@@ -138,6 +148,26 @@ def ablation(root):
             cells.append((c.get('stage1'), c.get('itm')))
         out.append((name, cells))
     return out
+
+
+def missing_row(root, pat, ref, bench, reasons, name):
+    """[(first stage, final) per rate] for one model on one benchmark; None while the row is not
+    complete, and None with the reason recorded when its 0% cell does not reproduce Table 1."""
+    cells = []
+    for rate, _ in MISSING_RATES:
+        path = os.path.join(root, pat % (bench, rate))
+        c = sp.cell(path) if os.path.isdir(path) else {}
+        cells.append((c.get('stage1'), c.get('itm')))
+    if any(a is None or b is None for a, b in cells):
+        return None
+    if ref is not None:
+        r = sp.cell(os.path.join(root, ref % bench))
+        if abs(cells[0][1] - r.get('itm', -1)) > CONTROL_TOL or abs(cells[0][0] - r.get('stage1', -1)) > CONTROL_TOL:
+            reasons.setdefault('Missing-modality sweep, %s on %s: the 0%% cell reads %.1f / %.1f but Table 1\'s cell '
+                               'reads %s / %s, so the sweep is not reported.'
+                               % (name, LABEL[bench], cells[0][0], cells[0][1], r.get('stage1'), r.get('itm')), None)
+            return None
+    return cells
 
 
 def value(root, method, bench, rel, reasons):
@@ -293,6 +323,22 @@ def main():
         reasons.setdefault(ABLATION_PENDING, None)
     for name, pat in ABLATION[1:]:
         sources.append(('Ablation', name, pat % '<benchmark>'))
+    lines += ['## Missing modality at test time: a share of the gallery clips loses one modality', '']
+    body, pending = [], False
+    for name, pat, ref in MISSING:
+        for b in TABLE1_BENCHES:
+            cells = missing_row(root, pat, ref, b, reasons, name)
+            pending = pending or cells is None
+            body.append([name, LABEL[b]] + (['--'] * len(MISSING_RATES) if cells is None
+                                            else ['%.1f / %.1f' % c for c in cells]))
+        sources.append(('Missing modality', name, pat % ('<benchmark>', '<rate>')))
+    lines += md_table(['', ''] + [lab for _, lab in MISSING_RATES], body) + ['']
+    lines += ['First stage / final R@1, 8 test frames. The same clips are masked for every model, and a',
+              'higher rate masks a superset of a lower one. The 0% column must reproduce Table 1 within',
+              '%.1f (two evaluations of one checkpoint differ by up to 0.2).' % CONTROL_TOL, '']
+    if pending:
+        reasons.setdefault('Missing-modality rows without numbers: the sweep has not finished for them '
+                           '(the no-masked-views arm also has to be trained first).', None)
     for title, benches, rows in TABLES:
         lines += ['## ' + title, '']
         body = []

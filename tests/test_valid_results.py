@@ -86,3 +86,32 @@ def test_table1_marks_best_and_second_and_leaves_missing_cells_unmarked(tmp_path
     assert 'SCALAR & -- & \\textbf{54.9} & -- & -- & --' in tex
     assert 'PMRL & -- & \\underline{54.3}' in tex and 'GRAM & -- & 52.5' in tex
     assert '99.0' not in tex and 'AudioCaps' not in tex
+
+
+def _cell2(root, rel, s1, itm):
+    d = os.path.join(root, rel, 'log')
+    os.makedirs(d)
+    open(os.path.join(d, 'log.txt'), 'w').write(
+        "==== evaluation--ret%tvas--x_ret_ret_area_forward========\n{'volume_T2D_r1': " + str(s1) + "}\n"
+        "==== evaluation--ret%tvas--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': " + str(itm) + "}\n")
+
+
+def test_missing_sweep_is_reported_only_when_complete_and_its_control_matches_table1(tmp_path):
+    root = str(tmp_path)
+    pat, ref = 'fixed/missing/t9_qweight_only_%s_%s', 'fixed/sca_fs8_%s'
+    _cell2(root, ref % 'msrvtt', 44.4, 54.9)
+    for rate, s1, itm in (('r00', 44.5, 54.7), ('r25', 43.0, 54.0), ('r50', 41.0, 53.0), ('r75', 39.0, 52.0)):   # 0%: within repeat spread
+        _cell2(root, pat % ('msrvtt', rate), s1, itm)
+    reasons = {}
+    assert bv.missing_row(root, pat, ref, 'msrvtt', reasons, 'SCALAR') is None        # r90 not there yet
+    _cell2(root, pat % ('msrvtt', 'r90'), 37.0, 51.0)
+    row = bv.missing_row(root, pat, ref, 'msrvtt', reasons, 'SCALAR')
+    assert row[0] == (44.5, 54.7) and row[-1] == (37.0, 51.0) and not reasons
+    # a control that does not reproduce Table 1 refuses the whole row
+    _cell2(root, ref % 'didemo', 34.7, 50.0)
+    for rate in ('r00', 'r25', 'r50', 'r75', 'r90'):
+        _cell2(root, pat % ('didemo', rate), 30.0, 48.0)
+    assert bv.missing_row(root, pat, ref, 'didemo', reasons, 'SCALAR') is None
+    assert any('DiDeMo' in r and 'not reported' in r for r in reasons)
+    for _, p, _ in bv.MISSING:
+        assert p.startswith('fixed/missing/')

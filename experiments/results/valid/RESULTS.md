@@ -62,6 +62,27 @@ against its fused video-audio-subtitle feature). Table 1 is the final result.
 
 First stage / final R@1, 8 test frames, final checkpoint, one training run per row.
 
+## Missing modality at test time: a share of the gallery clips loses one modality
+
+|  |  | 0% | 25% | 50% | 75% | 90% |
+|---|---|---|---|---|---|---|
+| SCALAR | MSR-VTT | -- | -- | -- | -- | -- |
+| SCALAR | DiDeMo | -- | -- | -- | -- | -- |
+| SCALAR | ActivityNet | -- | -- | -- | -- | -- |
+| SCALAR | VATEX | -- | -- | -- | -- | -- |
+| GRAM | MSR-VTT | -- | -- | -- | -- | -- |
+| GRAM | DiDeMo | -- | -- | -- | -- | -- |
+| GRAM | ActivityNet | -- | -- | -- | -- | -- |
+| GRAM | VATEX | -- | -- | -- | -- | -- |
+| SCALAR, no masked training views | MSR-VTT | -- | -- | -- | -- | -- |
+| SCALAR, no masked training views | DiDeMo | -- | -- | -- | -- | -- |
+| SCALAR, no masked training views | ActivityNet | -- | -- | -- | -- | -- |
+| SCALAR, no masked training views | VATEX | -- | -- | -- | -- | -- |
+
+First stage / final R@1, 8 test frames. The same clips are masked for every model, and a
+higher rate masks a superset of a lower one. The 0% column must reproduce Table 1 within
+0.3 (two evaluations of one checkpoint differ by up to 0.2).
+
 ## 8 test frames
 
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
@@ -96,6 +117,7 @@ First stage / final R@1, 8 test frames, final checkpoint, one training run per r
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
 - Ablation arms without numbers: not trained and evaluated yet.
+- Missing-modality rows without numbers: the sweep has not finished for them (the no-masked-views arm also has to be trained first).
 - AudioCaps: 621 of 704 test videos report more frames in their header than they hold, so the loader mis-samples 1-3 of 8 frames for every method (harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 
@@ -115,6 +137,9 @@ Paths are under `workdir/` on the cluster (collected into `experiments/results/c
 | Ablation | no mask-agreement loss | `fixed/abl/g10_mask0_fs8_<benchmark>` |
 | Ablation | no semantic loss | `fixed/abl/g8_sem0_fs8_<benchmark>` |
 | Ablation | no uniformity loss | `fixed/abl/g6_lambda0_fs8_<benchmark>` |
+| Missing modality | SCALAR | `fixed/missing/t9_qweight_only_<benchmark>_<rate>` |
+| Missing modality | GRAM | `fixed/missing/gram_<benchmark>_<rate>` |
+| Missing modality | SCALAR, no masked training views | `fixed/missing/g11_train_nomask_<benchmark>_<rate>` |
 | 8 test frames | GRAM | `rerank_swap/own_gram_<benchmark>` |
 | 8 test frames | PMRL | `pmrl_eval/<benchmark>` |
 | 8 test frames | BaryBind (T-VA) | `parity/barybind_fs8_<benchmark>` |

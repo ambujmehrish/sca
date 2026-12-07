@@ -132,3 +132,27 @@
 12/07/2026 16:41:13 - INFO - __main__ -   evaluate on ret%tva--didemo_ret task
 12/07/2026 16:41:13 - INFO - __main__ -   start running ret%tva validation...
 12/07/2026 16:43:35 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_gramian_value========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'value': 0.48141011595726013}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_area_forward========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'volume_T2D_r1': 24.3, 'volume_T2D_recall': '24.3/41.3/46.8', 'volume_T2D_ravg': 37.5}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_area_backard========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'forward_r1': 13.9, 'forward_recall': '13.9/29.1/37.3', 'forward_ravg': 26.8}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_ret_itm_area========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'volume_ITM_T2D_r1': 32.9, 'volume_ITM_T2D_recall': '32.9/46.6/51.5', 'volume_ITM_T2D_ravg': 43.7, 'volume_ITM_D2T_r1': 28.9, 'volume_ITM_D2T_recall': '28.9/43.6/47.3', 'volume_ITM_D2T_ravg': 39.9}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_TV========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'forward_r1': 24.9, 'forward_recall': '24.9/40.5/46.3', 'forward_ravg': 37.2}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_VT========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'forward_r1': 12.2, 'forward_recall': '12.2/24.9/30.8', 'forward_ravg': 22.6}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_TA========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'forward_r1': 3.4, 'forward_recall': '3.4/8.4/12.8', 'forward_ravg': 8.2}
+12/07/2026 16:47:11 - INFO - __main__ -   ==== evaluation--ret%tva--didemo_ret_cosine_AT========
+
+12/07/2026 16:47:11 - INFO - __main__ -   {'forward_r1': 3.5, 'forward_recall': '3.5/8.3/12.7', 'forward_ravg': 8.1}

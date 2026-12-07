@@ -120,3 +120,14 @@
 12/07/2026 16:46:20 - INFO - __main__ -   data_cfg_activitynet_ret_val_task : ret%tva
 12/07/2026 16:46:20 - INFO - __main__ -   data_cfg_activitynet_ret_val_n_workers : 8
 12/07/2026 16:46:20 - INFO - __main__ -   data_cfg_activitynet_ret_val_batch_size : 64
+12/07/2026 16:46:41 - INFO - __main__ -   [LoRA] vision_encoder: r=8, wrapped 40 layers
+12/07/2026 16:46:41 - INFO - __main__ -   [LoRA] audio_encoder: r=8, wrapped 24 layers
+12/07/2026 16:46:41 - INFO - __main__ -   [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+12/07/2026 16:46:45 - INFO - __main__ -   Unexpected keys []
+12/07/2026 16:46:45 - INFO - __main__ -   missing_keys  []
+12/07/2026 16:46:47 - INFO - __main__ -   activitynet_ret Using clip mean and std.
+12/07/2026 16:46:47 - INFO - __main__ -   activitynet_ret transforms none
+12/07/2026 16:46:47 - INFO - __main__ -   [DATA-FILTER] activitynet_ret: annotation 4916 -> kept 4916 (dropped 0 clips missing the ANCHOR modality only). Secondary-modality gaps are kept: zero-filled and masked per-clip (no modality filter).
+12/07/2026 16:46:47 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4916
+12/07/2026 16:46:48 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
+12/07/2026 16:46:48 - INFO - __main__ -   start running ret%tva validation...

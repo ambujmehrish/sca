@@ -238,7 +238,8 @@ def test_activitynet_subsets_builder(tmp_path, monkeypatch):
 
 
 def test_summary_reads_the_authors_itm_dialect(tmp_path):
-    """PMRL-style logs: ret_itm_tvas with 'video' = text->video; 'txt' (video->text) is ignored."""
+    """PMRL-style logs: ret_itm_tvas with 'video' = text->video; 'txt' (video->text) is ignored.
+    ret_itc_tvas is the ranking their code takes the rerank candidates from: the first stage."""
     import summarize_parity as sp
     d = tmp_path / 'pm' / 'log'
     d.mkdir(parents=True)
@@ -247,4 +248,4 @@ def test_summary_reads_the_authors_itm_dialect(tmp_path):
         "{'video_r1': 31.5, 'video_recall': '31.5/56.6/66.5'}\n"
         "==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_ret_itm_tvas========\n"
         "{'video_r1': 54.3, 'video_recall': '54.3/73.0/79.5', 'txt_r1': 52.9, 'txt_recall': '52.9/73.2/79.4'}\n")
-    assert sp.cell(str(tmp_path / 'pm')) == {'itm': 54.3}
+    assert sp.cell(str(tmp_path / 'pm')) == {'stage1': 31.5, 'itm': 54.3}

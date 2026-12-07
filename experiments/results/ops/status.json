@@ -139,14 +139,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:00:04",
-    "end": "2026-12-06T18:52:56",
-    "exit": "1:0",
-    "jobid": "66086583",
-    "name": "fact-wavedec",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "04:03:18",
     "end": "2026-12-07T15:28:18",
     "exit": "0:0",
@@ -298,7 +290,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-07T17:56:38",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    }
@@ -2510,5 +2502,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T17:56:32"
+ "updated": "2026-12-07T18:57:56"
 }

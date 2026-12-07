@@ -1,0 +1,484 @@
+{
+ "depth": {
+  "gram": {
+   "activitynet": {
+    "10": {
+     "candidates": 72.4,
+     "r1": 52.22
+    },
+    "20": {
+     "candidates": 83.81,
+     "r1": 54.76
+    },
+    "5": {
+     "candidates": 59.6,
+     "r1": 47.52
+    },
+    "50": {
+     "candidates": 93.43,
+     "r1": 56.33
+    }
+   },
+   "didemo": {
+    "10": {
+     "candidates": 63.71,
+     "r1": 47.16
+    },
+    "20": {
+     "candidates": 72.68,
+     "r1": 48.95
+    },
+    "5": {
+     "candidates": 54.24,
+     "r1": 42.37
+    },
+    "50": {
+     "candidates": 80.66,
+     "r1": 50.95
+    }
+   },
+   "msrvtt": {
+    "10": {
+     "candidates": 74.4,
+     "r1": 50.0
+    },
+    "20": {
+     "candidates": 82.6,
+     "r1": 51.4
+    },
+    "5": {
+     "candidates": 65.3,
+     "r1": 48.7
+    },
+    "50": {
+     "candidates": 90.2,
+     "r1": 52.5
+    }
+   },
+   "vatex": {
+    "10": {
+     "candidates": 96.98,
+     "r1": 88.4
+    },
+    "20": {
+     "candidates": 98.14,
+     "r1": 89.1
+    },
+    "5": {
+     "candidates": 94.9,
+     "r1": 87.7
+    },
+    "50": {
+     "candidates": 100.0,
+     "r1": 90.02
+    }
+   }
+  },
+  "scalar": {
+   "activitynet": {
+    "10": {
+     "candidates": 75.31,
+     "r1": 52.44
+    },
+    "20": {
+     "candidates": 86.13,
+     "r1": 54.54
+    },
+    "5": {
+     "candidates": 63.65,
+     "r1": 49.82
+    },
+    "50": {
+     "candidates": 94.51,
+     "r1": 55.9
+    }
+   },
+   "didemo": {
+    "10": {
+     "candidates": 69.49,
+     "r1": 48.45
+    },
+    "20": {
+     "candidates": 76.97,
+     "r1": 49.45
+    },
+    "5": {
+     "candidates": 59.92,
+     "r1": 45.86
+    },
+    "50": {
+     "candidates": 83.95,
+     "r1": 50.05
+    }
+   },
+   "msrvtt": {
+    "10": {
+     "candidates": 79.8,
+     "r1": 54.1
+    },
+    "20": {
+     "candidates": 87.2,
+     "r1": 54.1
+    },
+    "5": {
+     "candidates": 71.8,
+     "r1": 53.5
+    },
+    "50": {
+     "candidates": 92.7,
+     "r1": 54.9
+    }
+   },
+   "vatex": {
+    "10": {
+     "candidates": 99.07,
+     "r1": 89.79
+    },
+    "20": {
+     "candidates": 99.77,
+     "r1": 90.26
+    },
+    "5": {
+     "candidates": 97.22,
+     "r1": 89.56
+    },
+    "50": {
+     "candidates": 99.77,
+     "r1": 90.26
+    }
+   }
+  },
+  "vast": {
+   "activitynet": {
+    "10": {
+     "candidates": 23.88,
+     "r1": 18.29
+    },
+    "20": {
+     "candidates": 33.73,
+     "r1": 23.58
+    },
+    "5": {
+     "candidates": 17.96,
+     "r1": 15.26
+    },
+    "50": {
+     "candidates": 45.83,
+     "r1": 29.23
+    }
+   },
+   "didemo": {
+    "10": {
+     "candidates": 34.0,
+     "r1": 27.02
+    },
+    "20": {
+     "candidates": 42.27,
+     "r1": 31.8
+    },
+    "5": {
+     "candidates": 26.82,
+     "r1": 22.83
+    },
+    "50": {
+     "candidates": 60.92,
+     "r1": 39.48
+    }
+   },
+   "msrvtt": {
+    "10": {
+     "candidates": 49.6,
+     "r1": 37.1
+    },
+    "20": {
+     "candidates": 61.3,
+     "r1": 43.6
+    },
+    "5": {
+     "candidates": 42.2,
+     "r1": 34.4
+    },
+    "50": {
+     "candidates": 75.3,
+     "r1": 48.0
+    }
+   },
+   "vatex": {
+    "10": {
+     "candidates": 83.99,
+     "r1": 80.51
+    },
+    "20": {
+     "candidates": 90.95,
+     "r1": 86.31
+    },
+    "5": {
+     "candidates": 78.65,
+     "r1": 75.64
+    },
+    "50": {
+     "candidates": 96.29,
+     "r1": 88.63
+    }
+   }
+  }
+ },
+ "depths": [
+  5,
+  10,
+  20,
+  50
+ ],
+ "missing": {
+  "G10_mask0/activitynet": "expected one rerank_*.pt in fixed/abl/g10_mask0_fs8_activitynet/dumps, found 0",
+  "G10_mask0/didemo": "expected one rerank_*.pt in fixed/abl/g10_mask0_fs8_didemo/dumps, found 0",
+  "G10_mask0/msrvtt": "expected one rerank_*.pt in fixed/abl/g10_mask0_fs8_msrvtt/dumps, found 0",
+  "G10_mask0/vatex": "expected one rerank_*.pt in fixed/abl/g10_mask0_fs8_vatex/dumps, found 0",
+  "G11_train_nomask/activitynet": "expected one rerank_*.pt in fixed/abl/g11_train_nomask_fs8_activitynet/dumps, found 0",
+  "G11_train_nomask/didemo": "expected one rerank_*.pt in fixed/abl/g11_train_nomask_fs8_didemo/dumps, found 0",
+  "G11_train_nomask/msrvtt": "expected one rerank_*.pt in fixed/abl/g11_train_nomask_fs8_msrvtt/dumps, found 0",
+  "G11_train_nomask/vatex": "expected one rerank_*.pt in fixed/abl/g11_train_nomask_fs8_vatex/dumps, found 0",
+  "G6_lambda0/activitynet": "expected one rerank_*.pt in fixed/abl/g6_lambda0_fs8_activitynet/dumps, found 0",
+  "G6_lambda0/didemo": "expected one rerank_*.pt in fixed/abl/g6_lambda0_fs8_didemo/dumps, found 0",
+  "G6_lambda0/msrvtt": "expected one rerank_*.pt in fixed/abl/g6_lambda0_fs8_msrvtt/dumps, found 0",
+  "G6_lambda0/vatex": "expected one rerank_*.pt in fixed/abl/g6_lambda0_fs8_vatex/dumps, found 0",
+  "G8_sem0/activitynet": "expected one rerank_*.pt in fixed/abl/g8_sem0_fs8_activitynet/dumps, found 0",
+  "G8_sem0/didemo": "expected one rerank_*.pt in fixed/abl/g8_sem0_fs8_didemo/dumps, found 0",
+  "G8_sem0/msrvtt": "expected one rerank_*.pt in fixed/abl/g8_sem0_fs8_msrvtt/dumps, found 0",
+  "G8_sem0/vatex": "expected one rerank_*.pt in fixed/abl/g8_sem0_fs8_vatex/dumps, found 0",
+  "H1_no_qweight/activitynet": "expected one rerank_*.pt in fixed/abl/h1_no_qweight_fs8_activitynet/dumps, found 0",
+  "H1_no_qweight/didemo": "expected one rerank_*.pt in fixed/abl/h1_no_qweight_fs8_didemo/dumps, found 0",
+  "H1_no_qweight/msrvtt": "expected one rerank_*.pt in fixed/abl/h1_no_qweight_fs8_msrvtt/dumps, found 0",
+  "H1_no_qweight/vatex": "expected one rerank_*.pt in fixed/abl/h1_no_qweight_fs8_vatex/dumps, found 0"
+ },
+ "paired": {
+  "scalar vs gram": {
+   "activitynet": {
+    "final": {
+     "a": 55.9,
+     "a_only": 311,
+     "b": 56.33,
+     "b_only": 332,
+     "ci95": [
+      -1.44,
+      0.59
+     ],
+     "diff": -0.43,
+     "p_sign": 0.4302966346952466,
+     "queries": 4916
+    },
+    "first_stage": {
+     "a": 34.68,
+     "a_only": 603,
+     "b": 31.04,
+     "b_only": 424,
+     "ci95": [
+      2.38,
+      4.92
+     ],
+     "diff": 3.64,
+     "p_sign": 2.5772187157999823e-08,
+     "queries": 4916
+    }
+   },
+   "didemo": {
+    "final": {
+     "a": 50.05,
+     "a_only": 50,
+     "b": 50.95,
+     "b_only": 59,
+     "ci95": [
+      -2.89,
+      1.1
+     ],
+     "diff": -0.9,
+     "p_sign": 0.4436695012023485,
+     "queries": 1003
+    },
+    "first_stage": {
+     "a": 34.6,
+     "a_only": 122,
+     "b": 28.22,
+     "b_only": 58,
+     "ci95": [
+      3.79,
+      8.97
+     ],
+     "diff": 6.38,
+     "p_sign": 2.098844327794008e-06,
+     "queries": 1003
+    }
+   },
+   "msrvtt": {
+    "final": {
+     "a": 54.9,
+     "a_only": 57,
+     "b": 52.5,
+     "b_only": 33,
+     "ci95": [
+      0.6,
+      4.3
+     ],
+     "diff": 2.4,
+     "p_sign": 0.014866752945626244,
+     "queries": 1000
+    },
+    "first_stage": {
+     "a": 44.4,
+     "a_only": 108,
+     "b": 38.7,
+     "b_only": 51,
+     "ci95": [
+      3.2,
+      8.2
+     ],
+     "diff": 5.7,
+     "p_sign": 7.231600975860771e-06,
+     "queries": 1000
+    }
+   },
+   "vatex": {
+    "final": {
+     "a": 90.26,
+     "a_only": 12,
+     "b": 90.02,
+     "b_only": 11,
+     "ci95": [
+      -1.86,
+      2.55
+     ],
+     "diff": 0.23,
+     "p_sign": 1.0,
+     "queries": 431
+    },
+    "first_stage": {
+     "a": 82.6,
+     "a_only": 47,
+     "b": 75.64,
+     "b_only": 17,
+     "ci95": [
+      3.48,
+      10.67
+     ],
+     "diff": 6.96,
+     "p_sign": 0.0002268823828832806,
+     "queries": 431
+    }
+   }
+  },
+  "scalar vs vast": {
+   "activitynet": {
+    "final": {
+     "a": 55.9,
+     "a_only": 1485,
+     "b": 29.23,
+     "b_only": 174,
+     "ci95": [
+      25.22,
+      28.11
+     ],
+     "diff": 26.67,
+     "p_sign": 2.0257677652986467e-259,
+     "queries": 4916
+    },
+    "first_stage": {
+     "a": 34.68,
+     "a_only": 1375,
+     "b": 8.18,
+     "b_only": 72,
+     "ci95": [
+      25.14,
+      27.83
+     ],
+     "diff": 26.51,
+     "p_sign": 5.25515329844e-313,
+     "queries": 4916
+    }
+   },
+   "didemo": {
+    "final": {
+     "a": 50.05,
+     "a_only": 149,
+     "b": 39.48,
+     "b_only": 43,
+     "ci95": [
+      7.98,
+      13.26
+     ],
+     "diff": 10.57,
+     "p_sign": 6.858813482497591e-15,
+     "queries": 1003
+    },
+    "first_stage": {
+     "a": 34.6,
+     "a_only": 233,
+     "b": 12.96,
+     "b_only": 16,
+     "ci95": [
+      18.84,
+      24.43
+     ],
+     "diff": 21.64,
+     "p_sign": 1.513403953145311e-50,
+     "queries": 1003
+    }
+   },
+   "msrvtt": {
+    "final": {
+     "a": 54.9,
+     "a_only": 112,
+     "b": 48.0,
+     "b_only": 43,
+     "ci95": [
+      4.5,
+      9.3
+     ],
+     "diff": 6.9,
+     "p_sign": 2.8064874546953556e-08,
+     "queries": 1000
+    },
+    "first_stage": {
+     "a": 44.4,
+     "a_only": 239,
+     "b": 23.1,
+     "b_only": 26,
+     "ci95": [
+      18.4,
+      24.2
+     ],
+     "diff": 21.3,
+     "p_sign": 2.66564145818693e-44,
+     "queries": 1000
+    }
+   },
+   "vatex": {
+    "final": {
+     "a": 90.26,
+     "a_only": 19,
+     "b": 88.63,
+     "b_only": 12,
+     "ci95": [
+      -0.93,
+      4.18
+     ],
+     "diff": 1.62,
+     "p_sign": 0.28104151505976915,
+     "queries": 431
+    },
+    "first_stage": {
+     "a": 82.6,
+     "a_only": 141,
+     "b": 51.04,
+     "b_only": 5,
+     "ci95": [
+      26.91,
+      36.19
+     ],
+     "diff": 31.55,
+     "p_sign": 1.1984718251370814e-35,
+     "queries": 431
+    }
+   }
+  }
+ }
+}

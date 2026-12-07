@@ -7,7 +7,7 @@ workdir_pretrain/t9_qweight_only -> /leonardo_scratch/large/userexternal/amehris
 == workdir_pretrain/t9_qweight_only (top two levels)
 total 20
 drwxr-xr-x. 4 amehrish interactive 4096 Nov 26 15:52 .
-drwxr-xr-x. 7 amehrish interactive 4096 Dec  5 01:07 ..
+drwxr-xr-x. 9 amehrish interactive 4096 Dec  5 09:02 ..
 -rw-r--r--. 1 amehrish interactive    9 Nov 26 15:52 .owner
 drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 19:15 ckpt
 drwxr-xr-x. 2 amehrish interactive 4096 Nov 26 15:52 log
@@ -24,6 +24,8 @@ drwxr-xr-x. 4 amehrish interactive       4096 Nov 26 15:52 ..
 -rw-r--r--. 1 amehrish interactive   38182618 Nov 26 19:15 optimizer_step_5330.pt
 
 == training arms that still have log/hps.json
+workdir_pretrain/fixed_p2_mined_rerank/log/hps.json
+workdir_pretrain/fixed_p2_smoke/log/hps.json
 workdir_pretrain/fixed_smoke_t9_qweight_only/log/hps.json
 workdir_pretrain/fixed_t9_qweight_only/log/hps.json
 workdir_pretrain/s1_t9_seed51/log/hps.json
@@ -311,6 +313,7 @@ workdir_pretrain/fixed_smoke_t9_qweight_only/log/log.txt: 12/03/2026 17:41:02 - 
 == training media on disk now (files per directory)
 /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips 137656 files, newest: 2026-11-30 01:24:18
 /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav 137636 files, newest: 2026-11-30 01:24:18
+/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav 137636 files, newest: 2026-11-30 01:24:18
 files changed in the last 20 days: clips 137657, audios_wav 137637
 
 == the dataset's filter rule (data/IndexAnno.py around DATA-FILTER)
@@ -377,4 +380,41 @@ workdir_pretrain/fixed_t9_qweight_only/log/log.txt: 0 lines, 0 distinct
    written on: 2026-11-24 x1496, 2026-11-30 x4
 /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav: 137636 entries; sample 1500: symbolic links 0, smaller than 2 kB 0, median 395 kB, smallest 175768 B
    written on: 2026-11-24 x1491, 2026-11-30 x9
+
+== mined neighbours of the reranker fix: how many come from the clip's own source video
+137628 clips from 128941 source videos; clips per video: median 1, mean 1.1, max 9; videos with one clip: 121057
+neighbour from the same source video: nearest 0.2%, top-5 0.2%, top-10 0.1%, top-50 0.0%
+clips with at least one same-video clip among their 50 neighbours: 2.2%; among their 5 nearest: 0.8%
+caption word overlap (Jaccard, 5,000 sampled clips): with the nearest mined neighbour 0.16, with a random clip 0.12; identical caption word set with the nearest neighbour: 0.0%
+
+== trained parameters of the fixed SCALAR model (final checkpoint, counted by the optimizer's own rule)
+workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+trained 11911684, frozen 1388142437, all 1400054121: trained share 0.851%   (3 non-float tensors not counted; floating-point buffers, if any, are counted with their group)
+adapters only: 2686976
+  trained  vision_encoder adapters                 1802240
+  trained  contra_head_vas                         1507840
+  trained  contra_head_va                          1114624
+  trained  contra_head_vs                          1114624
+  trained  hidden_trans_vision_multimodal          1083648
+  trained  contra_head_v                            720896
+  trained  contra_head_d                            720896
+  trained  itm_head                                 593666
+  trained  hidden_trans_audio_multimodal            592128
+  trained  hidden_trans_subtitle_multimodal         592128
+  trained  multimodal_encoder adapters              589824
+  trained  contra_head_t                            393216
+  trained  contra_head_s                            393216
+  trained  contra_head_a                            393216
+  trained  audio_encoder adapters                   294912
+  trained  vision_frame_embedding                     1536
+  trained  audio_frame_embedding                       768
+  trained  vision_type_embeddings                      768
+  trained  audio_type_embeddings                       768
+  trained  subtitle_type_embeddings                    768
+  trained  contra_temp                                   1
+  trained  sca_tau                                       1
+  frozen   vision_encoder                       1136435841
+  frozen   multimodal_encoder                    161352564
+  frozen   audio_encoder                          90354032
+optimizer file: 339 tensors registered, 326 received at least one update, holding 6860802 parameters
 (end)

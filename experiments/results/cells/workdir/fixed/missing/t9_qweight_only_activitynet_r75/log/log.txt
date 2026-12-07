@@ -132,3 +132,27 @@
 12/07/2026 16:50:17 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
 12/07/2026 16:50:17 - INFO - __main__ -   start running ret%tva validation...
 12/07/2026 16:56:21 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_gramian_value========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'value': 0.3839975595474243}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_forward========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'volume_T2D_r1': 24.9, 'volume_T2D_recall': '24.9/44.8/52.0', 'volume_T2D_ravg': 40.6}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_backard========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'forward_r1': 15.6, 'forward_recall': '15.6/31.3/40.4', 'forward_ravg': 29.1}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_itm_area========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'volume_ITM_T2D_r1': 34.0, 'volume_ITM_T2D_recall': '34.0/50.8/56.3', 'volume_ITM_T2D_ravg': 47.1, 'volume_ITM_D2T_r1': 28.7, 'volume_ITM_D2T_recall': '28.7/45.0/51.2', 'volume_ITM_D2T_ravg': 41.6}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TV========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'forward_r1': 25.5, 'forward_recall': '25.5/45.1/52.0', 'forward_ravg': 40.9}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_VT========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'forward_r1': 14.6, 'forward_recall': '14.6/28.7/36.4', 'forward_ravg': 26.6}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TA========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'forward_r1': 1.7, 'forward_recall': '1.7/5.1/7.6', 'forward_ravg': 4.8}
+12/07/2026 17:13:56 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_AT========
+
+12/07/2026 17:13:56 - INFO - __main__ -   {'forward_r1': 1.6, 'forward_recall': '1.6/4.5/7.2', 'forward_ravg': 4.5}

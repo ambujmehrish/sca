@@ -35,6 +35,33 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
   row (reasons below). The reranker fix lowered R@1 on every benchmark and is not part of
   the method; its row is kept in the next table as a record.
 
+## First stage: R@1 before reranking, 8 test frames
+
+|  | MSR-VTT | DiDeMo | ActivityNet | VATEX |
+|---|---|---|---|---|
+| VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 |
+| GRAM | 38.7 | 28.2 | 31.0 | 75.6 |
+| PMRL | 31.5 | 28.8 | 30.0 | 53.6 |
+| BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 |
+| SCALAR | 44.4 | 34.7 | 34.7 | 82.6 |
+
+The ranking each method hands to its reranker, read from the same evaluation logs as
+Table 1. PMRL's row is the ranking its own code takes the rerank candidates from (text
+against its fused video-audio-subtitle feature). Table 1 is the final result.
+
+## Ablation: the reported configuration with one setting changed
+
+|  | MSR-VTT | DiDeMo | ActivityNet | VATEX |
+|---|---|---|---|---|
+| SCALAR (reported) | 44.4 / 54.9 | 34.7 / 50.0 | 34.7 / 55.9 | 82.6 / 90.3 |
+| uniform centroid (no query weighting) | -- | -- | -- | -- |
+| no masked training views | -- | -- | -- | -- |
+| no mask-agreement loss | -- | -- | -- | -- |
+| no semantic loss | -- | -- | -- | -- |
+| no uniformity loss | -- | -- | -- | -- |
+
+First stage / final R@1, 8 test frames, final checkpoint, one training run per row.
+
 ## 8 test frames
 
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
@@ -68,6 +95,7 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
+- Ablation arms without numbers: not trained and evaluated yet.
 - AudioCaps: 621 of 704 test videos report more frames in their header than they hold, so the loader mis-samples 1-3 of 8 frames for every method (harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 
@@ -82,6 +110,11 @@ Paths are under `workdir/` on the cluster (collected into `experiments/results/c
 | Table 1 | PMRL | `pmrl_eval/<benchmark>` |
 | Table 1 | BaryBind (T-VA) | `parity/barybind_fs8_<benchmark>` |
 | Table 1 | SCALAR | `fixed/sca_fs8_<benchmark>` |
+| Ablation | uniform centroid (no query weighting) | `fixed/abl/h1_no_qweight_fs8_<benchmark>` |
+| Ablation | no masked training views | `fixed/abl/g11_train_nomask_fs8_<benchmark>` |
+| Ablation | no mask-agreement loss | `fixed/abl/g10_mask0_fs8_<benchmark>` |
+| Ablation | no semantic loss | `fixed/abl/g8_sem0_fs8_<benchmark>` |
+| Ablation | no uniformity loss | `fixed/abl/g6_lambda0_fs8_<benchmark>` |
 | 8 test frames | GRAM | `rerank_swap/own_gram_<benchmark>` |
 | 8 test frames | PMRL | `pmrl_eval/<benchmark>` |
 | 8 test frames | BaryBind (T-VA) | `parity/barybind_fs8_<benchmark>` |

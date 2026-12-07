@@ -73,6 +73,19 @@ TABLE1 = [
     ('BaryBind (T-VA)', 'parity/barybind_fs8_%s', 'barybind'),
     ('SCALAR', 'fixed/sca_fs8_%s', 'scalar'),
 ]
+# The ablation arms: the reported configuration with exactly one setting changed, trained with
+# the fixed code by slurm_scripts/retrain_fixed.sh and evaluated by slurm_scripts/ablation_eval.sh
+# into workdir/fixed/abl/<arm>_fs8_<benchmark>. The first row re-reads the reported model's own
+# Table 1 cells, so the reference of the ablation cannot differ from Table 1.
+ABLATION = [
+    ('SCALAR (reported)', 'fixed/sca_fs8_%s'),
+    ('uniform centroid (no query weighting)', 'fixed/abl/h1_no_qweight_fs8_%s'),
+    ('no masked training views', 'fixed/abl/g11_train_nomask_fs8_%s'),
+    ('no mask-agreement loss', 'fixed/abl/g10_mask0_fs8_%s'),
+    ('no semantic loss', 'fixed/abl/g8_sem0_fs8_%s'),
+    ('no uniformity loss', 'fixed/abl/g6_lambda0_fs8_%s'),
+]
+ABLATION_PENDING = 'Ablation arms without numbers: not trained and evaluated yet.'
 PARAMS_JSON = os.path.join(REPO, 'experiments/results/valid/trained_params.json')
 NOT_TRAINED = 'VAST is the checkpoint every method starts from; no recipe in this table trains it.'
 
@@ -105,6 +118,26 @@ def number(root, method, bench, rel, reasons):
         else:
             reasons.setdefault('%s: no result in %s' % (method, rel), None)
     return v
+
+
+def stage1(root, method, bench, rel, reasons):
+    """First-stage R@1 of a cell that has a usable final result, else None."""
+    if number(root, method, bench, rel, reasons) is None:
+        return None
+    return sp.cell(os.path.join(root, rel)).get('stage1')
+
+
+def ablation(root):
+    """[(row, [(first stage, final) per benchmark])]; None where an arm has no result yet."""
+    out = []
+    for name, pat in ABLATION:
+        cells = []
+        for b in TABLE1_BENCHES:
+            path = os.path.join(root, pat % b)
+            c = sp.cell(path) if os.path.isdir(path) else {}
+            cells.append((c.get('stage1'), c.get('itm')))
+        out.append((name, cells))
+    return out
 
 
 def value(root, method, bench, rel, reasons):
@@ -241,6 +274,25 @@ def main():
         f.write(table1_tex(t1))
     for m, pat, _ in TABLE1:
         sources.append(('Table 1', m, pat % '<benchmark>'))
+    lines += ['## First stage: R@1 before reranking, 8 test frames', '']
+    body = [[m] + ['--' if v is None else '%.1f' % v
+                   for v in (stage1(root, m, b, pat % b, reasons) for b in TABLE1_BENCHES)]
+            for m, pat, _ in TABLE1]
+    lines += md_table([''] + [LABEL[b] for b in TABLE1_BENCHES], body) + ['']
+    lines += ['The ranking each method hands to its reranker, read from the same evaluation logs as',
+              "Table 1. PMRL's row is the ranking its own code takes the rerank candidates from (text",
+              'against its fused video-audio-subtitle feature). Table 1 is the final result.', '']
+    abl = ablation(root)
+    lines += ['## Ablation: the reported configuration with one setting changed', '']
+    body = []
+    for name, cells in abl:
+        body.append([name] + ['--' if a is None or b is None else '%.1f / %.1f' % (a, b) for a, b in cells])
+    lines += md_table([''] + [LABEL[b] for b in TABLE1_BENCHES], body) + ['']
+    lines += ['First stage / final R@1, 8 test frames, final checkpoint, one training run per row.', '']
+    if any(a is None or b is None for _, cells in abl for a, b in cells):
+        reasons.setdefault(ABLATION_PENDING, None)
+    for name, pat in ABLATION[1:]:
+        sources.append(('Ablation', name, pat % '<benchmark>'))
     for title, benches, rows in TABLES:
         lines += ['## ' + title, '']
         body = []

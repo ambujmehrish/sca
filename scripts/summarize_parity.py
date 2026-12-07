@@ -28,7 +28,10 @@ METRICS = [('itm', 'ret_itm_area', 'volume_ITM_T2D'),
            ('ext_stage1', 'ret_ext_candidates', 'volume_T2D'),
            # PMRL / VAST-style authors' logs: two-stage ITM result, 'video' = text->video
            ('itm', 'ret_itm_tvas', 'video'),
-           ('itm', 'ret_itm_tva', 'video')]
+           ('itm', 'ret_itm_tva', 'video'),
+           # ... and their first stage: the contrastive ranking the ITM step reranks
+           ('stage1', 'ret_itc_tvas', 'video'),
+           ('stage1', 'ret_itc_tva', 'video')]
 
 
 def cell(d):

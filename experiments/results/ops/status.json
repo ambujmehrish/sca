@@ -136,7 +136,7 @@
  "cluster": {
   "counts": {
    "PENDING": 1,
-   "RUNNING": 6
+   "RUNNING": 5
   },
   "ended_24h": [
    {
@@ -196,6 +196,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:43:23",
+    "end": "2026-12-07T16:57:47",
+    "exit": "0:0",
+    "jobid": "66597103",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:06:46",
     "end": "2026-12-07T14:54:45",
     "exit": "0:0",
@@ -251,12 +259,12 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(None)",
-    "start": "2026-12-07T16:57:28",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "36:40",
+    "elapsed": "42:12",
     "jobid": "66597106",
     "name": "ablev",
     "nodes": "1",
@@ -266,7 +274,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "36:40",
+    "elapsed": "42:12",
     "jobid": "66597113",
     "name": "ablev",
     "nodes": "1",
@@ -276,7 +284,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "38:42",
+    "elapsed": "44:14",
     "jobid": "66597110",
     "name": "ablev",
     "nodes": "1",
@@ -286,7 +294,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "39:26",
+    "elapsed": "44:58",
     "jobid": "66597109",
     "name": "ablev",
     "nodes": "1",
@@ -296,17 +304,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "43:04",
-    "jobid": "66597103",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3270",
-    "start": "2026-12-07T16:14:24",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "32:59",
+    "elapsed": "38:31",
     "jobid": "66597115",
     "name": "ablev",
     "nodes": "1",
@@ -2369,14 +2367,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-missing-gram-msrvtt-vatex": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T17:02:50",
+   "finished": "2026-12-07T17:02:50",
    "invalid": null,
    "jobid": "66597103",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2523,5 +2521,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T16:57:25"
+ "updated": "2026-12-07T17:02:50"
 }

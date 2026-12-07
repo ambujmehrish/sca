@@ -1,0 +1,7 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+model: T9_qweight_only   checkpoint: workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt   part: missing   benchmarks: msrvtt
+query weighting in training: yes -> scored with benchmark_eval/configs_qweight
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient

@@ -1,0 +1,6 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+model: gram   checkpoint: /leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt   part: missing   benchmarks: msrvtt
+wrote 50 gram+pmrl configs across r00, r25, r50, r75, r90
+sca/gram mask keys agree at every rate
+== [workdir/fixed/missing/gram_msrvtt_r00] START 14:48:06  cfg=benchmark_eval/configs_missing/r00/gram_msrvtt.json  ckpt=/leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt  

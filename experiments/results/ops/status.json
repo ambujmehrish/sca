@@ -135,8 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
+   "PENDING": 13,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -184,7 +184,117 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:21:44",
+    "elapsed": "0:00",
+    "jobid": "66597107",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-07T14:48:09",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597117",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597115",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597113",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597111",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597110",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597109",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597106",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597105",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597103",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597102",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "3:23:09",
     "jobid": "66569024",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -192,6 +302,36 @@
     "start": "2026-12-07T11:25:00",
     "state": "RUNNING",
     "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:10",
+    "jobid": "66597101",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn2809",
+    "start": "2026-12-07T14:47:59",
+    "state": "RUNNING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:10",
+    "jobid": "66597104",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3220",
+    "start": "2026-12-07T14:47:59",
+    "state": "RUNNING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66597108",
+    "name": "analyze_dumps",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
    }
   ]
  },
@@ -336,6 +476,20 @@
   "2026-12-06-rerank-train-2",
   "2026-12-06-rerank-train-3",
   "2026-12-06-rerank-train-4",
+  "2026-12-07-a-analysis",
+  "2026-12-07-a-missing-gram-anet-1",
+  "2026-12-07-a-missing-gram-anet-2",
+  "2026-12-07-a-missing-gram-anet-3",
+  "2026-12-07-a-missing-gram-check",
+  "2026-12-07-a-missing-gram-didemo",
+  "2026-12-07-a-missing-gram-msrvtt-vatex",
+  "2026-12-07-a-missing-scalar-anet-1",
+  "2026-12-07-a-missing-scalar-anet-2",
+  "2026-12-07-a-missing-scalar-anet-3",
+  "2026-12-07-a-missing-scalar-check",
+  "2026-12-07-a-missing-scalar-didemo",
+  "2026-12-07-a-missing-scalar-msrvtt-vatex",
+  "2026-12-07-a-scalar-scores",
   "2026-12-07-count-params",
   "2026-12-07-diag-neighbours",
   "2026-12-07-diag-params"
@@ -2148,6 +2302,202 @@
    "submitted": "2026-12-06T06:28:35",
    "waiting_for": null
   },
+  "2026-12-07-a-analysis": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597108",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-anet-1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597109",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-anet-2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597110",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-anet-3": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597111",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-check": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597101",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "RUNNING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-didemo": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597102",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-gram-msrvtt-vatex": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597103",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-anet-1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597113",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-anet-2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597115",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-anet-3": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597117",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-check": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597104",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "RUNNING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-didemo": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597105",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-missing-scalar-msrvtt-vatex": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597106",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
+  "2026-12-07-a-scalar-scores": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "66597107",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T14:42:54",
+   "waiting_for": null
+  },
   "2026-12-07-count-params": {
    "collected": "2026-12-07T09:51:14",
    "finished": "2026-12-07T09:51:14",
@@ -2191,5 +2541,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T13:46:42"
+ "updated": "2026-12-07T14:48:07"
 }

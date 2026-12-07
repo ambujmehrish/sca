@@ -66,14 +66,14 @@ First stage / final R@1, 8 test frames, final checkpoint, one training run per r
 
 |  |  | 0% | 25% | 50% | 75% | 90% |
 |---|---|---|---|---|---|---|
-| SCALAR | MSR-VTT | -- | -- | -- | -- | -- |
-| SCALAR | DiDeMo | -- | -- | -- | -- | -- |
-| SCALAR | ActivityNet | -- | -- | -- | -- | -- |
-| SCALAR | VATEX | -- | -- | -- | -- | -- |
-| GRAM | MSR-VTT | -- | -- | -- | -- | -- |
-| GRAM | DiDeMo | -- | -- | -- | -- | -- |
-| GRAM | ActivityNet | -- | -- | -- | -- | -- |
-| GRAM | VATEX | -- | -- | -- | -- | -- |
+| SCALAR | MSR-VTT | 44.4 / 54.9 | 40.9 / 48.5 | 38.6 / 42.0 | 35.8 / 37.8 | 33.8 / 33.8 |
+| SCALAR | DiDeMo | 34.7 / 50.2 | 31.8 / 44.7 | 28.2 / 38.8 | 24.3 / 32.9 | 22.9 / 29.5 |
+| SCALAR | ActivityNet | 34.7 / 55.9 | 30.6 / 48.0 | 27.7 / 40.0 | 24.9 / 34.0 | 23.4 / 30.6 |
+| SCALAR | VATEX | 82.6 / 90.3 | 79.8 / 84.9 | 72.4 / 73.8 | 65.0 / 62.4 | 61.9 / 57.8 |
+| GRAM | MSR-VTT | 38.7 / 52.5 | 36.6 / 47.0 | 32.4 / 40.9 | 29.9 / 35.4 | 27.9 / 32.9 |
+| GRAM | DiDeMo | 28.2 / 50.8 | 24.8 / 45.1 | 22.0 / 39.7 | 19.7 / 33.0 | 18.1 / 29.8 |
+| GRAM | ActivityNet | 31.0 / 56.3 | 27.1 / 48.3 | 23.6 / 41.5 | 20.8 / 35.5 | 19.5 / 32.3 |
+| GRAM | VATEX | 75.6 / 90.0 | 69.8 / 82.8 | 61.7 / 72.9 | 53.1 / 61.9 | 51.5 / 57.8 |
 | SCALAR, no masked training views | MSR-VTT | -- | -- | -- | -- | -- |
 | SCALAR, no masked training views | DiDeMo | -- | -- | -- | -- | -- |
 | SCALAR, no masked training views | ActivityNet | -- | -- | -- | -- | -- |

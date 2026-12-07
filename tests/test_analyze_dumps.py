@@ -46,6 +46,10 @@ def test_sign_test_is_exact_and_two_sided():
     assert abs(ad.sign_test(10, 0) - 2 / 2 ** 10) < 1e-12
     assert abs(ad.sign_test(0, 10) - ad.sign_test(10, 0)) < 1e-15
     assert abs(ad.sign_test(8, 2) - 2 * (1 + 10 + 45) / 2 ** 10) < 1e-12
+    # thousands of discordant queries (ActivityNet has 4,916): no float overflow, sane values
+    assert ad.sign_test(1500, 1500) == 1.0
+    assert 0.0 <= ad.sign_test(1700, 1300) < 1e-10
+    assert 0.3 < ad.sign_test(1520, 1480) < 0.6
 
 
 def test_paired_reports_difference_interval_and_discordant_counts():

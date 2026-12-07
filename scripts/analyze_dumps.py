@@ -73,7 +73,8 @@ def sign_test(n_a, n_b):
     if n == 0:
         return 1.0
     k = min(n_a, n_b)
-    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n
+    # integers throughout: 2.0 ** n overflows a float once more than 1023 queries are discordant
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (1 << n)
     return min(1.0, 2.0 * tail)
 
 

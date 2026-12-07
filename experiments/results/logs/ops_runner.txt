@@ -4829,3 +4829,15 @@ collector: committed locally (local results (runner))
 2026-12-07T19:44:25 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
 2026-12-07T19:49:29 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
 2026-12-07T19:54:35 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T19:59:37 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:05:07 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:10:13 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:15:17 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:20:20 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:25:24 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:30:27 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1
+2026-12-07T20:35:37 submitted=16 finished=0 collected=0 invalid=0 | cluster: PENDING=17
+2026-12-07T20:40:50 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=17
+2026-12-07T20:45:54 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=17
+2026-12-07T20:50:57 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=17
+2026-12-07T20:56:00 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=17

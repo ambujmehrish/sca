@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-07-b-eval-sem0",
+ "what": "Part B ablation, evaluation: semantic loss off (G8_sem0), 8 frames, 4 benchmarks, score matrices saved",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "G8_sem0",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-07-b-train-sem0"
+ ],
+ "collect": true
+}

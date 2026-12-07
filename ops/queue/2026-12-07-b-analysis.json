@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-07-b-analysis",
+ "what": "Part B: paired tests of each ablation arm against the reported SCALAR, from saved score matrices (CPU, no model run)",
+ "script": "analyze_dumps.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "after": [
+  "2026-12-07-b-eval-no-qweight",
+  "2026-12-07-b-eval-nomask",
+  "2026-12-07-b-eval-mask0",
+  "2026-12-07-b-eval-sem0",
+  "2026-12-07-b-eval-lambda0"
+ ],
+ "after_mode": "afterany",
+ "collect": true
+}

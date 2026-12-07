@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-07-b-train-nomask",
+ "what": "Part B ablation, training: the reported SCALAR config with one change -- no masked training views (G11_train_nomask); fixed code, final checkpoint",
+ "script": "retrain_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_ARM": "G11_train_nomask"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "collect": true
+}

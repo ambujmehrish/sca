@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-07-b-missing-nomask-anet-3",
+ "what": "Part B: missing-modality sweep of the no-masked-views arm, activitynet, rates r90",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "G11_train_nomask",
+  "ABL_PART": "missing",
+  "ABL_BENCHES": "activitynet",
+  "ABL_RATES": "r90"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-07-b-train-nomask"
+ ],
+ "collect": true
+}

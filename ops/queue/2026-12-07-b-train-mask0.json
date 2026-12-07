@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-07-b-train-mask0",
+ "what": "Part B ablation, training: the reported SCALAR config with one change -- mask-agreement loss off (G10_mask0); fixed code, final checkpoint",
+ "script": "retrain_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_ARM": "G10_mask0"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "collect": true
+}

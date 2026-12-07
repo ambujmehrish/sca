@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-07-b-train-no-qweight",
+ "what": "Part B ablation, training: the reported SCALAR config with one change -- query weighting off (uniform centroid) (H1_no_qweight); fixed code, final checkpoint",
+ "script": "retrain_fixed.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "FIX_ARM": "H1_no_qweight"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "collect": true
+}

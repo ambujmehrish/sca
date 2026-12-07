@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-07-b-eval-nomask",
+ "what": "Part B ablation, evaluation: no masked training views (G11_train_nomask), 8 frames, 4 benchmarks, score matrices saved",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "G11_train_nomask",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-07-b-train-nomask"
+ ],
+ "collect": true
+}

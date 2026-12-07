@@ -135,8 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
+   "PENDING": 1
   },
   "ended_24h": [
    {
@@ -276,6 +275,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:49:44",
+    "end": "2026-12-07T17:14:13",
+    "exit": "0:0",
+    "jobid": "66597115",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:25:29",
     "end": "2026-12-07T16:51:19",
     "exit": "0:0",
@@ -291,19 +298,9 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(None)",
-    "start": "2026-12-07T17:14:03",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "49:34",
-    "jobid": "66597115",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2884",
-    "start": "2026-12-07T16:24:29",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
    }
   ]
  },
@@ -2387,14 +2384,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-missing-scalar-anet-2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T17:19:23",
+   "finished": "2026-12-07T17:19:23",
    "invalid": null,
    "jobid": "66597115",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2513,5 +2510,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T17:13:47"
+ "updated": "2026-12-07T17:19:23"
 }

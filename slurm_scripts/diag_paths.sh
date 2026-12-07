@@ -109,6 +109,49 @@ for d in sys.argv[1:]:
           % (d, len(names), len(pick), links, sum(s < 2000 for s in sizes), sizes[len(sizes) // 2] / 1e3, sizes[0]))
     print('   written on:', ', '.join('%s x%d' % kv for kv in sorted(days.items())))
 PY
+  echo; echo "== mined neighbours of the reranker fix: how many come from the clip's own source video"
+  python3 - workdir_pretrain/fixed_p2_mined_rerank/neighbours.pt "${DATA_ROOT:-MISSING}/vast27m_150k/annotations150k.json" <<'PY'
+import collections, json, os, sys
+import torch
+nb_path, anno_path = sys.argv[1], sys.argv[2]
+if not os.path.isfile(nb_path):
+    print(nb_path, 'MISSING'); sys.exit(0)
+d = torch.load(nb_path, map_location='cpu')
+ids, nb = [str(i) for i in d['ids']], d['neighbours']
+vid = [i.rsplit('.', 1)[0] for i in ids]                      # clip id = <source video>.<clip number>
+per_video = collections.Counter(vid)
+sizes = sorted(per_video.values())
+print('%d clips from %d source videos; clips per video: median %d, mean %.1f, max %d; videos with one clip: %d'
+      % (len(ids), len(per_video), sizes[len(sizes) // 2], len(ids) / len(per_video), sizes[-1],
+         sum(1 for v in sizes if v == 1)))
+same = torch.tensor([[vid[j] == vid[r] for j in row] for r, row in enumerate(nb.tolist())])
+k = nb.shape[1]
+print('neighbour from the same source video: nearest %.1f%%, top-5 %.1f%%, top-10 %.1f%%, top-%d %.1f%%'
+      % (100 * same[:, 0].float().mean(), 100 * same[:, :5].float().mean(), 100 * same[:, :10].float().mean(),
+         k, 100 * same.float().mean()))
+print('clips with at least one same-video clip among their %d neighbours: %.1f%%; among their 5 nearest: %.1f%%'
+      % (k, 100 * same.any(1).float().mean(), 100 * same[:, :5].any(1).float().mean()))
+# how alike are the captions of a clip and its nearest neighbour (word overlap), same video vs other
+try:
+    annos = json.load(open(anno_path))
+    cap = {}
+    for a in annos:
+        c = a.get('vision_cap') or a.get('caption') or a.get('desc') or ''
+        cap[str(a.get('clip_id'))] = set(str(c[0] if isinstance(c, list) and c else c).lower().split())
+    def jac(a, b):
+        return len(a & b) / max(len(a | b), 1)
+    import random
+    rng = random.Random(0)
+    rows = rng.sample(range(len(ids)), 5000)
+    near = [jac(cap[ids[r]], cap[ids[nb[r, 0]]]) for r in rows]
+    far = [jac(cap[ids[r]], cap[ids[rng.randrange(len(ids))]]) for r in rows]
+    ident = sum(1 for r in rows if cap[ids[r]] == cap[ids[nb[r, 0]]])
+    print('caption word overlap (Jaccard, 5,000 sampled clips): with the nearest mined neighbour %.2f, with a random clip %.2f; '
+          'identical caption word set with the nearest neighbour: %.1f%%'
+          % (sum(near) / len(near), sum(far) / len(far), 100 * ident / len(rows)))
+except Exception as e:                                          # the annotation layout is not ours: report, do not guess
+    print('caption comparison not done:', type(e).__name__, str(e)[:160])
+PY
   echo "(end)"
 } > "$OUT.partial" 2>&1
 mv "$OUT.partial" "$OUT"

@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-07-diag-neighbours",
+ "what": "read-only: why the reranker fix lowered R@1 -- share of mined hard negatives that come from the clip's own source video, and how alike their captions are",
+ "script": "diag_paths.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "collect": true
+}

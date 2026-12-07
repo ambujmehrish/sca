@@ -134,7 +134,9 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 2
+  },
   "ended_24h": [
    {
     "elapsed": "00:00:04",
@@ -145,39 +147,52 @@
     "state": "FAILED"
    },
    {
-    "elapsed": "01:09:44",
-    "end": "2026-12-06T08:52:59",
-    "exit": "0:0",
-    "jobid": "66401987",
-    "name": "evalfix",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:40",
-    "end": "2026-12-06T08:49:45",
-    "exit": "0:0",
-    "jobid": "66402611",
-    "name": "rerankfix",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:41",
-    "end": "2026-12-06T08:53:57",
-    "exit": "0:0",
-    "jobid": "66402612",
-    "name": "rerankfix",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:46:44",
     "end": "2026-12-06T10:21:43",
     "exit": "0:0",
     "jobid": "66402613",
     "name": "rerankfix",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:28",
+    "end": "2026-12-07T09:33:55",
+    "exit": "0:0",
+    "jobid": "66569043",
+    "name": "diag_paths",
+    "state": "TIMEOUT"
+   },
+   {
+    "elapsed": "00:09:19",
+    "end": "2026-12-07T09:34:56",
+    "exit": "0:0",
+    "jobid": "66569878",
+    "name": "diag_paths",
+    "state": "COMPLETED"
    }
   ],
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "66569024",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "66569025",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   }
+  ]
  },
  "holds": {
   "2026-11-19-hold-t9-jobs": {
@@ -319,7 +334,9 @@
   "2026-12-06-rerank-train-1",
   "2026-12-06-rerank-train-2",
   "2026-12-06-rerank-train-3",
-  "2026-12-06-rerank-train-4"
+  "2026-12-06-rerank-train-4",
+  "2026-12-07-diag-neighbours",
+  "2026-12-07-diag-params"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -2128,7 +2145,35 @@
    "submit_error": null,
    "submitted": "2026-12-06T06:28:35",
    "waiting_for": null
+  },
+  "2026-12-07-diag-neighbours": {
+   "collected": "2026-12-07T09:35:20",
+   "finished": "2026-12-07T09:35:20",
+   "invalid": null,
+   "jobid": "66569043",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "TIMEOUT"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T09:09:45",
+   "waiting_for": null
+  },
+  "2026-12-07-diag-params": {
+   "collected": "2026-12-07T09:35:20",
+   "finished": "2026-12-07T09:35:20",
+   "invalid": null,
+   "jobid": "66569878",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-07T09:25:08",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-07T08:38:57"
+ "updated": "2026-12-07T09:35:20"
 }

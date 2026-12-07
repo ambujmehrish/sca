@@ -153,22 +153,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:53:15",
-    "end": "2026-12-06T08:08:59",
-    "exit": "0:0",
-    "jobid": "66402609",
-    "name": "rerankfix",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:27:42",
-    "end": "2026-12-06T08:38:17",
-    "exit": "0:0",
-    "jobid": "66402610",
-    "name": "rerankfix",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:40",
     "end": "2026-12-06T08:49:45",
     "exit": "0:0",
@@ -2146,5 +2130,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T07:38:04"
+ "updated": "2026-12-07T08:38:57"
 }

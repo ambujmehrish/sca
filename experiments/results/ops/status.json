@@ -136,7 +136,7 @@
  "cluster": {
   "counts": {
    "PENDING": 1,
-   "RUNNING": 5
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -220,6 +220,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:44:57",
+    "end": "2026-12-07T17:05:45",
+    "exit": "0:0",
+    "jobid": "66597106",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:41:29",
     "end": "2026-12-07T16:54:26",
     "exit": "0:0",
@@ -234,6 +242,22 @@
     "jobid": "66597108",
     "name": "analyze_dumps",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:46:55",
+    "end": "2026-12-07T17:04:57",
+    "exit": "0:0",
+    "jobid": "66597109",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:46:40",
+    "end": "2026-12-07T17:05:26",
+    "exit": "0:0",
+    "jobid": "66597110",
+    "name": "ablev",
+    "state": "COMPLETED"
    },
    {
     "elapsed": "00:23:38",
@@ -264,17 +288,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "42:12",
-    "jobid": "66597106",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2974",
-    "start": "2026-12-07T16:20:48",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "42:12",
+    "elapsed": "47:39",
     "jobid": "66597113",
     "name": "ablev",
     "nodes": "1",
@@ -284,27 +298,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "44:14",
-    "jobid": "66597110",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3083",
-    "start": "2026-12-07T16:18:46",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "44:58",
-    "jobid": "66597109",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3097",
-    "start": "2026-12-07T16:18:02",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "38:31",
+    "elapsed": "43:58",
     "jobid": "66597115",
     "name": "ablev",
     "nodes": "1",
@@ -2297,28 +2291,28 @@
    "waiting_for": null
   },
   "2026-12-07-a-missing-gram-anet-1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T17:08:22",
+   "finished": "2026-12-07T17:08:22",
    "invalid": null,
    "jobid": "66597109",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
    "waiting_for": null
   },
   "2026-12-07-a-missing-gram-anet-2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T17:08:22",
+   "finished": "2026-12-07T17:08:22",
    "invalid": null,
    "jobid": "66597110",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2451,14 +2445,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-missing-scalar-msrvtt-vatex": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T17:08:22",
+   "finished": "2026-12-07T17:08:22",
    "invalid": null,
    "jobid": "66597106",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2521,5 +2515,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T17:02:50"
+ "updated": "2026-12-07T17:08:22"
 }

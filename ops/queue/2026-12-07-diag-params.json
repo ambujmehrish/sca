@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-07-diag-params",
+ "what": "read-only: exact count of trained and frozen parameters of the fixed SCALAR model, from its final checkpoint",
+ "script": "diag_paths.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "collect": true
+}

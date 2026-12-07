@@ -135,8 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
-   "RUNNING": 8
+   "PENDING": 1,
+   "RUNNING": 6
   },
   "ended_24h": [
    {
@@ -204,6 +204,30 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:34:54",
+    "end": "2026-12-07T16:54:25",
+    "exit": "0:0",
+    "jobid": "66597105",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:41:29",
+    "end": "2026-12-07T16:54:26",
+    "exit": "0:0",
+    "jobid": "66597107",
+    "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:40",
+    "end": "2026-12-07T16:56:35",
+    "exit": "1:0",
+    "jobid": "66597108",
+    "name": "analyze_dumps",
+    "state": "FAILED"
+   },
+   {
     "elapsed": "00:23:38",
     "end": "2026-12-07T16:44:26",
     "exit": "0:0",
@@ -227,22 +251,12 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(None)",
-    "start": "2026-12-07T16:51:53",
+    "start": "2026-12-07T16:57:28",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "38:56",
-    "jobid": "66597107",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2894",
-    "start": "2026-12-07T16:12:57",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "31:05",
+    "elapsed": "36:40",
     "jobid": "66597106",
     "name": "ablev",
     "nodes": "1",
@@ -252,7 +266,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "31:05",
+    "elapsed": "36:40",
     "jobid": "66597113",
     "name": "ablev",
     "nodes": "1",
@@ -262,17 +276,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "32:22",
-    "jobid": "66597105",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3276",
-    "start": "2026-12-07T16:19:31",
-    "state": "RUNNING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "33:07",
+    "elapsed": "38:42",
     "jobid": "66597110",
     "name": "ablev",
     "nodes": "1",
@@ -282,7 +286,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "33:51",
+    "elapsed": "39:26",
     "jobid": "66597109",
     "name": "ablev",
     "nodes": "1",
@@ -292,7 +296,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "37:29",
+    "elapsed": "43:04",
     "jobid": "66597103",
     "name": "ablev",
     "nodes": "1",
@@ -302,7 +306,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "27:24",
+    "elapsed": "32:59",
     "jobid": "66597115",
     "name": "ablev",
     "nodes": "1",
@@ -310,16 +314,6 @@
     "start": "2026-12-07T16:24:29",
     "state": "RUNNING",
     "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "66597108",
-    "name": "analyze_dumps",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
    }
   ]
  },
@@ -2291,14 +2285,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-analysis": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T16:57:25",
+   "finished": "2026-12-07T16:57:25",
    "invalid": null,
    "jobid": "66597108",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2445,14 +2439,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-missing-scalar-didemo": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T16:57:25",
+   "finished": "2026-12-07T16:57:25",
    "invalid": null,
    "jobid": "66597105",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2473,14 +2467,14 @@
    "waiting_for": null
   },
   "2026-12-07-a-scalar-scores": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-07T16:57:25",
+   "finished": "2026-12-07T16:57:25",
    "invalid": null,
    "jobid": "66597107",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T14:42:54",
@@ -2529,5 +2523,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-07T16:51:49"
+ "updated": "2026-12-07T16:57:25"
 }

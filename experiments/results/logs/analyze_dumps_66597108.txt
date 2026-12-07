@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/leonardo_work/AIFAC_S07_041/sca/scripts/analyze_dumps.py", line 171, in <module>
+    sys.exit(main())
+  File "/leonardo_work/AIFAC_S07_041/sca/scripts/analyze_dumps.py", line 156, in main
+    res = analyse(args.root)
+  File "/leonardo_work/AIFAC_S07_041/sca/scripts/analyze_dumps.py", line 124, in analyse
+    'final': paired(fa, fc), 'first_stage': paired(sa, sc)}
+  File "/leonardo_work/AIFAC_S07_041/sca/scripts/analyze_dumps.py", line 93, in paired
+    'p_sign': sign_test(int((diff > 0).sum()), int((diff < 0).sum()))}
+  File "/leonardo_work/AIFAC_S07_041/sca/scripts/analyze_dumps.py", line 76, in sign_test
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n
+OverflowError: (34, 'Numerical result out of range')
+analyze_dumps exit 1

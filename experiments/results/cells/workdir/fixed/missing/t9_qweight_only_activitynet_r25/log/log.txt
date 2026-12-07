@@ -131,3 +131,4 @@
 12/07/2026 16:46:47 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4916
 12/07/2026 16:46:48 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
 12/07/2026 16:46:48 - INFO - __main__ -   start running ret%tva validation...
+12/07/2026 16:52:51 - INFO - __main__ -   [SCORE] task=tva mode=centroid over T+VA = 3-modal

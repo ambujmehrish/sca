@@ -135,7 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 16
+   "PENDING": 16,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -297,6 +298,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "17:37",
+    "jobid": "66731336",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn0020",
+    "start": "2026-12-08T21:14:37",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "17:37",
+    "jobid": "66731339",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn0041",
+    "start": "2026-12-08T21:14:37",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -2771,5 +2792,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-08T20:30:12"
+ "updated": "2026-12-08T21:32:06"
 }

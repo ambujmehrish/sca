@@ -139,14 +139,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:22:11",
-    "end": "2026-12-08T03:16:04",
-    "exit": "0:0",
-    "jobid": "66569025",
-    "name": "fact-wavedec",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:36:39",
     "end": "2026-12-08T21:51:16",
     "exit": "0:0",
@@ -2787,5 +2779,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-09T02:39:55"
+ "updated": "2026-12-09T03:41:01"
 }

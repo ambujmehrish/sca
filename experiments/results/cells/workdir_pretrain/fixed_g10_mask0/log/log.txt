@@ -172,3 +172,153 @@
 12/09/2026 12:51:01 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 3.2914743423461914, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02516946569085121, 'loss_ret%tv%ta--finetune_area/total_loss': 3.316643714904785}
 12/09/2026 12:51:02 - INFO - __main__ -   [SPEED] step 350 of 5375: 1.56 s/step over the last 25 steps, 2.18 h of training steps left, peak GPU memory 22.1 GiB
 12/09/2026 12:52:07 - INFO - __main__ -   [SPEED] step 375 of 5375: 2.59 s/step over the last 25 steps, 3.59 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:52:45 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.748870849609375, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.016582569107413292, 'loss_ret%tv%ta--finetune_area/total_loss': 2.765453338623047}
+12/09/2026 12:52:46 - INFO - __main__ -   [SPEED] step 400 of 5375: 1.56 s/step over the last 25 steps, 2.16 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:53:24 - INFO - __main__ -   [SPEED] step 425 of 5375: 1.52 s/step over the last 25 steps, 2.09 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:54:09 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.996145248413086, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.03142733871936798, 'loss_ret%tv%ta--finetune_area/total_loss': 3.0275726318359375}
+12/09/2026 12:54:10 - INFO - __main__ -   [SPEED] step 450 of 5375: 1.82 s/step over the last 25 steps, 2.50 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:54:48 - INFO - __main__ -   [SPEED] step 475 of 5375: 1.55 s/step over the last 25 steps, 2.11 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:55:26 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.513256788253784, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.021955328062176704, 'loss_ret%tv%ta--finetune_area/total_loss': 2.5352120399475098}
+12/09/2026 12:55:27 - INFO - __main__ -   [SPEED] step 500 of 5375: 1.55 s/step over the last 25 steps, 2.09 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:55:28 - INFO - __main__ -   [SCA] loaded S* cache /leonardo_work/AIFAC_S07_041/sca_caches/s_star_150k.pt (150154 rows)
+12/09/2026 12:56:06 - INFO - __main__ -   [SPEED] step 525 of 5375: 1.55 s/step over the last 25 steps, 2.09 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:56:43 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.7990050315856934, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01829591579735279, 'loss_ret%tv%ta--finetune_area/total_loss': 3.65228009223938, 'loss_ret%tv%ta--finetune_area/loss_sem': 1.2141671180725098, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.37918803095817566}
+12/09/2026 12:56:44 - INFO - __main__ -   [SPEED] step 550 of 5375: 1.53 s/step over the last 25 steps, 2.05 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:57:24 - INFO - __main__ -   [SPEED] step 575 of 5375: 1.57 s/step over the last 25 steps, 2.09 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:58:02 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.7415871620178223, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.011984827928245068, 'loss_ret%tv%ta--finetune_area/total_loss': 3.3317863941192627, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.9506373405456543, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3724230229854584}
+12/09/2026 12:58:03 - INFO - __main__ -   [SPEED] step 600 of 5375: 1.56 s/step over the last 25 steps, 2.07 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:58:42 - INFO - __main__ -   [SPEED] step 625 of 5375: 1.57 s/step over the last 25 steps, 2.07 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 12:59:19 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.6223013401031494, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.025314653292298317, 'loss_ret%tv%ta--finetune_area/total_loss': 3.2691876888275146, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.9906629323959351, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36909112334251404}
+12/09/2026 12:59:20 - INFO - __main__ -   [SPEED] step 650 of 5375: 1.52 s/step over the last 25 steps, 2.00 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:00:04 - INFO - __main__ -   [SPEED] step 675 of 5375: 1.76 s/step over the last 25 steps, 2.29 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:00:42 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.7164175510406494, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.013084053061902523, 'loss_ret%tv%ta--finetune_area/total_loss': 3.2015786170959473, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8402389287948608, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36816176772117615}
+12/09/2026 13:00:43 - INFO - __main__ -   [SPEED] step 700 of 5375: 1.56 s/step over the last 25 steps, 2.02 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:01:22 - INFO - __main__ -   [SPEED] step 725 of 5375: 1.56 s/step over the last 25 steps, 2.01 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:01:58 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.754859447479248, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.021303534507751465, 'loss_ret%tv%ta--finetune_area/total_loss': 3.27781343460083, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8752917051315308, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3736414909362793}
+12/09/2026 13:01:59 - INFO - __main__ -   [SPEED] step 750 of 5375: 1.50 s/step over the last 25 steps, 1.93 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:02:38 - INFO - __main__ -   [SPEED] step 775 of 5375: 1.56 s/step over the last 25 steps, 1.99 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:03:16 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.502972364425659, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.020113607868552208, 'loss_ret%tv%ta--finetune_area/total_loss': 2.9536168575286865, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7954546809196472, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36492395401000977}
+12/09/2026 13:03:17 - INFO - __main__ -   [SPEED] step 800 of 5375: 1.55 s/step over the last 25 steps, 1.97 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:04:07 - INFO - __main__ -   [SPEED] step 825 of 5375: 2.01 s/step over the last 25 steps, 2.53 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:04:44 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.411808967590332, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.017414765432476997, 'loss_ret%tv%ta--finetune_area/total_loss': 2.9628207683563232, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.9042811393737793, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.37068408727645874}
+12/09/2026 13:04:45 - INFO - __main__ -   [SPEED] step 850 of 5375: 1.52 s/step over the last 25 steps, 1.91 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:05:23 - INFO - __main__ -   [SPEED] step 875 of 5375: 1.53 s/step over the last 25 steps, 1.92 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:06:02 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4195950031280518, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.009613743051886559, 'loss_ret%tv%ta--finetune_area/total_loss': 2.912235736846924, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8488411903381348, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3658141791820526}
+12/09/2026 13:06:03 - INFO - __main__ -   [SPEED] step 900 of 5375: 1.58 s/step over the last 25 steps, 1.96 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:06:42 - INFO - __main__ -   [SPEED] step 925 of 5375: 1.57 s/step over the last 25 steps, 1.94 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:07:20 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.319153308868408, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.009686704725027084, 'loss_ret%tv%ta--finetune_area/total_loss': 2.8008646965026855, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8332879543304443, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36126333475112915}
+12/09/2026 13:07:21 - INFO - __main__ -   [SPEED] step 950 of 5375: 1.56 s/step over the last 25 steps, 1.91 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:07:59 - INFO - __main__ -   [SPEED] step 975 of 5375: 1.51 s/step over the last 25 steps, 1.84 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:08:37 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4753527641296387, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.026558706536889076, 'loss_ret%tv%ta--finetune_area/total_loss': 2.946486234664917, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8114614486694336, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3668866753578186}
+12/09/2026 13:08:38 - INFO - __main__ -   [SPEED] step 1000 of 5375: 1.56 s/step over the last 25 steps, 1.89 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:09:16 - INFO - __main__ -   [SPEED] step 1025 of 5375: 1.55 s/step over the last 25 steps, 1.87 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:09:54 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4420909881591797, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.014417879283428192, 'loss_ret%tv%ta--finetune_area/total_loss': 2.872037410736084, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.77853924036026, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36301055550575256}
+12/09/2026 13:09:55 - INFO - __main__ -   [SPEED] step 1050 of 5375: 1.54 s/step over the last 25 steps, 1.85 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:12:12 - INFO - __main__ -   [SPEED] step 1075 of 5375: 5.48 s/step over the last 25 steps, 6.54 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:12:50 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.351548671722412, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01512844767421484, 'loss_ret%tv%ta--finetune_area/total_loss': 2.849433183670044, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8441101312637329, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3613537549972534}
+12/09/2026 13:12:51 - INFO - __main__ -   [SPEED] step 1100 of 5375: 1.55 s/step over the last 25 steps, 1.84 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:13:30 - INFO - __main__ -   [SPEED] step 1125 of 5375: 1.59 s/step over the last 25 steps, 1.88 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:14:09 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4389123916625977, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02108442410826683, 'loss_ret%tv%ta--finetune_area/total_loss': 2.8721189498901367, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7727015018463135, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.36057931184768677}
+12/09/2026 13:14:10 - INFO - __main__ -   [SPEED] step 1150 of 5375: 1.56 s/step over the last 25 steps, 1.84 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:14:49 - INFO - __main__ -   [SPEED] step 1175 of 5375: 1.56 s/step over the last 25 steps, 1.82 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:15:25 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.324398994445801, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01972656138241291, 'loss_ret%tv%ta--finetune_area/total_loss': 2.7766950130462646, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7923839092254639, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35981452465057373}
+12/09/2026 13:15:26 - INFO - __main__ -   [SPEED] step 1200 of 5375: 1.51 s/step over the last 25 steps, 1.75 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:16:06 - INFO - __main__ -   [SPEED] step 1225 of 5375: 1.57 s/step over the last 25 steps, 1.81 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:16:44 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.2590255737304688, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02210608683526516, 'loss_ret%tv%ta--finetune_area/total_loss': 2.6623568534851074, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.737114429473877, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3558892011642456}
+12/09/2026 13:16:45 - INFO - __main__ -   [SPEED] step 1250 of 5375: 1.56 s/step over the last 25 steps, 1.79 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:17:24 - INFO - __main__ -   [SPEED] step 1275 of 5375: 1.56 s/step over the last 25 steps, 1.77 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:18:01 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.231142044067383, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.008861389011144638, 'loss_ret%tv%ta--finetune_area/total_loss': 2.6455299854278564, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7609927654266357, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3554660379886627}
+12/09/2026 13:18:02 - INFO - __main__ -   [SPEED] step 1300 of 5375: 1.55 s/step over the last 25 steps, 1.76 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:18:41 - INFO - __main__ -   [SPEED] step 1325 of 5375: 1.53 s/step over the last 25 steps, 1.72 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:19:19 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.2666473388671875, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01972966641187668, 'loss_ret%tv%ta--finetune_area/total_loss': 2.732473611831665, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7961384057998657, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35004162788391113}
+12/09/2026 13:19:20 - INFO - __main__ -   [SPEED] step 1350 of 5375: 1.55 s/step over the last 25 steps, 1.74 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:19:59 - INFO - __main__ -   [SPEED] step 1375 of 5375: 1.58 s/step over the last 25 steps, 1.75 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:20:37 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.346193313598633, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.011214850470423698, 'loss_ret%tv%ta--finetune_area/total_loss': 2.790475368499756, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7872764468193054, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35420915484428406}
+12/09/2026 13:20:38 - INFO - __main__ -   [SPEED] step 1400 of 5375: 1.58 s/step over the last 25 steps, 1.74 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:21:16 - INFO - __main__ -   [SPEED] step 1425 of 5375: 1.52 s/step over the last 25 steps, 1.67 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:21:55 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4186434745788574, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.008513389155268669, 'loss_ret%tv%ta--finetune_area/total_loss': 2.844961404800415, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7694361805915833, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35163170099258423}
+12/09/2026 13:21:56 - INFO - __main__ -   [SPEED] step 1450 of 5375: 1.58 s/step over the last 25 steps, 1.72 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:22:35 - INFO - __main__ -   [SPEED] step 1475 of 5375: 1.55 s/step over the last 25 steps, 1.68 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:23:13 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.159010410308838, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.024862712249159813, 'loss_ret%tv%ta--finetune_area/total_loss': 2.6279778480529785, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8010721802711487, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35696741938591003}
+12/09/2026 13:23:14 - INFO - __main__ -   [SPEED] step 1500 of 5375: 1.57 s/step over the last 25 steps, 1.69 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:24:26 - INFO - __main__ -   [SPEED] step 1525 of 5375: 2.89 s/step over the last 25 steps, 3.09 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:25:03 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.1390533447265625, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.010933905839920044, 'loss_ret%tv%ta--finetune_area/total_loss': 2.573742389678955, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7747920155525208, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35103681683540344}
+12/09/2026 13:25:04 - INFO - __main__ -   [SPEED] step 1550 of 5375: 1.51 s/step over the last 25 steps, 1.60 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:25:43 - INFO - __main__ -   [SPEED] step 1575 of 5375: 1.56 s/step over the last 25 steps, 1.65 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:26:21 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.272739887237549, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.012727530673146248, 'loss_ret%tv%ta--finetune_area/total_loss': 2.6852498054504395, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7476118803024292, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.347829669713974}
+12/09/2026 13:26:22 - INFO - __main__ -   [SPEED] step 1600 of 5375: 1.59 s/step over the last 25 steps, 1.66 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:27:02 - INFO - __main__ -   [SPEED] step 1625 of 5375: 1.57 s/step over the last 25 steps, 1.64 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:27:49 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.2519712448120117, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.011393377557396889, 'loss_ret%tv%ta--finetune_area/total_loss': 2.650144338607788, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7357401251792908, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.34896034002304077}
+12/09/2026 13:27:50 - INFO - __main__ -   [SPEED] step 1650 of 5375: 1.93 s/step over the last 25 steps, 2.00 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:28:29 - INFO - __main__ -   [SPEED] step 1675 of 5375: 1.54 s/step over the last 25 steps, 1.58 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:29:07 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.36012601852417, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.010498729534447193, 'loss_ret%tv%ta--finetune_area/total_loss': 2.809610366821289, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7880429029464722, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.34905752539634705}
+12/09/2026 13:29:08 - INFO - __main__ -   [SPEED] step 1700 of 5375: 1.55 s/step over the last 25 steps, 1.59 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:29:47 - INFO - __main__ -   [SPEED] step 1725 of 5375: 1.57 s/step over the last 25 steps, 1.59 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:30:24 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.3513717651367188, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.011300463229417801, 'loss_ret%tv%ta--finetune_area/total_loss': 2.7415292263031006, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7261624336242676, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3473055064678192}
+12/09/2026 13:30:25 - INFO - __main__ -   [SPEED] step 1750 of 5375: 1.53 s/step over the last 25 steps, 1.54 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:31:03 - INFO - __main__ -   [SPEED] step 1775 of 5375: 1.51 s/step over the last 25 steps, 1.51 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:31:32 - INFO - __main__ -   evaluate on ret%tvas--msrvtt_ret task
+12/09/2026 13:31:32 - INFO - __main__ -   start running ret%tvas validation...
+12/09/2026 13:34:01 - INFO - __main__ -   [SCORE] task=tvas mode=centroid over T+VAS = 4-modal
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_gramian_value=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'value': 0.6211355924606323}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_forward=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'volume_T2D_r1': 44.0, 'volume_T2D_recall': '44.0/72.1/80.0', 'volume_T2D_ravg': 65.4}
+12/09/2026 13:36:51 - INFO - __main__ -   ======evaluation--ret%tvas--msrvtt_ret_ret_area_forward====history best step: 1789=======
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'volume_T2D_r1': 44.0, 'volume_T2D_recall': '44.0/72.1/80.0', 'volume_T2D_ravg': 65.4}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_backard=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'forward_r1': 35.3, 'forward_recall': '35.3/63.6/73.7', 'forward_ravg': 57.5}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'volume_ITM_T2D_r1': 55.3, 'volume_ITM_T2D_recall': '55.3/77.0/84.5', 'volume_ITM_T2D_ravg': 72.3, 'volume_ITM_D2T_r1': 51.5, 'volume_ITM_D2T_recall': '51.5/74.6/82.0', 'volume_ITM_D2T_ravg': 69.4}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TV=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'forward_r1': 43.0, 'forward_recall': '43.0/70.4/80.9', 'forward_ravg': 64.8}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_VT=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'forward_r1': 33.0, 'forward_recall': '33.0/61.1/73.4', 'forward_ravg': 55.8}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TA=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'forward_r1': 4.5, 'forward_recall': '4.5/12.5/17.2', 'forward_ravg': 11.4}
+12/09/2026 13:36:51 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_AT=====step 1789--===========
+
+12/09/2026 13:36:51 - INFO - __main__ -   {'forward_r1': 4.7, 'forward_recall': '4.7/11.9/17.2', 'forward_ravg': 11.3}
+12/09/2026 13:37:21 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.410956382751465, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01169839221984148, 'loss_ret%tv%ta--finetune_area/total_loss': 2.782789945602417, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7106273174285889, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3504921495914459}
+12/09/2026 13:37:22 - INFO - __main__ -   [SPEED] step 1800 of 5375: 15.17 s/step over the last 25 steps, 15.06 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:38:04 - INFO - __main__ -   [SPEED] step 1825 of 5375: 1.68 s/step over the last 25 steps, 1.66 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:38:46 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.169015407562256, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02007954940199852, 'loss_ret%tv%ta--finetune_area/total_loss': 2.616497039794922, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7862018346786499, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35879984498023987}
+12/09/2026 13:38:47 - INFO - __main__ -   [SPEED] step 1850 of 5375: 1.74 s/step over the last 25 steps, 1.70 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:39:31 - INFO - __main__ -   [SPEED] step 1875 of 5375: 1.74 s/step over the last 25 steps, 1.69 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:40:13 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.347520351409912, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.023325692862272263, 'loss_ret%tv%ta--finetune_area/total_loss': 2.7377161979675293, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.723181426525116, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3563114106655121}
+12/09/2026 13:40:14 - INFO - __main__ -   [SPEED] step 1900 of 5375: 1.72 s/step over the last 25 steps, 1.66 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:40:57 - INFO - __main__ -   [SPEED] step 1925 of 5375: 1.70 s/step over the last 25 steps, 1.63 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:41:42 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.150649309158325, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.011233492754399776, 'loss_ret%tv%ta--finetune_area/total_loss': 2.5552573204040527, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7473214864730835, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.35394683480262756}
+12/09/2026 13:41:43 - INFO - __main__ -   [SPEED] step 1950 of 5375: 1.85 s/step over the last 25 steps, 1.76 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:42:27 - INFO - __main__ -   [SPEED] step 1975 of 5375: 1.75 s/step over the last 25 steps, 1.65 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:43:09 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.1833250522613525, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.013622099533677101, 'loss_ret%tv%ta--finetune_area/total_loss': 2.5935707092285156, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7457247376441956, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3491010367870331}
+12/09/2026 13:43:10 - INFO - __main__ -   [SPEED] step 2000 of 5375: 1.72 s/step over the last 25 steps, 1.62 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:43:52 - INFO - __main__ -   [SPEED] step 2025 of 5375: 1.70 s/step over the last 25 steps, 1.59 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:44:35 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.227787971496582, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.015752797946333885, 'loss_ret%tv%ta--finetune_area/total_loss': 2.6929454803466797, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8016929626464844, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3522883355617523}
+12/09/2026 13:44:36 - INFO - __main__ -   [SPEED] step 2050 of 5375: 1.74 s/step over the last 25 steps, 1.60 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:45:20 - INFO - __main__ -   [SPEED] step 2075 of 5375: 1.75 s/step over the last 25 steps, 1.60 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:46:01 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.4498655796051025, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.014732721261680126, 'loss_ret%tv%ta--finetune_area/total_loss': 2.8345723152160645, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7197384834289551, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.34976455569267273}
+12/09/2026 13:46:02 - INFO - __main__ -   [SPEED] step 2100 of 5375: 1.71 s/step over the last 25 steps, 1.56 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:46:45 - INFO - __main__ -   [SPEED] step 2125 of 5375: 1.70 s/step over the last 25 steps, 1.53 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:49:04 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.2191829681396484, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.020857688039541245, 'loss_ret%tv%ta--finetune_area/total_loss': 2.7082881927490234, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.8204936385154724, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3522460162639618}
+12/09/2026 13:49:05 - INFO - __main__ -   [SPEED] step 2150 of 5375: 5.61 s/step over the last 25 steps, 5.02 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:49:50 - INFO - __main__ -   [SPEED] step 2175 of 5375: 1.81 s/step over the last 25 steps, 1.61 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:50:32 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.6204099655151367, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.013430820778012276, 'loss_ret%tv%ta--finetune_area/total_loss': 3.008357524871826, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7232016324996948, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3486849367618561}
+12/09/2026 13:50:33 - INFO - __main__ -   [SPEED] step 2200 of 5375: 1.72 s/step over the last 25 steps, 1.52 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:51:16 - INFO - __main__ -   [SPEED] step 2225 of 5375: 1.69 s/step over the last 25 steps, 1.48 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:52:03 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.3920161724090576, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.009399538859724998, 'loss_ret%tv%ta--finetune_area/total_loss': 2.7797951698303223, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7236145734786987, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3452351987361908}
+12/09/2026 13:52:04 - INFO - __main__ -   [SPEED] step 2250 of 5375: 1.95 s/step over the last 25 steps, 1.69 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:52:48 - INFO - __main__ -   [SPEED] step 2275 of 5375: 1.73 s/step over the last 25 steps, 1.49 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:53:29 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.147030830383301, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.013890172354876995, 'loss_ret%tv%ta--finetune_area/total_loss': 2.573108673095703, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7597224116325378, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.34753501415252686}
+12/09/2026 13:53:30 - INFO - __main__ -   [SPEED] step 2300 of 5375: 1.71 s/step over the last 25 steps, 1.46 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:54:14 - INFO - __main__ -   [SPEED] step 2325 of 5375: 1.73 s/step over the last 25 steps, 1.47 h of training steps left, peak GPU memory 22.1 GiB
+12/09/2026 13:54:56 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 2.2255382537841797, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.022404389455914497, 'loss_ret%tv%ta--finetune_area/total_loss': 2.659515380859375, 'loss_ret%tv%ta--finetune_area/loss_sem': 0.7494400143623352, 'loss_ret%tv%ta--finetune_area/loss_unif': -0.3378673493862152}
+12/09/2026 13:54:57 - INFO - __main__ -   [SPEED] step 2350 of 5375: 1.72 s/step over the last 25 steps, 1.44 h of training steps left, peak GPU memory 22.1 GiB

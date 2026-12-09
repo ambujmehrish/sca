@@ -1,0 +1,29 @@
+adapter fix present: utils/grad_checkpoint.py
+FRESH: workdir_pretrain/fixed_h1_no_qweight
+arm    : H1_no_qweight
+config : config/sca/ablations/H1_no_qweight.json
+outdir : workdir_pretrain/fixed_h1_no_qweight
+START=12:39:37
+  | [LoRA] vision_encoder: r=8, wrapped 40 layers
+  | [LoRA] audio_encoder: r=8, wrapped 24 layers
+  | [LoRA] multimodal_encoder: r=8, wrapped 48 layers
+  | [LoRA] 304 adapter tensors at lr 2.0000000000000003e-06; backbones ('vision_encoder', 'audio_encoder', 'multimodal_encoder') frozen
+  | [LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+  | [LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+  | [LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+  | [GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+  | [SPEED] step 50 of 5375: 1.61 s/step over the last 25 steps, 2.38 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 75 of 5375: 1.67 s/step over the last 25 steps, 2.45 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 100 of 5375: 1.50 s/step over the last 25 steps, 2.19 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 125 of 5375: 1.52 s/step over the last 25 steps, 2.22 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 150 of 5375: 1.53 s/step over the last 25 steps, 2.23 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 175 of 5375: 1.54 s/step over the last 25 steps, 2.22 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 200 of 5375: 1.49 s/step over the last 25 steps, 2.15 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 225 of 5375: 1.54 s/step over the last 25 steps, 2.20 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 250 of 5375: 1.53 s/step over the last 25 steps, 2.18 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 275 of 5375: 1.53 s/step over the last 25 steps, 2.17 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 300 of 5375: 1.52 s/step over the last 25 steps, 2.15 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 325 of 5375: 1.51 s/step over the last 25 steps, 2.12 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 350 of 5375: 1.55 s/step over the last 25 steps, 2.16 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 375 of 5375: 2.56 s/step over the last 25 steps, 3.56 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 400 of 5375: 1.53 s/step over the last 25 steps, 2.11 h of training steps left, peak GPU memory 22.1 GiB

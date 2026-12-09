@@ -226,3 +226,41 @@ START=12:41:47
   | [SPEED] step 5325 of 5375: 1.73 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 22.1 GiB
   | [SPEED] step 5350 of 5375: 1.75 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 22.1 GiB
   | [SPEED] step 5375 of 5375: 18.64 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 250/250 [01:21<00:00,  3.06it/s][A100%|██████████| 250/250 [01:21<00:00,  3.06it/s]
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_gramian_value=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'value': 0.4971363842487335}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_forward=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'volume_T2D_r1': 34.8, 'volume_T2D_recall': '34.8/62.2/72.1', 'volume_T2D_ravg': 56.4}
+12/09/2026 15:39:03 - INFO - __main__ -   ======evaluation--ret%tvas--msrvtt_ret_ret_area_forward====history best step: 1789=======
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'volume_T2D_r1': 42.8, 'volume_T2D_recall': '42.8/69.8/79.1', 'volume_T2D_ravg': 63.9}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_backard=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'forward_r1': 30.8, 'forward_recall': '30.8/56.4/66.9', 'forward_ravg': 51.4}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'volume_ITM_T2D_r1': 54.1, 'volume_ITM_T2D_recall': '54.1/74.6/81.8', 'volume_ITM_T2D_ravg': 70.2, 'volume_ITM_D2T_r1': 51.1, 'volume_ITM_D2T_recall': '51.1/72.8/79.3', 'volume_ITM_D2T_ravg': 67.7}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TV=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'forward_r1': 41.0, 'forward_recall': '41.0/69.0/79.5', 'forward_ravg': 63.2}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_VT=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'forward_r1': 31.6, 'forward_recall': '31.6/60.9/72.3', 'forward_ravg': 54.9}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TA=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'forward_r1': 3.8, 'forward_recall': '3.8/9.7/14.6', 'forward_ravg': 9.4}
+12/09/2026 15:39:03 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_AT=====step 5369--===========
+
+12/09/2026 15:39:03 - INFO - __main__ -   {'forward_r1': 3.4, 'forward_recall': '3.4/11.2/16.8', 'forward_ravg': 10.5}
+100%|██████████| 5375/5375 [2:57:30<00:00, 48.07s/it]12/09/2026 15:41:00 - INFO - __main__ -   [SPEED] step 5375 of 5375: 18.64 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 5375/5375 [2:57:30<00:00,  1.98s/it]
+/var/spool/slurmd/job66628341/slurm_script: line 101: 2822348 Terminated              ( tail -n +1 -F "$LOG" 2> /dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' )
+== adapters on the first backward pass:
+[GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+EXIT=0 DONE 15:41:54
+final checkpoint: workdir_pretrain/fixed_g11_train_nomask/ckpt/model_step_5369.pt

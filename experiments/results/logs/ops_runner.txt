@@ -5340,3 +5340,4 @@ collector: committed locally (local results (runner))
 2026-12-09T15:26:15 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=4
 2026-12-09T15:31:31 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=4
 2026-12-09T15:36:36 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=4
+2026-12-09T15:41:43 submitted=0 finished=3 collected=3 invalid=0 | cluster: PENDING=12 RUNNING=1

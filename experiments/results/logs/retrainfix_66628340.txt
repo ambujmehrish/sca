@@ -179,3 +179,88 @@ START=12:39:37
   | [SPEED] step 4150 of 5375: 1.73 s/step over the last 25 steps, 0.59 h of training steps left, peak GPU memory 22.1 GiB
   | [SPEED] step 4175 of 5375: 1.70 s/step over the last 25 steps, 0.57 h of training steps left, peak GPU memory 22.1 GiB
   | [SPEED] step 4200 of 5375: 1.70 s/step over the last 25 steps, 0.56 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4225 of 5375: 1.74 s/step over the last 25 steps, 0.56 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4250 of 5375: 1.71 s/step over the last 25 steps, 0.53 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4275 of 5375: 1.72 s/step over the last 25 steps, 0.53 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4300 of 5375: 5.61 s/step over the last 25 steps, 1.67 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4325 of 5375: 1.84 s/step over the last 25 steps, 0.54 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4350 of 5375: 1.69 s/step over the last 25 steps, 0.48 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4375 of 5375: 1.72 s/step over the last 25 steps, 0.48 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4400 of 5375: 1.72 s/step over the last 25 steps, 0.47 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4425 of 5375: 1.68 s/step over the last 25 steps, 0.44 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4450 of 5375: 1.72 s/step over the last 25 steps, 0.44 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4475 of 5375: 1.74 s/step over the last 25 steps, 0.43 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4500 of 5375: 1.73 s/step over the last 25 steps, 0.42 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4525 of 5375: 1.70 s/step over the last 25 steps, 0.40 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4550 of 5375: 1.73 s/step over the last 25 steps, 0.40 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4575 of 5375: 1.73 s/step over the last 25 steps, 0.38 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4600 of 5375: 2.08 s/step over the last 25 steps, 0.45 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4625 of 5375: 1.73 s/step over the last 25 steps, 0.36 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4650 of 5375: 1.70 s/step over the last 25 steps, 0.34 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4675 of 5375: 1.70 s/step over the last 25 steps, 0.33 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4700 of 5375: 1.71 s/step over the last 25 steps, 0.32 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4725 of 5375: 1.72 s/step over the last 25 steps, 0.31 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4750 of 5375: 1.70 s/step over the last 25 steps, 0.29 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4775 of 5375: 1.73 s/step over the last 25 steps, 0.29 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4800 of 5375: 1.71 s/step over the last 25 steps, 0.27 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4825 of 5375: 1.73 s/step over the last 25 steps, 0.26 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4850 of 5375: 1.69 s/step over the last 25 steps, 0.25 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4875 of 5375: 1.73 s/step over the last 25 steps, 0.24 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4900 of 5375: 1.71 s/step over the last 25 steps, 0.23 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4925 of 5375: 1.69 s/step over the last 25 steps, 0.21 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4950 of 5375: 1.72 s/step over the last 25 steps, 0.20 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 4975 of 5375: 1.70 s/step over the last 25 steps, 0.19 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5000 of 5375: 1.69 s/step over the last 25 steps, 0.18 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5025 of 5375: 1.90 s/step over the last 25 steps, 0.18 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5050 of 5375: 2.79 s/step over the last 25 steps, 0.25 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5075 of 5375: 1.81 s/step over the last 25 steps, 0.15 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5100 of 5375: 1.72 s/step over the last 25 steps, 0.13 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5125 of 5375: 1.75 s/step over the last 25 steps, 0.12 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5150 of 5375: 2.55 s/step over the last 25 steps, 0.16 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5175 of 5375: 1.69 s/step over the last 25 steps, 0.09 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5200 of 5375: 1.89 s/step over the last 25 steps, 0.09 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5225 of 5375: 1.72 s/step over the last 25 steps, 0.07 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5250 of 5375: 1.72 s/step over the last 25 steps, 0.06 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5275 of 5375: 1.72 s/step over the last 25 steps, 0.05 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5300 of 5375: 1.72 s/step over the last 25 steps, 0.04 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5325 of 5375: 1.73 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5350 of 5375: 1.71 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 22.1 GiB
+  | [SPEED] step 5375 of 5375: 18.43 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 250/250 [01:21<00:00,  3.06it/s][A100%|██████████| 250/250 [01:21<00:00,  3.06it/s]
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_gramian_value=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'value': 0.5060833692550659}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_forward=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'volume_T2D_r1': 34.4, 'volume_T2D_recall': '34.4/61.3/71.0', 'volume_T2D_ravg': 55.6}
+12/09/2026 15:36:16 - INFO - __main__ -   ======evaluation--ret%tvas--msrvtt_ret_ret_area_forward====history best step: 5369=======
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'volume_T2D_r1': 34.4, 'volume_T2D_recall': '34.4/61.3/71.0', 'volume_T2D_ravg': 55.6}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_area_backard=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'forward_r1': 24.2, 'forward_recall': '24.2/46.9/58.0', 'forward_ravg': 43.0}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_ret_itm_area=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'volume_ITM_T2D_r1': 54.6, 'volume_ITM_T2D_recall': '54.6/75.4/83.0', 'volume_ITM_T2D_ravg': 71.0, 'volume_ITM_D2T_r1': 48.3, 'volume_ITM_D2T_recall': '48.3/68.7/74.0', 'volume_ITM_D2T_ravg': 63.7}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TV=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'forward_r1': 41.4, 'forward_recall': '41.4/69.3/79.8', 'forward_ravg': 63.5}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_VT=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'forward_r1': 32.4, 'forward_recall': '32.4/60.5/72.2', 'forward_ravg': 55.0}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_TA=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'forward_r1': 6.5, 'forward_recall': '6.5/16.7/24.0', 'forward_ravg': 15.7}
+12/09/2026 15:36:16 - INFO - __main__ -   ====-evaluation--ret%tvas--msrvtt_ret_cosine_AT=====step 5369--===========
+
+12/09/2026 15:36:16 - INFO - __main__ -   {'forward_r1': 4.2, 'forward_recall': '4.2/14.1/20.3', 'forward_ravg': 12.9}
+100%|██████████| 5375/5375 [2:56:54<00:00, 47.26s/it]12/09/2026 15:38:15 - INFO - __main__ -   [SPEED] step 5375 of 5375: 18.43 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 22.1 GiB
+100%|██████████| 5375/5375 [2:56:54<00:00,  1.97s/it]
+/var/spool/slurmd/job66628340/slurm_script: line 101: 1163198 Terminated              ( tail -n +1 -F "$LOG" 2> /dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' )
+== adapters on the first backward pass:
+[GRAD] trainable tensors with gradient after the first backward: audio_encoder 24/48, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 24/48, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 24/48, subtitle_type_embeddings 0/1, vision_encoder 80/160, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+[LoRA] audio_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: 48 of 48 adapter B tensors received gradient
+[LoRA] vision_encoder: 80 of 80 adapter B tensors received gradient
+EXIT=0 DONE 15:39:16
+final checkpoint: workdir_pretrain/fixed_h1_no_qweight/ckpt/model_step_5369.pt

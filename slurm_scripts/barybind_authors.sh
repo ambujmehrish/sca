@@ -114,7 +114,8 @@ for b in $BENCHES; do
 done
 for bench in $BENCHES; do
   cfg="$CFG_DIR/$FS/$bench.json"
-  out="$CODE_DIR/workdir/parity/barybind_${FS}_${bench}"
+  # BB_OUT_SUFFIX: a control cell beside the reported one (e.g. "_chunked"), never over it
+  out="$CODE_DIR/workdir/parity/barybind_${FS}_${bench}${BB_OUT_SUFFIX:-}"
   cell_is_done "$out" "$cfg" && { echo "== [barybind/$FS/$bench] already done, skip"; continue; }
   mkdir -p "$out"
   echo "== [barybind/$FS/$bench] START $(date +%T)  cfg=$cfg"
@@ -142,6 +143,10 @@ print(len(keys), keys[:5])
 PY
 )
   echo "== [barybind/$FS/$bench] missing keys: $miss"
+  if [ -n "${VOLUME_CHUNK_ROWS:-}" ] && ! grep -q "text rows at a time" "$out/run.log"; then
+    echo "== [barybind/$FS/$bench] FAILED: VOLUME_CHUNK_ROWS set but the log never shows the chunked scorer" >&2
+    rc=4
+  fi
   subst=$(grep -cE "returns wrong (image/video|audio)" "$out/run.log" 2>/dev/null)
   echo "== [barybind/$FS/$bench] test clips replaced by the loader: ${subst:-0}"
   if [ "${subst:-0}" -gt 0 ]; then

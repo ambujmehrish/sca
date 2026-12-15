@@ -114,11 +114,15 @@ def train(model, optimizer, train_loader, val_loaders, args, start_step=0, verbo
             from model.lora import check_adapter_gradients, check_trainable_gradients
             check_adapter_gradients(model, LOGGER)
             _m = model.module if hasattr(model, 'module') else model
-            check_trainable_gradients(
-                model, LOGGER,
-                require=(('crossattention', 'itm_head', 'hidden_trans_vision_multimodal',
-                          'hidden_trans_audio_multimodal')
-                         if getattr(_m, 'rerank_only', False) else ()))
+            if getattr(_m, 'rerank_only', False):
+                require = ('crossattention', 'itm_head', 'hidden_trans_vision_multimodal',
+                           'hidden_trans_audio_multimodal')
+            elif getattr(_m, 'use_lora', None) is False:
+                # SCALAR without adapters: the three backbones themselves must train
+                require = ('vision_encoder', 'audio_encoder', 'multimodal_encoder')
+            else:
+                require = ()
+            check_trainable_gradients(model, LOGGER, require=require)
 
         if not run_cfg.use_ddp:
             works = []

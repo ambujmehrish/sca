@@ -47,7 +47,7 @@ def _params(tmp_path, rows):
 
 
 def test_table1_holds_only_usable_rows_and_reads_scalar_from_post_fix_cells():
-    assert 'audiocaps' not in bv.TABLE1_BENCHES
+    assert 'audiocaps' in bv.TABLE1_BENCHES and 'audiocaps' not in bv.ANALYSIS_BENCHES
     names = [m for m, _, _ in bv.TABLE1]
     assert 'HyperGRAM' not in names and not any('reranker' in m for m in names)
     for m, pat, key in bv.TABLE1:
@@ -83,9 +83,9 @@ def test_table1_marks_best_and_second_and_leaves_missing_cells_unmarked(tmp_path
     assert by['SCALAR'][0] == 54.9 and by['SCALAR'][1] is None
     assert bv.ranks(rows)[0] == (54.9, 54.3) and bv.ranks(rows)[1] == (None, None)
     tex = bv.table1_tex(rows)
-    assert 'SCALAR & -- & \\textbf{54.9} & -- & -- & --' in tex
+    assert 'SCALAR & -- & \\textbf{54.9} & -- & -- & -- & --' in tex
     assert 'PMRL & -- & \\underline{54.3}' in tex and 'GRAM & -- & 52.5' in tex
-    assert '99.0' not in tex and 'AudioCaps' not in tex
+    assert '99.0' not in tex
 
 
 def _cell2(root, rel, s1, itm):
@@ -115,3 +115,49 @@ def test_missing_sweep_is_reported_only_when_complete_and_its_control_matches_ta
     assert any('DiDeMo' in r and 'not reported' in r for r in reasons)
     for _, p, _ in bv.MISSING:
         assert p.startswith('fixed/missing/')
+
+
+def _log(root, rel, text):
+    d = os.path.join(root, rel, 'log')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'log.txt'), 'a') as f:
+        f.write(text)
+
+
+def test_audiocaps_counts_only_after_a_run_on_the_reencoded_videos(tmp_path):
+    root = str(tmp_path)
+    rel = 'fixed/sca_fs8_audiocaps'
+    old_run = ("'vision': '/data/AudioCaps/videos'\n"
+               "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': 33.0}\n")
+    _log(root, rel, old_run)
+    reasons = {}
+    assert bv.number(root, 'SCALAR', 'audiocaps', rel, reasons) is None          # old videos only
+    assert bv.AC_PENDING in reasons
+    _log(root, rel, "'vision': '/work/sca_data/AudioCaps_reenc/videos'\n")      # re-run crashed before a result
+    assert bv.number(root, 'SCALAR', 'audiocaps', rel, {}) is None
+    _log(root, rel, "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': 36.4}\n")
+    assert bv.number(root, 'SCALAR', 'audiocaps', rel, {}) == 36.4
+    _log(root, rel, old_run)                                                      # a later run on the old videos
+    assert bv.number(root, 'SCALAR', 'audiocaps', rel, {}) is None
+
+
+def test_barybind_activitynet_needs_the_chunked_scorer_and_a_matching_control(tmp_path):
+    root = str(tmp_path)
+    anet, ctl, ref = 'parity/barybind_fs8_activitynet', bv.BB_CONTROL[0], bv.BB_CONTROL[1]
+    res = lambda s1, itm: ("==== evaluation--ret%tva--x_ret_ret_area_forward========\n{'volume_T2D_r1': " + str(s1) + "}\n"
+                           "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': " + str(itm) + "}\n")
+    _log(root, anet, res(30.0, 53.0))
+    _log(root, ref, res(35.0, 51.3))
+    m = 'BaryBind (T-VA)'
+    assert bv.number(root, m, 'activitynet', anet, {}) is None                    # no chunked-scorer line
+    open(os.path.join(root, anet, 'run.txt'), 'w').write('[run_with_forkserver] ... 512 text rows at a time\n')
+    reasons = {}
+    assert bv.number(root, m, 'activitynet', anet, reasons) is None               # no control yet
+    assert bv.BB_PENDING in reasons
+    _log(root, ctl, res(35.0, 52.0))
+    open(os.path.join(root, ctl, 'run.txt'), 'w').write('... 512 text rows at a time\n')
+    assert bv.number(root, m, 'activitynet', anet, {}) is None                    # control off by 0.7
+    os.remove(os.path.join(root, ctl, 'log', 'log.txt'))
+    _log(root, ctl, res(35.1, 51.2))
+    assert bv.number(root, m, 'activitynet', anet, {}) == 53.0
+    assert bv.number(root, m, 'msrvtt', ref, {}) == 51.3                          # other cells untouched

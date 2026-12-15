@@ -12,13 +12,13 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 
 ## Table 1: 8 test frames, with the parameters each method trains
 
-|  | Trained parameters | MSR-VTT | DiDeMo | ActivityNet | VATEX |
-|---|---|---|---|---|---|
-| VAST (starting point) | -- | 48.0 | 39.5 | 29.2 | 88.6 |
-| GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 |
-| PMRL | 1396.6 M (100%) | 54.3 | **52.4** | 54.1 | 89.6 |
-| BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 |
-| SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** |
+|  | Trained parameters | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
+|---|---|---|---|---|---|---|
+| VAST (starting point) | -- | 48.0 | 39.5 | 29.2 | 88.6 | -- |
+| GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 | -- |
+| PMRL | 1396.6 M (100%) | 54.3 | **52.4** | 54.1 | 89.6 | -- |
+| BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 | -- |
+| SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | -- |
 
 Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 
@@ -37,13 +37,13 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 
 ## First stage: R@1 before reranking, 8 test frames
 
-|  | MSR-VTT | DiDeMo | ActivityNet | VATEX |
-|---|---|---|---|---|
-| VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 |
-| GRAM | 38.7 | 28.2 | 31.0 | 75.6 |
-| PMRL | 31.5 | 28.8 | 30.0 | 53.6 |
-| BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 |
-| SCALAR | 44.4 | 34.7 | 34.7 | 82.6 |
+|  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
+|---|---|---|---|---|---|
+| VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 | -- |
+| GRAM | 38.7 | 28.2 | 31.0 | 75.6 | -- |
+| PMRL | 31.5 | 28.8 | 30.0 | 53.6 | -- |
+| BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 | -- |
+| SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | -- |
 
 The ranking each method hands to its reranker, read from the same evaluation logs as
 Table 1. PMRL's row is the ranking its own code takes the rerank candidates from (text
@@ -115,8 +115,8 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 ## Why a cell is `--`
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
-- BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
-- AudioCaps: 621 of 704 test videos report more frames in their header than they hold, so the loader mis-samples 1-3 of 8 frames for every method (harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.
+- AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
+- BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100; the chunked scorer is used only once its control (MSR-VTT, chunked) reproduces the unchunked MSR-VTT cell, and that has not happened yet.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 
 ## Where each row is read from

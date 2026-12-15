@@ -24,13 +24,17 @@ SCALAR_DIR="${SCALAR_CKPT_DIR:-workdir_pretrain/fixed_t9_qweight_only/ckpt}"
 GRAM="${GRAM_RELEASED_CKPT:-}"
 PMRL="${PMRL_CKPT:-$WORK_ROOT/pmrl_weights/model_ckpts/pmrl_base.pt}"
 BARY="${BB_CKPT:-}"
+# the full fine-tune of SCALAR, once trained (no adapters: every tensor of its checkpoint trains)
+FULLFT_DIR="${FULLFT_CKPT_DIR:-workdir_pretrain/fixed_h2_full_ft/ckpt}"
+FULLFT=$(ls "$FULLFT_DIR"/model_step_*.pt 2>/dev/null | sort -V | tail -1)
 echo "SCALAR   : $SCALAR_DIR"
 echo "GRAM     : ${GRAM:-NOT SET (GRAM_RELEASED_CKPT)}"
 echo "PMRL     : $PMRL"
 echo "BaryBind : ${BARY:-NOT SET (BB_CKPT)}"
 
 python3 scripts/count_trained_params.py --scalar "$SCALAR_DIR" \
-  --all "gram=$GRAM" --all "pmrl=$PMRL" --all "barybind=$BARY"
+  --all "gram=$GRAM" --all "pmrl=$PMRL" --all "barybind=$BARY" \
+  ${FULLFT:+--all "scalar_fullft=$FULLFT"}
 rc=$?
 echo "count_trained_params exit $rc"
 exit $rc

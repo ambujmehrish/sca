@@ -17,6 +17,7 @@ import sys
 
 ENCODERS = ('vision_encoder', 'audio_encoder', 'multimodal_encoder')
 LORA_RE = re.compile(r'\[LoRA\] (\w+): (\d+) of (\d+) adapter B tensors received gradient')
+GRAD_RE = re.compile(r'\[GRAD\] trainable tensors with gradient after the first backward: (.*)$')
 KEPT_RE = re.compile(r'\[DATA-FILTER\] \S+ annotation (\d+) -> kept (\d+)')
 SPEED_RE = re.compile(r'\[SPEED\] step (\d+) of (\d+): ([\d.]+) s/step over the last (\d+) steps, '
                       r'[\d.]+ h of training steps left, peak GPU memory ([\d.]+) GiB')
@@ -35,6 +36,19 @@ def make_smoke_config(full, out, steps):
     c['run_cfg'].pop('save_final', None)
     with open(out, 'w') as f:
         json.dump(c, f, indent=1)
+
+
+def read_grad(path):
+    """{group: (tensors with gradient, trainable tensors)} from the [GRAD] line, {} if none."""
+    out = {}
+    for line in open(path, errors='replace'):
+        m = GRAD_RE.search(line)
+        if m:
+            for part in m.group(1).split(', '):
+                g, frac = part.rsplit(' ', 1)
+                a, b = frac.split('/')
+                out[g.strip()] = (int(a), int(b))
+    return out
 
 
 def read_log(path):
@@ -70,7 +84,17 @@ def full_steps(full, kept=None):
 def report(log, full):
     lora, speed, kept = read_log(log)
     ok = True
+    full_ft = json.load(open(full)).get('model_cfg', {}).get('use_lora') is False
+    grad = read_grad(log) if full_ft else {}
     for enc in ENCODERS:
+        if full_ft:                       # no adapters: the backbone's own tensors must train
+            got = grad.get(enc)
+            if not got or got[0] == 0:
+                print('FAILED: %s tensors with gradient: %s' % (enc, '%d of %d' % got if got else 'no [GRAD] entry'))
+                ok = False
+            else:
+                print('backbone tensors with gradient, %s: %d of %d' % (enc, got[0], got[1]))
+            continue
         got = lora.get(enc)
         if not got or got[0] == 0 or got[0] != got[1]:
             print('FAILED: %s adapters with gradient: %s' % (enc, '%d of %d' % got if got else 'no log line'))

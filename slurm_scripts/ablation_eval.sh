@@ -75,17 +75,23 @@ if [ "$KIND" = sca ]; then
   QW=$(python3 -c "
 import json, sys
 m = json.load(open('$T9_ARM/log/hps.json'))['model_cfg']
-if m.get('sca_frame_slots') or m.get('sca_tau_w', 0.1) != 0.1 or not m.get('use_lora'):
-    sys.exit('FATAL: $T9_ARM uses frame slots, another tau_w or no adapters: no evaluation config here matches it')
-print('yes' if m.get('sca_query_weighting') else 'no')") || exit 2
+if m.get('sca_frame_slots') or m.get('sca_tau_w', 0.1) != 0.1:
+    sys.exit('FATAL: $T9_ARM uses frame slots or another tau_w: no evaluation config here matches it')
+print(('yes' if m.get('sca_query_weighting') else 'no') + (' adapters' if m.get('use_lora') else ' full'))") || exit 2
+  FT=${QW#* }; QW=${QW% *}
   [ "$QW" = yes ] && STD_CFG_DIR=benchmark_eval/configs_qweight
-  echo "query weighting in training: $QW -> scored with $STD_CFG_DIR"
-  grep -h '\[LoRA\] .* adapter B tensors received gradient' "$T9_ARM"/train_run.*.log 2>/dev/null \
+  if [ "$FT" = full ]; then
+    # a full fine-tune: the same evaluation, with no adapters wrapped into the model
+    [ "$QW" = yes ] || { echo "FATAL: a full fine-tune without query weighting has no evaluation config" >&2; exit 2; }
+    STD_CFG_DIR=benchmark_eval/configs_qweight_fullft
+  fi
+  echo "query weighting in training: $QW, $FT -> scored with $STD_CFG_DIR"
+  grep -h '\[LoRA\] .* adapter B tensors received gradient\|\[GRAD\]' "$T9_ARM"/train_run.*.log 2>/dev/null \
     | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
   INIT="$WORK_ROOT/GRAM/code/pretrained_models/VAST_foundation/pretrain_vast/ckpt/model_step_204994.pt"
   python3 scripts/audit_lora_weights.py --require-trained --init "$INIT" \
     --out "experiments/results/harvest/lora_weights_fixed_${NAME}.txt" "$CKPT" \
-    || { echo "FATAL: $CKPT has an encoder whose adapters are all zero -- not a fixed run" >&2; exit 3; }
+    || { echo "FATAL: $CKPT has an encoder that did not train (adapters all zero, or no adapters and no weight changed)" >&2; exit 3; }
 fi
 
 rc_all=0
@@ -97,6 +103,8 @@ if [ "$PART" = std ]; then
     [ "$n" -eq 1 ] || { echo "FATAL: expected one score dump in $out/dumps, found $n" >&2; rc_all=1; }
   done
 else
+  [ "$KIND" = gram ] || [ "${FT:-adapters}" = adapters ] || {
+    echo "FATAL: the missing-modality configs carry adapters; $MODEL is a full fine-tune" >&2; exit 2; }
   [ "$KIND" = gram ] || [ "$QW" = yes ] || {
     echo "FATAL: the missing-modality configs score SCALAR with query weighting; $MODEL was trained without it" >&2; exit 2; }
   if [ "$KIND" = gram ]; then                            # the GRAM side is generated; never stale

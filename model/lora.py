@@ -269,8 +269,8 @@ def check_trainable_gradients(model, logger=None, require=()):
     dead = [g for g in require if g in stats and stats[g][0] == 0]
     if missing or dead:
         raise RuntimeError(
-            'reranker-only training: %s%s. These parameters would not train and the run would '
-            'report a fine-tuned reranker that is the starting one.'
+            'training: %s%s. These parameters would not train and the run would report a '
+            'trained model that is, in that part, its starting one.'
             % ('no trainable tensors in %s; ' % missing if missing else '',
                'no gradient reached %s' % dead if dead else ''))
     return stats

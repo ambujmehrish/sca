@@ -29,13 +29,26 @@ LABEL = {'msrvtt': 'MSR-VTT', 'didemo': 'DiDeMo', 'activitynet': 'ActivityNet', 
          'audiocaps': 'AudioCaps'}
 
 # cells that have a log but whose number must not be used, or that cannot be produced
-BLOCKED = {
-    ('*', 'audiocaps'): 'AudioCaps: 621 of 704 test videos report more frames in their header than '
-                        'they hold, so the loader mis-samples 1-3 of 8 frames for every method '
-                        '(harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.',
-    ('BaryBind (T-VA)', 'activitynet'): 'BaryBind on ActivityNet: its own evaluation code runs out of '
-                                        'memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.',
-}
+BLOCKED = {}
+
+# AudioCaps: 621 of 704 test videos declared more frames in their header than they hold, so every
+# method's loader mis-sampled 1-3 of 8 frames (harvest/frame_counts_audiocaps.txt). The videos are
+# re-encoded (slurm_scripts/reencode_audiocaps.sh) and the configs point there; an AudioCaps cell
+# counts only if its own logs show it was evaluated on the re-encoded copy, after any earlier run.
+AC_NEW, AC_OLD = 'AudioCaps_reenc/videos', '/AudioCaps/videos'
+AC_PENDING = ('AudioCaps: the original test videos mis-state their frame count, so a cell counts only '
+              'once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); '
+              'the cells shown as -- have not been.')
+# BaryBind on ActivityNet: its own code builds one [texts, videos, 3, 512] tensor (41.9 GiB) and
+# runs out of memory. It is scored a block of text rows at a time (scripts/run_with_forkserver.py,
+# VOLUME_CHUNK_ROWS; exact). The cell counts only if its log shows the chunked scorer AND a control
+# -- MSR-VTT scored the same way -- reproduces the unchunked MSR-VTT cell.
+BB_ANET = ('BaryBind (T-VA)', 'activitynet')
+BB_CONTROL = ('parity/barybind_fs8_msrvtt_chunked', 'parity/barybind_fs8_msrvtt')
+BB_CHUNK_LINE = 'text rows at a time'
+BB_PENDING = ('BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100; the '
+              'chunked scorer is used only once its control (MSR-VTT, chunked) reproduces the unchunked '
+              'MSR-VTT cell, and that has not happened yet.')
 PENDING = {
     'SCALAR': 'SCALAR: no checkpoint trained after the adapter fix exists yet. Every earlier SCALAR '
               'run was trained with frozen vision and audio encoders by mistake and is not reported.',
@@ -65,7 +78,10 @@ TABLES = [
 # Table 1 of the paper: the rows and benchmarks that have usable results, with the number of
 # parameters each row's recipe trains (scripts/count_trained_params.py). Third field: the row's
 # key in trained_params.json, or None for a row that is a starting point, not a trained method.
-TABLE1_BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex')
+TABLE1_BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex', 'audiocaps')
+# the ablations and the missing-modality sweep run on the four benchmarks that had usable
+# videos when they were planned
+ANALYSIS_BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex')
 TABLE1 = [
     ('VAST (starting point)', 'rerank_swap/own_vast_%s', None),
     ('GRAM', 'rerank_swap/own_gram_%s', 'gram'),
@@ -84,6 +100,7 @@ ABLATION = [
     ('no mask-agreement loss', 'fixed/abl/g10_mask0_fs8_%s'),
     ('no semantic loss', 'fixed/abl/g8_sem0_fs8_%s'),
     ('no uniformity loss', 'fixed/abl/g6_lambda0_fs8_%s'),
+    ('full fine-tune (no adapters)', 'fixed/abl/h2_full_ft_fs8_%s'),
 ]
 # Missing-modality sweep (slurm_scripts/ablation_eval.sh, part "missing"): a share of the gallery
 # clips loses one modality, the same clips for every model. Third field: the model's Table 1
@@ -114,6 +131,46 @@ def workdir():
     return os.path.join(REPO, 'experiments', 'results', 'cells', 'workdir')
 
 
+def cell_texts(path):
+    """The text of every log a cell holds (ours: log/log*.txt; launchers' copies: run.log / run.txt)."""
+    import glob
+    out = []
+    for f in sorted(glob.glob(os.path.join(path, 'log', 'log*.txt'))) + \
+            [os.path.join(path, n) for n in ('run.log', 'run.txt')]:
+        if os.path.isfile(f):
+            out.append(open(f, errors='replace').read())
+    return out
+
+
+def audiocaps_reencoded(path):
+    """True when the cell's last evaluation ran on the re-encoded AudioCaps videos: in every log the
+    re-encoded path appears after any mention of the original one, and a result follows it."""
+    texts = cell_texts(path)
+    if not any(AC_NEW in t for t in texts):
+        return False
+    for t in texts:
+        new, old = t.rfind(AC_NEW), t.rfind(AC_OLD)
+        if old > new:
+            return False
+        if new >= 0 and t.rfind('ret_itm') < new:
+            return False
+    return True
+
+
+def barybind_chunk_ok(root, path):
+    """The chunked BaryBind cell counts only when its own log shows the chunked scorer and the
+    control (MSR-VTT, chunked) reproduces the unchunked MSR-VTT cell."""
+    if not any(BB_CHUNK_LINE in t for t in cell_texts(path)):
+        return False
+    ctl, ref = (os.path.join(root, r) for r in BB_CONTROL)
+    if not (os.path.isdir(ctl) and os.path.isdir(ref)):
+        return False
+    if not any(BB_CHUNK_LINE in t for t in cell_texts(ctl)):
+        return False
+    a, b = sp.cell(ctl), sp.cell(ref)
+    return all(k in a and k in b and abs(a[k] - b[k]) <= CONTROL_TOL for k in ('itm', 'stage1'))
+
+
 def number(root, method, bench, rel, reasons):
     """The cell's R@1, or None (with the reason recorded) when it has no usable result."""
     for key in ((method, bench), ('*', bench)):
@@ -121,6 +178,12 @@ def number(root, method, bench, rel, reasons):
             reasons.setdefault(BLOCKED[key], None)
             return None
     path = os.path.join(root, rel)
+    if bench == 'audiocaps' and not audiocaps_reencoded(path):
+        reasons.setdefault(AC_PENDING, None)
+        return None
+    if (method, bench) == BB_ANET and not barybind_chunk_ok(root, path):
+        reasons.setdefault(BB_PENDING, None)
+        return None
     v = sp.cell(path).get('itm') if os.path.isdir(path) else None
     if v is None:
         if method in PENDING:
@@ -142,7 +205,7 @@ def ablation(root):
     out = []
     for name, pat in ABLATION:
         cells = []
-        for b in TABLE1_BENCHES:
+        for b in ANALYSIS_BENCHES:
             path = os.path.join(root, pat % b)
             c = sp.cell(path) if os.path.isdir(path) else {}
             cells.append((c.get('stage1'), c.get('itm')))
@@ -296,9 +359,10 @@ def main():
         if upd is not None:
             lines += ['  Of these, %s received at least one update; the rest belong to heads this recipe'
                       % format(upd, ','), '  never calls.']
-    lines += ['- Not in Table 1, because they have no usable result: the AudioCaps column and the HyperGRAM',
-              '  row (reasons below). The reranker fix lowered R@1 on every benchmark and is not part of',
-              '  the method; its row is kept in the next table as a record.', '']
+    lines += ['- Not in Table 1, because it has no usable result: the HyperGRAM row (reason below).',
+              '  AudioCaps cells appear once re-evaluated on the re-encoded videos. The reranker fix',
+              '  lowered R@1 on every benchmark and is not part of the method; its row is kept in the',
+              '  next table as a record.', '']
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(os.path.join(os.path.dirname(args.out), 'table1.tex'), 'w') as f:
         f.write(table1_tex(t1))
@@ -317,7 +381,7 @@ def main():
     body = []
     for name, cells in abl:
         body.append([name] + ['--' if a is None or b is None else '%.1f / %.1f' % (a, b) for a, b in cells])
-    lines += md_table([''] + [LABEL[b] for b in TABLE1_BENCHES], body) + ['']
+    lines += md_table([''] + [LABEL[b] for b in ANALYSIS_BENCHES], body) + ['']
     lines += ['First stage / final R@1, 8 test frames, final checkpoint, one training run per row.', '']
     if any(a is None or b is None for _, cells in abl for a, b in cells):
         reasons.setdefault(ABLATION_PENDING, None)
@@ -326,7 +390,7 @@ def main():
     lines += ['## Missing modality at test time: a share of the gallery clips loses one modality', '']
     body, pending = [], False
     for name, pat, ref in MISSING:
-        for b in TABLE1_BENCHES:
+        for b in ANALYSIS_BENCHES:
             cells = missing_row(root, pat, ref, b, reasons, name)
             pending = pending or cells is None
             body.append([name, LABEL[b]] + (['--'] * len(MISSING_RATES) if cells is None

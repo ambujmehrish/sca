@@ -50,6 +50,9 @@ def report(path, init, out):
                 else:
                     diff += 1
         out.append('%-20s %8d %8d %12.3e | %10d %10d %10d' % (enc, len(b), zero, mx, same + diff, same, diff))
+        if not b and diff == 0:
+            # no adapters (a full fine-tune): then the encoder's own weights must have moved
+            untrained.append(enc)
     out.append('trainable heads (positive control: these should have changed):')
     for k, v in sd.items():
         top = k.split('.')[0]
@@ -83,7 +86,8 @@ def main():
             continue
         dead = report(p, init, lines)
         if dead:
-            bad.append('%s: adapters all zero in %s' % (p, ', '.join(dead)))
+            bad.append('%s: not trained in %s (adapters all zero, or no adapters and no weight changed)'
+                       % (p, ', '.join(dead)))
     text = '\n'.join(lines)
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     open(a.out, 'w').write(text + '\n')

@@ -103,6 +103,7 @@ def test_fsbb_configs_change_only_test_frames(model, bench):
 
 def test_barybind_configs_use_our_data_and_their_model_defaults(monkeypatch):
     monkeypatch.setenv('DATA_ROOT', '/data')
+    monkeypatch.setenv('WORK_ROOT', '/work')        # the re-encoded AudioCaps copy lives there
     monkeypatch.setenv('SCA_CACHE_ROOT', '/cache')
     mpc = _mpc()
     for fs, frames in mpc.FRAMESETS.items():

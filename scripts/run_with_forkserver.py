@@ -44,6 +44,49 @@ def find_script(argv):
     return None, argv
 
 
+VOLUME_FUNCS = ('volume_computation2', 'volume_computation3', 'volume_computation4',
+                'volume_computation5')
+
+
+def chunk_rows(fn, rows):
+    """fn(language, *others) -> [B1, B2], computed `rows` language rows at a time.
+
+    Exact: every output row i depends only on language[i] and the full gallery, so evaluating
+    rows in blocks and concatenating gives the same matrix -- the same arithmetic per entry,
+    only never the whole [B1, B2, k, D] intermediate at once."""
+    import functools
+    import torch
+
+    @functools.wraps(fn)
+    def wrapped(language, *others):
+        if language.shape[0] <= rows:
+            return fn(language, *others)
+        return torch.cat([fn(language[i:i + rows], *others)
+                          for i in range(0, language.shape[0], rows)], dim=0)
+    wrapped.chunk_rows = rows
+    return wrapped
+
+
+def chunk_volume_functions(rows):
+    """Opt-in (VOLUME_CHUNK_ROWS): their utils/volume.py builds one [B1, B2, k, D] tensor for the
+    whole test set, which needs 41.9 GiB on ActivityNet and does not fit a 64 GB A100. Replace
+    the functions in their module before anything imports them; their file is not edited."""
+    import importlib
+    vol = importlib.import_module('utils.volume')
+    done = []
+    for name in VOLUME_FUNCS:
+        fn = getattr(vol, name, None)
+        if fn is None or getattr(fn, 'chunk_rows', None):
+            continue
+        setattr(vol, name, chunk_rows(fn, rows))
+        done.append(name)
+    if not done:
+        sys.exit('FATAL: VOLUME_CHUNK_ROWS is set but %s defines none of %s'
+                 % (getattr(vol, '__file__', 'utils.volume'), ', '.join(VOLUME_FUNCS)))
+    print('[run_with_forkserver] %s from %s scored %d text rows at a time (exact: each score '
+          'depends only on its own row)' % (', '.join(done), vol.__file__, rows), flush=True)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit('usage: run_with_forkserver.py [--local-rank=N] <script.py> [args...]')
@@ -70,6 +113,13 @@ def main():
     # Their run.py reads sys.argv through utils/args.py and expects argv[0] to be itself.
     # --local-rank stays in the arguments: their code needs it.
     sys.argv = [script] + rest
+    rows = os.environ.get('VOLUME_CHUNK_ROWS', '')
+    if rows:
+        if not rows.isdigit() or int(rows) < 1:
+            sys.exit('FATAL: VOLUME_CHUNK_ROWS=%r is not a positive row count' % rows)
+        # their run.py imports utils.* relative to its own directory (the cwd)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
+        chunk_volume_functions(int(rows))
     runpy.run_path(script, run_name='__main__')
 
 

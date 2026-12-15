@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BENCHES = ('msrvtt', 'didemo', 'activitynet', 'vatex')
 DEPTHS = (5, 10, 20, 50)
 REPORTED = 'T9_qweight_only'
-ARMS = ('H1_no_qweight', 'G11_train_nomask', 'G10_mask0', 'G8_sem0', 'G6_lambda0')
+ARMS = ('H1_no_qweight', 'G11_train_nomask', 'G10_mask0', 'G8_sem0', 'G6_lambda0', 'H2_full_ft')
 # model key -> directory holding its one rerank_*.pt for a benchmark (under workdir/)
 MODELS = {'scalar': 'fixed/abl/%s_fs8_%%s/dumps' % REPORTED.lower(),
           'gram': 'rerank_swap/dumps/gram_%s',

@@ -103,9 +103,16 @@ echo "== adapters on the first backward pass:"
 grep -h '\[LoRA\] .* adapter B tensors received gradient\|\[GRAD\]' "$OUT"/train_run.*.log | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
 echo "EXIT=$rc DONE $(date +%T)"
 [ $rc -eq 0 ] || exit $rc
+FULL_FT=$(python3 -c "import json,sys; print('yes' if json.load(open(sys.argv[1]))['model_cfg'].get('use_lora') is False else 'no')" "$FULL_CFG")
 for enc in vision_encoder audio_encoder multimodal_encoder; do
-  grep -h "\[LoRA\] $enc: " "$OUT"/train_run.*.log | grep -qv ": 0 of " \
-    || { echo "FATAL: no log line shows $enc's adapters receiving gradient" >&2; exit 3; }
+  if [ "$FULL_FT" = yes ]; then
+    # no adapters: the [GRAD] line must show the backbone's own tensors receiving gradient
+    grep -h '\[GRAD\]' "$OUT"/train_run.*.log | grep -oE "$enc [0-9]+/[0-9]+" | grep -qvE "^$enc 0/" \
+      || { echo "FATAL: no [GRAD] entry shows $enc's own tensors receiving gradient" >&2; exit 3; }
+  else
+    grep -h "\[LoRA\] $enc: " "$OUT"/train_run.*.log | grep -qv ": 0 of " \
+      || { echo "FATAL: no log line shows $enc's adapters receiving gradient" >&2; exit 3; }
+  fi
 done
 if [ -n "$SMOKE" ]; then
   python3 scripts/project_run_length.py "$LOG" "$FULL_CFG" || exit 3

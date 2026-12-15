@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-15-eval-seed52",
+ "what": "Seed run evaluation: seed 52, 8 frames, 4 benchmarks, score matrices saved",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "S2_t9_seed52",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-15-train-seed52"
+ ],
+ "collect": true
+}

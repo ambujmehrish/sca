@@ -135,14 +135,14 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8
+   "PENDING": 12
   },
   "ended_24h": [],
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "20605",
-    "name": "fact-wavedec",
+    "jobid": "20599",
+    "name": "fact-stage-a",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
@@ -151,8 +151,8 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "20599",
-    "name": "fact-stage-a",
+    "jobid": "20605",
+    "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
@@ -218,6 +218,46 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31301",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T13:07:37",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31302",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T13:07:37",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31304",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31303",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
    }
   ]
  },
@@ -395,7 +435,11 @@
   "2026-12-07-b-train-sem0",
   "2026-12-07-count-params",
   "2026-12-07-diag-neighbours",
-  "2026-12-07-diag-params"
+  "2026-12-07-diag-params",
+  "2026-12-15-eval-seed51",
+  "2026-12-15-eval-seed52",
+  "2026-12-15-train-seed51",
+  "2026-12-15-train-seed52"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -2680,7 +2724,63 @@
    "submit_error": null,
    "submitted": "2026-12-07T09:25:08",
    "waiting_for": null
+  },
+  "2026-12-15-eval-seed51": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "31303",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-15T12:52:00",
+   "waiting_for": null
+  },
+  "2026-12-15-eval-seed52": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "31304",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-15T12:52:00",
+   "waiting_for": null
+  },
+  "2026-12-15-train-seed51": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "31301",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-15T12:52:00",
+   "waiting_for": null
+  },
+  "2026-12-15-train-seed52": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "31302",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-15T12:52:00",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-15T12:05:33"
+ "updated": "2026-12-15T13:07:30"
 }

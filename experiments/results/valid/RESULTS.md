@@ -54,11 +54,11 @@ against its fused video-audio-subtitle feature). Table 1 is the final result.
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX |
 |---|---|---|---|---|
 | SCALAR (reported) | 44.4 / 54.9 | 34.7 / 50.0 | 34.7 / 55.9 | 82.6 / 90.3 |
-| uniform centroid (no query weighting) | -- | -- | -- | -- |
-| no masked training views | -- | -- | -- | -- |
-| no mask-agreement loss | -- | -- | -- | -- |
-| no semantic loss | -- | -- | -- | -- |
-| no uniformity loss | -- | -- | -- | -- |
+| uniform centroid (no query weighting) | 34.4 / 54.6 | 26.5 / 50.2 | 25.8 / 54.6 | 70.1 / 90.0 |
+| no masked training views | 34.8 / 54.1 | 28.7 / 50.3 | 27.4 / 54.6 | 66.8 / 90.5 |
+| no mask-agreement loss | 45.0 / 54.9 | 33.6 / 50.0 | 32.4 / 55.7 | 80.3 / 90.3 |
+| no semantic loss | 44.7 / 54.5 | 36.2 / 50.0 | 38.7 / 55.8 | 83.1 / 91.2 |
+| no uniformity loss | 44.3 / 54.7 | 35.7 / 50.2 | 38.0 / 56.0 | 82.1 / 90.7 |
 
 First stage / final R@1, 8 test frames, final checkpoint, one training run per row.
 
@@ -74,10 +74,10 @@ First stage / final R@1, 8 test frames, final checkpoint, one training run per r
 | GRAM | DiDeMo | 28.2 / 50.8 | 24.8 / 45.1 | 22.0 / 39.7 | 19.7 / 33.0 | 18.1 / 29.8 |
 | GRAM | ActivityNet | 31.0 / 56.3 | 27.1 / 48.3 | 23.6 / 41.5 | 20.8 / 35.5 | 19.5 / 32.3 |
 | GRAM | VATEX | 75.6 / 90.0 | 69.8 / 82.8 | 61.7 / 72.9 | 53.1 / 61.9 | 51.5 / 57.8 |
-| SCALAR, no masked training views | MSR-VTT | -- | -- | -- | -- | -- |
-| SCALAR, no masked training views | DiDeMo | -- | -- | -- | -- | -- |
-| SCALAR, no masked training views | ActivityNet | -- | -- | -- | -- | -- |
-| SCALAR, no masked training views | VATEX | -- | -- | -- | -- | -- |
+| SCALAR, no masked training views | MSR-VTT | 34.8 / 54.1 | 31.1 / 46.9 | 28.5 / 40.1 | 25.1 / 35.1 | 23.1 / 31.4 |
+| SCALAR, no masked training views | DiDeMo | 28.7 / 50.5 | 27.1 / 44.6 | 25.0 / 39.2 | 21.4 / 32.6 | 20.8 / 30.4 |
+| SCALAR, no masked training views | ActivityNet | 27.4 / 54.6 | 24.9 / 47.2 | 22.8 / 39.4 | 21.0 / 33.2 | 20.6 / 30.4 |
+| SCALAR, no masked training views | VATEX | 66.8 / 90.5 | 62.6 / 84.5 | 52.7 / 72.4 | 44.3 / 61.0 | 38.7 / 56.8 |
 
 First stage / final R@1, 8 test frames. The same clips are masked for every model, and a
 higher rate masks a superset of a lower one. The 0% column must reproduce Table 1 within
@@ -116,8 +116,6 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100 (a 41.9 GiB allocation), at 8 and at 32 frames.
-- Ablation arms without numbers: not trained and evaluated yet.
-- Missing-modality rows without numbers: the sweep has not finished for them (the no-masked-views arm also has to be trained first).
 - AudioCaps: 621 of 704 test videos report more frames in their header than they hold, so the loader mis-samples 1-3 of 8 frames for every method (harvest/frame_counts_audiocaps.txt). Needs the videos re-encoded and a re-run.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 

@@ -137,7 +137,16 @@
   "counts": {
    "PENDING": 12
   },
-  "ended_24h": [],
+  "ended_24h": [
+   {
+    "elapsed": "00:00:02",
+    "end": "2026-12-15T18:03:18",
+    "exit": "0:0",
+    "jobid": "50851",
+    "name": "wrap",
+    "state": "COMPLETED"
+   }
+  ],
   "squeue": [
    {
     "elapsed": "0:00",
@@ -2782,5 +2791,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-15T17:16:19"
+ "updated": "2026-12-15T18:18:17"
 }

@@ -5405,3 +5405,15 @@ collector: committed locally (local results (runner))
 2026-12-15T11:49:28 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
 2026-12-15T11:54:34 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
 2026-12-15T12:00:26 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:05:33 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:10:54 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:15:59 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:21:06 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:26:13 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:31:21 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:36:32 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:41:40 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:46:49 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=8
+2026-12-15T12:52:00 submitted=4 finished=0 collected=0 invalid=0 | cluster: PENDING=12
+2026-12-15T12:57:12 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12
+2026-12-15T13:02:22 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12

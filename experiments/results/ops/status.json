@@ -221,21 +221,21 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "31302",
+    "jobid": "31301",
     "name": "retrainfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-15T15:12:21",
     "state": "PENDING",
     "time_limit": "5:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "31301",
+    "jobid": "31302",
     "name": "retrainfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-15T15:12:21",
     "state": "PENDING",
     "time_limit": "5:00:00"
    },
@@ -2782,5 +2782,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-15T14:10:18"
+ "updated": "2026-12-15T15:12:17"
 }

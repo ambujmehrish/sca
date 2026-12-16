@@ -135,8 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 29,
-   "RUNNING": 7
+   "PENDING": 21,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -145,6 +145,102 @@
     "exit": "0:0",
     "jobid": "50851",
     "name": "wrap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:27:35",
+    "end": "2026-12-16T11:41:14",
+    "exit": "0:0",
+    "jobid": "86892",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:30",
+    "end": "2026-12-16T11:44:12",
+    "exit": "0:0",
+    "jobid": "86899",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:19",
+    "end": "2026-12-16T11:47:07",
+    "exit": "0:0",
+    "jobid": "86905",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:29:36",
+    "end": "2026-12-16T11:43:15",
+    "exit": "0:0",
+    "jobid": "86909",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:24",
+    "end": "2026-12-16T11:47:12",
+    "exit": "0:0",
+    "jobid": "86914",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:12",
+    "end": "2026-12-16T11:48:55",
+    "exit": "0:0",
+    "jobid": "86928",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:30:19",
+    "end": "2026-12-16T11:43:58",
+    "exit": "0:0",
+    "jobid": "86940",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:18",
+    "end": "2026-12-16T11:47:06",
+    "exit": "0:0",
+    "jobid": "86942",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:17",
+    "end": "2026-12-16T11:49:00",
+    "exit": "0:0",
+    "jobid": "86944",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:37:50",
+    "end": "2026-12-16T11:51:29",
+    "exit": "0:0",
+    "jobid": "86947",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:47",
+    "end": "2026-12-16T11:54:27",
+    "exit": "0:0",
+    "jobid": "86957",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:32",
+    "end": "2026-12-16T12:01:53",
+    "exit": "0:0",
+    "jobid": "86958",
+    "name": "echo_restore_cpu",
     "state": "COMPLETED"
    },
    {
@@ -157,6 +253,26 @@
    }
   ],
   "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "31302",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31301",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
    {
     "elapsed": "0:00",
     "jobid": "87058",
@@ -269,86 +385,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "86958",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86957",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86944",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86942",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86928",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86914",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86905",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86899",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "86885",
     "name": "echo_restore_cpu",
     "nodes": "1",
@@ -409,26 +445,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "31301",
-    "name": "retrainfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-16T11:38:06",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "31302",
-    "name": "retrainfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-16T11:38:06",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "31304",
     "name": "ablev",
     "nodes": "1",
@@ -448,7 +464,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "1:04:55",
+    "elapsed": "2:07:09",
     "jobid": "20599",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -458,7 +474,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:04:55",
+    "elapsed": "2:07:09",
     "jobid": "20605",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -468,51 +484,11 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "24:27",
+    "elapsed": "1:26:41",
     "jobid": "86872",
     "name": "echo_restore_cpu",
     "nodes": "1",
     "reason_or_nodelist": "lrdn0496",
-    "start": "2026-12-16T11:13:39",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "24:27",
-    "jobid": "86892",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0525",
-    "start": "2026-12-16T11:13:39",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "24:27",
-    "jobid": "86909",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn1291",
-    "start": "2026-12-16T11:13:39",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "24:27",
-    "jobid": "86940",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2164",
-    "start": "2026-12-16T11:13:39",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "24:27",
-    "jobid": "86947",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2661",
     "start": "2026-12-16T11:13:39",
     "state": "RUNNING",
     "time_limit": "4:00:00"
@@ -3040,5 +3016,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T11:38:03"
+ "updated": "2026-12-16T12:40:16"
 }

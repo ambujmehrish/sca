@@ -135,7 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12
+   "PENDING": 10,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -148,26 +149,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "20605",
-    "name": "fact-wavedec",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "20599",
-    "name": "fact-stage-a",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "20610",
@@ -267,6 +248,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "2:45",
+    "jobid": "20599",
+    "name": "fact-stage-a",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3008",
+    "start": "2026-12-16T10:33:11",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "2:45",
+    "jobid": "20605",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3021",
+    "start": "2026-12-16T10:33:11",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -2791,5 +2792,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T09:34:00"
+ "updated": "2026-12-16T10:35:53"
 }

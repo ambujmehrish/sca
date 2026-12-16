@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 18,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -145,6 +145,30 @@
     "exit": "0:0",
     "jobid": "50851",
     "name": "wrap",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:39:54",
+    "end": "2026-12-16T12:53:33",
+    "exit": "0:0",
+    "jobid": "86872",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:43",
+    "end": "2026-12-16T13:03:58",
+    "exit": "0:0",
+    "jobid": "86878",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:50",
+    "end": "2026-12-16T13:14:35",
+    "exit": "0:0",
+    "jobid": "86885",
+    "name": "echo_restore_cpu",
     "state": "COMPLETED"
    },
    {
@@ -375,36 +399,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "87016",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86885",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "86878",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "20601",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -464,7 +458,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "2:07:09",
+    "elapsed": "3:09:52",
     "jobid": "20599",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -474,7 +468,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:07:09",
+    "elapsed": "3:09:52",
     "jobid": "20605",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -484,12 +478,12 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:26:41",
-    "jobid": "86872",
-    "name": "echo_restore_cpu",
+    "elapsed": "24:38",
+    "jobid": "87016",
+    "name": "echo_restore_gpu",
     "nodes": "1",
-    "reason_or_nodelist": "lrdn0496",
-    "start": "2026-12-16T11:13:39",
+    "reason_or_nodelist": "lrdn1887",
+    "start": "2026-12-16T13:18:25",
     "state": "RUNNING",
     "time_limit": "4:00:00"
    }
@@ -3016,5 +3010,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T12:40:16"
+ "updated": "2026-12-16T13:42:52"
 }

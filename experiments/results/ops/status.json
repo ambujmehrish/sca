@@ -458,7 +458,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:15:21",
+    "elapsed": "6:17:52",
     "jobid": "20599",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -468,7 +468,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:15:21",
+    "elapsed": "6:17:52",
     "jobid": "20605",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -3000,5 +3000,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T15:48:15"
+ "updated": "2026-12-16T16:50:56"
 }

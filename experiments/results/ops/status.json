@@ -346,6 +346,14 @@
     "jobid": "87058",
     "name": "echo_restore_cpu",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:28",
+    "end": "2026-12-16T15:01:16",
+    "exit": "0:0",
+    "jobid": "98106",
+    "name": "echo_restore_cpu",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -368,6 +376,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31304",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "31303",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
    },
    {
     "elapsed": "0:00",
@@ -430,27 +458,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "31304",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "31303",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "4:12:29",
+    "elapsed": "5:15:21",
     "jobid": "20599",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -460,7 +468,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:12:29",
+    "elapsed": "5:15:21",
     "jobid": "20605",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -2992,5 +3000,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T14:45:32"
+ "updated": "2026-12-16T15:48:15"
 }

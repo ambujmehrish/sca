@@ -135,8 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 18,
-   "RUNNING": 3
+   "PENDING": 10,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -274,6 +274,78 @@
     "jobid": "86964",
     "name": "echo_restore_cpu",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:36:42",
+    "end": "2026-12-16T13:55:07",
+    "exit": "0:0",
+    "jobid": "87016",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:06:18",
+    "end": "2026-12-16T14:02:51",
+    "exit": "0:0",
+    "jobid": "87025",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:24",
+    "end": "2026-12-16T14:27:45",
+    "exit": "0:0",
+    "jobid": "87030",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:06",
+    "end": "2026-12-16T14:27:27",
+    "exit": "0:0",
+    "jobid": "87035",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:22:45",
+    "end": "2026-12-16T14:27:06",
+    "exit": "0:0",
+    "jobid": "87037",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:06",
+    "end": "2026-12-16T14:27:27",
+    "exit": "0:0",
+    "jobid": "87043",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:22:34",
+    "end": "2026-12-16T14:26:55",
+    "exit": "0:0",
+    "jobid": "87050",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:05:44",
+    "end": "2026-12-16T14:40:05",
+    "exit": "0:0",
+    "jobid": "87054",
+    "name": "echo_restore_gpu",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:53",
+    "end": "2026-12-16T14:43:08",
+    "exit": "1:0",
+    "jobid": "87058",
+    "name": "echo_restore_cpu",
+    "state": "FAILED"
    }
   ],
   "squeue": [
@@ -299,16 +371,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "87058",
-    "name": "echo_restore_cpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "20610",
     "name": "fact-eval-base",
     "nodes": "1",
@@ -326,76 +388,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87054",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "3:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87050",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87043",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87037",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87035",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87030",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "87025",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
@@ -458,7 +450,7 @@
     "time_limit": "1:15:00"
    },
    {
-    "elapsed": "3:09:52",
+    "elapsed": "4:12:29",
     "jobid": "20599",
     "name": "fact-stage-a",
     "nodes": "1",
@@ -468,7 +460,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:09:52",
+    "elapsed": "4:12:29",
     "jobid": "20605",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -476,16 +468,6 @@
     "start": "2026-12-16T10:33:11",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "24:38",
-    "jobid": "87016",
-    "name": "echo_restore_gpu",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn1887",
-    "start": "2026-12-16T13:18:25",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
    }
   ]
  },
@@ -3010,5 +2992,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-16T13:42:52"
+ "updated": "2026-12-16T14:45:32"
 }

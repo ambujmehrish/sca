@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-23-fullft-params",
+ "what": "read-only: parameter counts again, now including the full fine-tune checkpoint",
+ "script": "count_params.sh",
+ "env": {
+  "GRAM_RELEASED_CKPT": "/leonardo_work/AIFAC_S07_041/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "after": [
+  "2026-12-23-fullft-train"
+ ],
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

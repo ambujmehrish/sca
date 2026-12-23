@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-23-fullft-train",
+ "what": "SCALAR full fine-tune ablation (H2_full_ft: reported config without adapters, every backbone trained); timing run: 1.76 s/step, 40.2 GiB",
+ "script": "retrain_fixed.sh",
+ "env": {
+  "FIX_ARM": "H2_full_ft"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

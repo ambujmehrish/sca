@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-23-fullft-eval",
+ "what": "Full fine-tune ablation evaluation: 8 frames, 4 benchmarks, final checkpoint, score matrices saved",
+ "script": "ablation_eval.sh",
+ "env": {
+  "ABL_MODEL": "H2_full_ft",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "after": [
+  "2026-12-23-fullft-train"
+ ],
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

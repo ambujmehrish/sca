@@ -1,0 +1,14 @@
+{
+ "script": "analyze_dumps.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true,
+ "id": "2026-12-23-analysis-fullft",
+ "what": "read-only: rerank depth, paired tests and tie check including the full fine-tune arm",
+ "after": [
+  "2026-12-23-fullft-eval"
+ ],
+ "after_mode": "afterany"
+}

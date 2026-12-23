@@ -110,3 +110,17 @@ def test_dumps_in_a_different_order_are_not_compared(tmp_path):
         ad.DEPTHS = old
     assert 'scalar vs gram' not in res['paired']
     assert 'scalar vs gram/vatex' in res['missing']
+
+
+def test_tie_range_brackets_any_sort_order_of_equal_scores():
+    # query 0: correct clip strictly best; query 1: a duplicated clip scores exactly like the
+    # correct one (stage 1 and reranker), so R@1 depends on how a sort orders equal values
+    dual = torch.tensor([[0.9, 0.2, 0.1, 0.0], [0.7, 0.7, 0.1, 0.0], [0.1, 0.2, 0.9, 0.0],
+                         [0.1, 0.2, 0.3, 0.9]])
+    itm = torch.tensor([[0.9, 0.1, 0.1, 0.1], [0.6, 0.6, 0.1, 0.1], [0.1, 0.1, 0.8, 0.1],
+                        [0.1, 0.1, 0.1, 0.8]])
+    d = _dump(dual, itm, k=3)
+    t = ad.ties(d)
+    assert t['final'] == [75.0, 100.0] and t['first_stage'] == [75.0, 100.0]
+    lo, hi = ad.tie_bounds(dual, torch.tensor([0, 1, 2, 3]))
+    assert lo.tolist() == [True, False, True, True] and hi.tolist() == [True, True, True, True]

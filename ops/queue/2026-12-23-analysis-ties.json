@@ -1,0 +1,10 @@
+{
+ "script": "analyze_dumps.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "collect": true,
+ "id": "2026-12-23-analysis-ties",
+ "what": "read-only: rerank depth and paired tests again, now with the R@1 range over tie orders and a check that each logged R@1 lies in it (DiDeMo 51.0 vs 50.8)"
+}

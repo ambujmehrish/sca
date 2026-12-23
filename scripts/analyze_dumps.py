@@ -38,6 +38,10 @@ MODELS = {'scalar': 'fixed/abl/%s_fs8_%%s/dumps' % REPORTED.lower(),
           'vast': 'rerank_swap/dumps/vast_%s'}
 MODELS.update({a: 'fixed/abl/%s_fs8_%%s/dumps' % a.lower() for a in ARMS})
 PAIRS = [('scalar', 'gram'), ('scalar', 'vast')] + [(a, 'scalar') for a in ARMS]
+# the evaluation cell whose run wrote each dump (its log holds the R@1 that run reported)
+LOGGED = {'scalar': 'fixed/abl/%s_fs8_%%s' % REPORTED.lower(),
+          'gram': 'rerank_swap/own_gram_%s', 'vast': 'rerank_swap/own_vast_%s'}
+LOGGED.update({a: 'fixed/abl/%s_fs8_%%s' % a.lower() for a in ARMS})
 
 
 def load(root, model, bench):
@@ -65,6 +69,34 @@ def hits(dump, k):
     final = (score.argsort(dim=1, descending=True) == gt_cols.unsqueeze(1)).float().argmax(dim=1) == 0
     stage1 = (dual.argsort(dim=1, descending=True) == gt_cols.unsqueeze(1)).float().argmax(dim=1) == 0
     return final, mask.gather(1, gt_cols.unsqueeze(1)).squeeze(1), stage1
+
+
+def tie_bounds(score, gt_cols):
+    """Per query: (correct clip strictly above every other clip, correct clip at least level with
+    every other clip). The two differ only where another gallery column has exactly the correct
+    clip's score -- e.g. a duplicated gallery clip, whose copies score identically. There the
+    rank depends on how a sort orders equal values, which the evaluation (GPU, ascending
+    distance) and this script (CPU, descending score) need not do alike."""
+    import torch
+    gt = score.gather(1, gt_cols.unsqueeze(1)).squeeze(1)
+    others = score.clone()
+    others.scatter_(1, gt_cols.unsqueeze(1), float('-inf'))
+    best = others.max(dim=1).values
+    return gt > best, gt >= best
+
+
+def ties(dump):
+    """R@1 range over tie orders, final (k = saved depth) and first stage, in percent."""
+    from sweep_rerank_depth import at_depth
+    from sweep_score_fusion import gt_maps
+    dual, itm = dump['dual'].float(), dump['itm_fwd'].float()
+    gt_cols, _ = gt_maps(dump['ids'], dump['ids_txt'])
+    score, _ = at_depth(dual, itm, min(int(dump['itm_rerank_num']), dual.shape[1]), 'forward')
+    out = {}
+    for stage, m in (('final', score), ('first_stage', dual)):
+        lo, hi = tie_bounds(m, gt_cols)
+        out[stage] = [round(100.0 * lo.float().mean().item(), 2), round(100.0 * hi.float().mean().item(), 2)]
+    return out
 
 
 def sign_test(n_a, n_b):
@@ -111,6 +143,19 @@ def analyse(root):
             rows[str(k)] = {'r1': round(100.0 * final.float().mean().item(), 2),
                             'candidates': round(100.0 * cand.float().mean().item(), 2)}
         out['depth'].setdefault(m, {})[b] = rows
+        t = ties(d)
+        logged = {}
+        cell = os.path.join(root, LOGGED[m] % b)
+        if os.path.isdir(cell):
+            import summarize_parity as sp
+            c = sp.cell(cell)
+            logged = {'final': c.get('itm'), 'first_stage': c.get('stage1')}
+        _, _, s1 = hits(d, DEPTHS[-1])
+        recomputed = {'final': rows[str(DEPTHS[-1])]['r1'], 'first_stage': round(100.0 * s1.float().mean().item(), 2)}
+        out.setdefault('ties', {}).setdefault(m, {})[b] = {
+            st: {'range': t[st], 'recomputed': recomputed[st], 'logged': logged.get(st),
+                 'logged_in_range': None if logged.get(st) is None else
+                 bool(t[st][0] - 0.05 <= logged[st] <= t[st][1] + 0.05)} for st in t}
     for a, c in PAIRS:
         for b in BENCHES:
             if (a, b) not in dumps or (c, b) not in dumps:
@@ -144,6 +189,20 @@ def render(res):
                 lines.append('  %-12s %-11s %5.1f  %5.1f  %+5.1f  [%+5.1f, %+5.1f]  %4d / %4d  p=%.4f  (%d queries)' % (
                     b, stage, s['a'], s['b'], s['diff'], s['ci95'][0], s['ci95'][1], s['a_only'], s['b_only'],
                     s['p_sign'], s['queries']))
+    if res.get('ties'):
+        lines += ['', 'Ties: R@1 over every order of equal scores [strict, lenient], this script\'s recomputation,',
+                  'and the R@1 the evaluation run that wrote the dump logged. Where the range is wider than',
+                  'one point the correct clip shares its score with another clip (duplicated gallery clips',
+                  'score identically). The logged value must lie in the range.', '']
+        for m, per in res['ties'].items():
+            lines.append(m)
+            for b, r in per.items():
+                lines.append('  %-12s ' % b + '   '.join(
+                    '%s [%5.1f, %5.1f] recomputed %5.1f logged %s%s' % (
+                        st, r[st]['range'][0], r[st]['range'][1], r[st]['recomputed'],
+                        '--' if r[st]['logged'] is None else '%.1f' % r[st]['logged'],
+                        '' if r[st]['logged_in_range'] in (None, True) else '  OUTSIDE')
+                    for st in ('final', 'first_stage')))
     if res['missing']:
         lines += ['', 'No dump (not analysed):'] + ['  %s: %s' % kv for kv in sorted(res['missing'].items())]
     return '\n'.join(lines) + '\n'

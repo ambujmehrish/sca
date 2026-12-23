@@ -1,0 +1,8 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/msrvtt/descs_ret_test.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/didemo/descs_ret_test.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/DiDeMo/audios
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/vatex/descs_ret_test_431.json:/leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/audios
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/audiocaps_tva_annotation.json:/leonardo_work/AIFAC_S07_041/sca_data/AudioCaps_reenc/audios

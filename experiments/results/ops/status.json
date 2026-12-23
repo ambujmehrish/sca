@@ -135,10 +135,18 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 11,
+   "PENDING": 10,
    "RUNNING": 1
   },
   "ended_24h": [
+   {
+    "elapsed": "00:22:44",
+    "end": "2026-12-23T17:44:13",
+    "exit": "0:0",
+    "jobid": "228812",
+    "name": "reenc_ac",
+    "state": "COMPLETED"
+   },
    {
     "elapsed": "00:05:59",
     "end": "2026-12-23T17:30:30",
@@ -162,8 +170,8 @@
     "jobid": "228817_[1]",
     "name": "fsparity",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T19:16:55",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -172,10 +180,30 @@
     "jobid": "228813",
     "name": "evalfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T19:01:56",
     "state": "PENDING",
     "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "228820_[0-1]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T19:24:33",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "228818_[1-2]",
+    "name": "rrswap",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T19:28:58",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -199,23 +227,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "228818_[1-2]",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "228820_[0-1]",
-    "name": "bbauth",
+    "jobid": "229194",
+    "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:02:32",
+    "start": "N/A",
     "state": "PENDING",
-    "time_limit": "4:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -248,34 +266,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "229194",
-    "name": "fact-wavedec",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
+    "elapsed": "3:38",
     "jobid": "228816",
     "name": "audio_farms",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "16:10",
-    "jobid": "228812",
-    "name": "reenc_ac",
-    "nodes": "1",
     "reason_or_nodelist": "login08",
-    "start": "2026-12-23T17:21:29",
+    "start": "2026-12-23T17:44:15",
     "state": "RUNNING",
-    "time_limit": "3:00:00"
+    "time_limit": "1:00:00"
    }
   ]
  },
@@ -2831,7 +2829,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
@@ -2880,14 +2878,14 @@
    "waiting_for": null
   },
   "2026-12-23-ac-reencode": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:47:52",
+   "finished": "2026-12-23T17:47:52",
    "invalid": null,
    "jobid": "228812",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
@@ -2950,5 +2948,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-23T17:36:59"
+ "updated": "2026-12-23T17:47:52"
 }

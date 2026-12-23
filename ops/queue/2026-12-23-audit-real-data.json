@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-23-audit-real-data",
+ "what": "read-only: loader source of every project into the repo; per training run and eval cell, clips loaded/scored and clips the loader replaced",
+ "script": "audit_real_data.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:45:00"
+ },
+ "collect": true
+}

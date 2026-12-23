@@ -7,10 +7,16 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import build_valid_results as bv  # noqa: E402
 
 
+def _size(rel):
+    """The test-set size line our trunk logs, with the benchmark's full size."""
+    bench = next(b for b in bv.BENCHES if b in rel)
+    return 'Create Dataset %s_ret Success. Len %d\n' % (bench, bv.expected_items(rel, bench))
+
+
 def _cell(root, rel, r1):
     d = os.path.join(root, rel, 'log')
     os.makedirs(d)
-    open(os.path.join(d, 'log.txt'), 'w').write(
+    open(os.path.join(d, 'log.txt'), 'w').write(_size(rel) +
         "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': " + str(r1) + "}\n")
 
 
@@ -91,7 +97,7 @@ def test_table1_marks_best_and_second_and_leaves_missing_cells_unmarked(tmp_path
 def _cell2(root, rel, s1, itm):
     d = os.path.join(root, rel, 'log')
     os.makedirs(d)
-    open(os.path.join(d, 'log.txt'), 'w').write(
+    open(os.path.join(d, 'log.txt'), 'w').write(_size(rel) +
         "==== evaluation--ret%tvas--x_ret_ret_area_forward========\n{'volume_T2D_r1': " + str(s1) + "}\n"
         "==== evaluation--ret%tvas--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': " + str(itm) + "}\n")
 
@@ -121,7 +127,7 @@ def _log(root, rel, text):
     d = os.path.join(root, rel, 'log')
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'log.txt'), 'a') as f:
-        f.write(text)
+        f.write(_size(rel) + text)
 
 
 def test_audiocaps_counts_only_after_a_run_on_the_reencoded_videos(tmp_path):
@@ -188,3 +194,26 @@ def test_seed_table_needs_a_clean_adapter_audit_and_every_cell(tmp_path):
     rows, stats = bv.seed_rows(root, reasons, harvest)
     assert stats is None and rows[2][1][0] == (None, None) and any('seed 52' in r for r in reasons)
     assert not bv.adapters_all_trained('no_such_arm', harvest)
+
+
+def test_a_cell_counts_only_when_it_scored_the_full_test_set(tmp_path):
+    root = str(tmp_path)
+    rel = 'pmrl_eval/activitynet'
+    d = os.path.join(root, rel, 'log')
+    os.makedirs(d)
+    res = "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': 54.1}\n"
+    open(os.path.join(d, 'log.txt'), 'w').write(res)
+    reasons = {}
+    assert bv.number(root, 'PMRL', 'activitynet', rel, reasons) is None           # size never logged
+    assert any('do not state' in r for r in reasons)
+    open(os.path.join(root, rel, 'run.txt'), 'w').write(
+        '[run_with_forkserver] DataLoader over activitynet_ret: 4684 items, 4684 unique ids\n')
+    reasons = {}
+    assert bv.number(root, 'PMRL', 'activitynet', rel, reasons) is None           # 232 clips dropped
+    assert any('4684' in r and 'not comparable' in r for r in reasons)
+    open(os.path.join(root, rel, 'run.txt'), 'w').write(
+        '[run_with_forkserver] DataLoader over activitynet_ret: 4684 items\n'
+        '[run_with_forkserver] DataLoader over activitynet_ret: 4916 items\n')   # last run: full set
+    assert bv.number(root, 'PMRL', 'activitynet', rel, {}) == 54.1
+    assert bv.expected_items('fixed/sca_fsbb_activitynet', 'activitynet') == 4843
+    assert bv.expected_items('fixed/sca_fs8_activitynet', 'activitynet') == 4916

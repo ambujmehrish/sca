@@ -110,6 +110,16 @@ ABLATION = [
 # Two evaluations of one checkpoint differ by up to 0.2 R@1 (15 repeated cells measured), so the
 # 0% cell counts as reproducing Table 1 within 0.3.
 CONTROL_TOL = 0.3
+# Test clips each benchmark's evaluation must score (the annotation file, after the documented
+# ActivityNet exclusion of clips shorter than the sampled frames: 4,916 at 8 frames, 4,843 at
+# 32). A cell counts only if the LAST test-set size logged in each of its logs is this number:
+# a loader that cannot read a file drops or replaces that clip, and a smaller gallery is an
+# easier benchmark, not the same one. Sizes are logged by our trunk ("Create Dataset <name>
+# Success. Len N") and, for other projects' code, by scripts/run_with_forkserver.py
+# ("DataLoader over <name>: N items").
+EXPECTED_ITEMS = {'msrvtt': 1000, 'didemo': 1003, 'activitynet': 4916, 'vatex': 431, 'audiocaps': 704}
+EXPECTED_ITEMS_32 = {'activitynet': 4843}
+SIZE_RE = re.compile(r'Create Dataset \S+ Success\. Len (\d+)|\[run_with_forkserver\] DataLoader over \S+: (\d+) items')
 # Seed runs: the reported configuration with only the training seed changed (the reported run used
 # 50), trained by retrain_fixed.sh and evaluated by ablation_eval.sh. Third field: the arm whose
 # final-checkpoint adapter audit (scripts/audit_lora_weights.py, run by the evaluation launchers)
@@ -151,6 +161,51 @@ def cell_texts(path):
         if os.path.isfile(f):
             out.append(open(f, errors='replace').read())
     return out
+
+
+def expected_items(rel, bench):
+    """Test clips a cell must score: 32-frame ActivityNet cells (BaryBind's frames) keep fewer."""
+    if bench in EXPECTED_ITEMS_32 and ('fsbb' in rel or '_32' in rel):
+        return EXPECTED_ITEMS_32[bench]
+    return EXPECTED_ITEMS[bench]
+
+
+def logged_items(path):
+    """The test-set size of the last evaluation in each of a cell's logs that states one."""
+    out = []
+    for t in cell_texts(path):
+        sizes = [int(a or b) for a, b in SIZE_RE.findall(t)]
+        if sizes:
+            out.append(sizes[-1])
+    return out
+
+
+def size_ok(root, rel, bench, method, reasons):
+    """True when every log of the cell states the benchmark's full test-set size; otherwise the
+    reason is recorded and the cell gives no number."""
+    got = logged_items(os.path.join(root, rel))
+    want = expected_items(rel, bench)
+    if not got:
+        reasons.setdefault('%s on %s: its logs do not state how many test clips were scored, so '
+                           'the cell is not used (re-run with the size-logging launcher).'
+                           % (method, LABEL[bench]), None)
+        return False
+    if any(n != want for n in got):
+        reasons.setdefault('%s on %s: scored %s test clips, not the benchmark\'s %d (its loader '
+                           'drops clips whose files it cannot find), so the cell is not comparable.'
+                           % (method, LABEL[bench], '/'.join(str(n) for n in sorted(set(got))), want), None)
+        return False
+    return True
+
+
+def read_cell(root, rel, bench, method, reasons):
+    """{metric: R@1} of a cell, or {} when it is absent or fails the test-set size check."""
+    path = os.path.join(root, rel)
+    if not os.path.isdir(path):
+        return {}
+    if not size_ok(root, rel, bench, method, reasons):
+        return {}
+    return sp.cell(path)
 
 
 def audiocaps_reencoded(path):
@@ -195,6 +250,8 @@ def number(root, method, bench, rel, reasons):
     if (method, bench) == BB_ANET and not barybind_chunk_ok(root, path):
         reasons.setdefault(BB_PENDING, None)
         return None
+    if os.path.isdir(path) and not size_ok(root, rel, bench, method, reasons):
+        return None
     v = sp.cell(path).get('itm') if os.path.isdir(path) else None
     if v is None:
         if method in PENDING:
@@ -211,14 +268,14 @@ def stage1(root, method, bench, rel, reasons):
     return sp.cell(os.path.join(root, rel)).get('stage1')
 
 
-def ablation(root):
+def ablation(root, reasons=None):
     """[(row, [(first stage, final) per benchmark])]; None where an arm has no result yet."""
+    reasons = {} if reasons is None else reasons
     out = []
     for name, pat in ABLATION:
         cells = []
         for b in ANALYSIS_BENCHES:
-            path = os.path.join(root, pat % b)
-            c = sp.cell(path) if os.path.isdir(path) else {}
+            c = read_cell(root, pat % b, b, name, reasons)
             cells.append((c.get('stage1'), c.get('itm')))
         out.append((name, cells))
     return out
@@ -251,8 +308,7 @@ def seed_rows(root, reasons, harvest=None):
             continue
         cells = []
         for b in ANALYSIS_BENCHES:
-            path = os.path.join(root, pat % b)
-            c = sp.cell(path) if os.path.isdir(path) else {}
+            c = read_cell(root, pat % b, b, 'Seed table, %s' % name, reasons)
             cells.append((c.get('stage1'), c.get('itm')))
         complete = complete and all(a is not None and v is not None for a, v in cells)
         rows.append((name, cells))
@@ -271,13 +327,12 @@ def missing_row(root, pat, ref, bench, reasons, name):
     complete, and None with the reason recorded when its 0% cell does not reproduce Table 1."""
     cells = []
     for rate, _ in MISSING_RATES:
-        path = os.path.join(root, pat % (bench, rate))
-        c = sp.cell(path) if os.path.isdir(path) else {}
+        c = read_cell(root, pat % (bench, rate), bench, '%s (missing modality %s)' % (name, rate), reasons)
         cells.append((c.get('stage1'), c.get('itm')))
     if any(a is None or b is None for a, b in cells):
         return None
     if ref is not None:
-        r = sp.cell(os.path.join(root, ref % bench))
+        r = read_cell(root, ref % bench, bench, name, reasons)
         if abs(cells[0][1] - r.get('itm', -1)) > CONTROL_TOL or abs(cells[0][0] - r.get('stage1', -1)) > CONTROL_TOL:
             reasons.setdefault('Missing-modality sweep, %s on %s: the 0%% cell reads %.1f / %.1f but Table 1\'s cell '
                                'reads %s / %s, so the sweep is not reported.'
@@ -429,7 +484,7 @@ def main():
     lines += ['The ranking each method hands to its reranker, read from the same evaluation logs as',
               "Table 1. PMRL's row is the ranking its own code takes the rerank candidates from (text",
               'against its fused video-audio-subtitle feature). Table 1 is the final result.', '']
-    abl = ablation(root)
+    abl = ablation(root, reasons)
     lines += ['## Ablation: the reported configuration with one setting changed', '']
     body = []
     for name, cells in abl:
@@ -496,6 +551,11 @@ def main():
               '  runs, the final-checkpoint audit (`harvest/lora_weights_fixed_<arm>.txt`) shows every',
               '  adapter of every encoder trained. Both seed runs logged 22 of 24 audio adapters on the',
               '  first step and all 24 trained in the final checkpoint (accepted 23 Dec 2026).',
+              '- Real data, all of it: a cell counts only if every one of its logs states that the last',
+              '  evaluation scored the benchmark\'s full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet',
+              '  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if',
+              '  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),',
+              '  and every launcher refuses a cell in which the loader replaced a test clip.',
               '- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own',
               "  recipe's checkpoint selection.",
               '- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and',

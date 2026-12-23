@@ -36,7 +36,7 @@ def create_train_dataloaders(args):
         use_sampler = dataset.use_sampler
 
 
-        LOGGER.info("Create Dataset {} Success".format(name))
+        LOGGER.info("Create Dataset {} Success. Len {}".format(name, len(dataset)))   # training clips actually kept
         task = d_cfg['task']
         batch_size = d_cfg['batch_size']
         n_workers = d_cfg['n_workers'] 

@@ -87,6 +87,36 @@ def chunk_volume_functions(rows):
           'depends only on its own row)' % (', '.join(done), vol.__file__, rows), flush=True)
 
 
+ID_KEYS = ('clip_id', 'video_id', 'image_id', 'image', 'id')    # their IndexAnno's id order
+
+
+def log_dataset_sizes():
+    """Print the size of every dataset a DataLoader is built over, so that an evaluation by
+    THEIR code states how many test clips it scored (their logs do not). Their own loader
+    keeps a clip only if its files exist, so a missing file shrinks the gallery silently;
+    with this line the result builder can refuse a cell scored on fewer clips than the
+    benchmark has. Behaviour is unchanged: the original __init__ runs with the same arguments."""
+    import torch.utils.data as tud
+    orig = tud.DataLoader.__init__
+
+    def init(self, dataset, *args, **kwargs):
+        orig(self, dataset, *args, **kwargs)
+        try:
+            n = len(dataset)
+        except TypeError:
+            return
+        name = getattr(dataset, 'dataset_name', None) or getattr(dataset, 'name', None) or type(dataset).__name__
+        annos = getattr(dataset, 'annos', None)
+        uniq = ''
+        if isinstance(annos, list) and annos and isinstance(annos[0], dict):
+            keys = [next((k for k in ID_KEYS if k in a), None) for a in annos]
+            if None not in keys:
+                uniq = ', %d unique ids' % len({str(a[k]) for a, k in zip(annos, keys)})
+        print('[run_with_forkserver] DataLoader over %s: %d items%s' % (name, n, uniq), flush=True)
+
+    tud.DataLoader.__init__ = init
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit('usage: run_with_forkserver.py [--local-rank=N] <script.py> [args...]')
@@ -120,6 +150,7 @@ def main():
         # their run.py imports utils.* relative to its own directory (the cwd)
         sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
         chunk_volume_functions(int(rows))
+    log_dataset_sizes()
     runpy.run_path(script, run_name='__main__')
 
 

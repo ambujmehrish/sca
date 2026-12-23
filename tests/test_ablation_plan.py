@@ -49,6 +49,7 @@ def test_ablation_table_prints_dashes_until_an_arm_has_both_numbers(tmp_path):
     d = os.path.join(root, 'fixed/abl/g10_mask0_fs8_msrvtt/log')
     os.makedirs(d)
     open(os.path.join(d, 'log.txt'), 'w').write(
+        "Create Dataset msrvtt_ret Success. Len 1000\n"
         "==== evaluation--ret%tvas--msrvtt_ret_ret_area_forward========\n{'volume_T2D_r1': 44.0}\n"
         "==== evaluation--ret%tvas--msrvtt_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': 54.0}\n")
     rows = dict(bv.ablation(root))

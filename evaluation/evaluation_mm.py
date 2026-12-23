@@ -231,6 +231,7 @@ def evaluate_ret(model, tasks, val_loader, global_step):
             
     ids = [j for i in all_gather_list(ids) for j in i]
     ids_txt = [j for i in all_gather_list(ids_txt) for j in i]
+    check_test_items(val_loader, ids)
     input_ids = torch.cat([i for i in input_ids],dim=0)
     input_ids = ddp_allgather(input_ids)
     attention_mask = torch.cat([i for i in attention_mask],dim=0)
@@ -503,6 +504,35 @@ def evaluate_ret(model, tasks, val_loader, global_step):
         wandb.log(val_log)
         
     return val_log
+
+def check_test_items(val_loader, ids):
+    """The clips this evaluation scored must be exactly the clips of the annotation file.
+
+    The upstream loader (data/IndexAnno.py) replaces a clip it cannot read by a RANDOM other
+    clip and only logs it. Such a run scores a duplicated clip in place of the real one, so
+    the gallery is no longer the benchmark's. This check needs no log text: the gathered
+    gallery ids must equal, as a multiset (benchmarks do repeat some ids), the ids of every
+    annotation the dataset holds. Anything else stops the evaluation.
+    """
+    from collections import Counter
+    from utils.hard_batches import dataset_ids
+    dataset = getattr(getattr(val_loader, 'loader', val_loader), 'dataset', None)
+    if dataset is None:
+        raise RuntimeError('check_test_items: the evaluation loader exposes no dataset, so the '
+                           'scored clips cannot be checked against the annotation file')
+    want = Counter(dataset_ids(dataset, allow_duplicates=True))
+    got = Counter(str(i) for i in ids)
+    if got != want:
+        extra = sorted((got - want).items())[:5]
+        lost = sorted((want - got).items())[:5]
+        raise RuntimeError('check_test_items: %s scored %d items but its annotation holds %d; '
+                           'scored but not annotated (or too often): %s; annotated but not '
+                           'scored: %s. The loader replaced or dropped test clips.'
+                           % (getattr(dataset, 'name', '?'), sum(got.values()), sum(want.values()),
+                              extra, lost))
+    LOGGER.info('[DATA] %s: %d test items scored, exactly the annotation file\'s %d (%d unique)'
+                % (getattr(dataset, 'name', '?'), sum(got.values()), sum(want.values()), len(want)))
+
 
 def _dump_rerank(task, area, itm_fwd, itm_bwd, ids, ids_txt, itm_rerank_num, global_step):
     """Save the dual-encoder and ITM score matrices so fusion can be studied post hoc.

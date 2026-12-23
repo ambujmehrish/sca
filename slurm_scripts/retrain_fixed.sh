@@ -85,7 +85,7 @@ echo "START=$(date +%T)"
 LOG="$OUT/train_run.$(date +%m%d_%H%M).log"
 # the lines that say whether the run is healthy and how long it will take, as they are written
 # (the full log stays in $LOG; this job's output is what gets collected)
-KEY_RE='\[LoRA\]|\[GRAD\]|\[SPEED\]|\[SAVE\]|Traceback|OutOfMemoryError'
+KEY_RE='\[LoRA\]|\[GRAD\]|\[SPEED\]|\[SAVE\]|Traceback|OutOfMemoryError|Create Dataset|returns wrong'
 : > "$LOG"
 ( tail -n +1 -F "$LOG" 2>/dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' ) &
 TAIL_PID=$!
@@ -101,6 +101,11 @@ NOISE="mmco: unref short failure|number of reference frames .+ exceeds max|co lo
 { grep -v -E "$NOISE" "$LOG" || true; } | tail -30
 echo "== adapters on the first backward pass:"
 grep -h '\[LoRA\] .* adapter B tensors received gradient\|\[GRAD\]' "$OUT"/train_run.*.log | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
+# real data only: how many training clips were loaded, and how often the upstream loader
+# replaced an unreadable clip by a random other (real) clip -- recorded for every run
+echo "== training data:"
+grep -h 'Create Dataset' "$OUT"/train_run.*.log | sed 's/^.*INFO - [^ ]* -  *//' | sort | uniq -c
+echo "training clips replaced by the loader (unreadable file): $(cat "$OUT"/train_run.*.log | grep -c 'returns wrong')"
 echo "EXIT=$rc DONE $(date +%T)"
 [ $rc -eq 0 ] || exit $rc
 FULL_FT=$(python3 -c "import json,sys; print('yes' if json.load(open(sys.argv[1]))['model_cfg'].get('use_lora') is False else 'no')" "$FULL_CFG")

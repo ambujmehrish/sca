@@ -20,8 +20,9 @@ from torch.utils.data import Sampler
 ID_KEYS = ('clip_id', 'video_id', 'image_id', 'image', 'id')    # IndexAnno.__getitem__'s order
 
 
-def dataset_ids(dataset):
-    """Clip id of every dataset index, by the dataset's own rule."""
+def dataset_ids(dataset, allow_duplicates=False):
+    """Clip id of every dataset index, by the dataset's own rule. Test galleries may repeat an
+    id (allow_duplicates=True); hard-batch mining needs them unique."""
     annos = getattr(dataset, 'annos', None)
     if annos is None:
         raise RuntimeError('hard batches need dataset.annos to map clip ids to indices; '
@@ -32,7 +33,7 @@ def dataset_ids(dataset):
         if key is None:
             raise RuntimeError('annotation without a clip id (%s): %r' % ('/'.join(ID_KEYS), a))
         out.append(str(a[key]))
-    if len(set(out)) != len(out):
+    if not allow_duplicates and len(set(out)) != len(out):
         raise RuntimeError('duplicate clip ids in the dataset: neighbours would be ambiguous.')
     return out
 

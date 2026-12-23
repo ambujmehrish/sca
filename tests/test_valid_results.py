@@ -161,3 +161,30 @@ def test_barybind_activitynet_needs_the_chunked_scorer_and_a_matching_control(tm
     _log(root, ctl, res(35.1, 51.2))
     assert bv.number(root, m, 'activitynet', anet, {}) == 53.0
     assert bv.number(root, m, 'msrvtt', ref, {}) == 51.3                          # other cells untouched
+
+
+def _audit(harvest, arm, audio_zero=0):
+    os.makedirs(harvest, exist_ok=True)
+    open(os.path.join(harvest, 'lora_weights_fixed_%s.txt' % arm), 'w').write(
+        'encoder                lora_B all-zero      max |B| |       base  identical    changed\n'
+        'vision_encoder             80        0    3.3e-03 |          0          0          0\n'
+        'audio_encoder              24        %d    2.2e-03 |        250        250          0\n'
+        'multimodal_encoder         48        0    4.3e-03 |        324        324          0\n' % audio_zero)
+
+
+def test_seed_table_needs_a_clean_adapter_audit_and_every_cell(tmp_path):
+    root, harvest = str(tmp_path / 'w'), str(tmp_path / 'h')
+    vals = {'seed 50 (reported)': (44.4, 54.9), 'seed 51': (44.7, 54.5), 'seed 52': (44.5, 54.5)}
+    for name, pat, arm in bv.SEEDS:
+        for b in bv.ANALYSIS_BENCHES:
+            _cell2(root, pat % b, *vals[name])
+        _audit(harvest, arm)
+    reasons = {}
+    rows, stats = bv.seed_rows(root, reasons, harvest)
+    assert not reasons and [r[1][0] for r in rows] == list(vals.values())
+    assert abs(stats[0][0] - 44.533) < 1e-2 and abs(stats[0][2] - 54.633) < 1e-2 and stats[0][1] > 0
+    # an untrained audio adapter in the final checkpoint removes that seed and the mean
+    _audit(harvest, 's2_t9_seed52', audio_zero=2)
+    rows, stats = bv.seed_rows(root, reasons, harvest)
+    assert stats is None and rows[2][1][0] == (None, None) and any('seed 52' in r for r in reasons)
+    assert not bv.adapters_all_trained('no_such_arm', harvest)

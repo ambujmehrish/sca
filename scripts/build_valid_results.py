@@ -18,6 +18,8 @@ What may appear here
 import argparse
 import json
 import os
+import re
+import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -108,6 +110,15 @@ ABLATION = [
 # Two evaluations of one checkpoint differ by up to 0.2 R@1 (15 repeated cells measured), so the
 # 0% cell counts as reproducing Table 1 within 0.3.
 CONTROL_TOL = 0.3
+# Seed runs: the reported configuration with only the training seed changed (the reported run used
+# 50), trained by retrain_fixed.sh and evaluated by ablation_eval.sh. Third field: the arm whose
+# final-checkpoint adapter audit (scripts/audit_lora_weights.py, run by the evaluation launchers)
+# must show every vision, audio and text adapter trained.
+SEEDS = [('seed 50 (reported)', 'fixed/sca_fs8_%s', 't9_qweight_only'),
+         ('seed 51', 'fixed/abl/s1_t9_seed51_fs8_%s', 's1_t9_seed51'),
+         ('seed 52', 'fixed/abl/s2_t9_seed52_fs8_%s', 's2_t9_seed52')]
+HARVEST = os.path.join(REPO, 'experiments', 'results', 'harvest')
+AUDIT_ENCODERS = ('vision_encoder', 'audio_encoder', 'multimodal_encoder')
 MISSING_RATES = (('r00', '0%'), ('r25', '25%'), ('r50', '50%'), ('r75', '75%'), ('r90', '90%'))
 MISSING = [('SCALAR', 'fixed/missing/t9_qweight_only_%s_%s', 'fixed/sca_fs8_%s'),
            ('GRAM', 'fixed/missing/gram_%s_%s', 'rerank_swap/own_gram_%s'),
@@ -211,6 +222,48 @@ def ablation(root):
             cells.append((c.get('stage1'), c.get('itm')))
         out.append((name, cells))
     return out
+
+
+def adapters_all_trained(arm, harvest=None):
+    """True when the final-checkpoint audit of `arm` shows every adapter of every encoder trained
+    (no lora_B tensor still all zero)."""
+    path = os.path.join(harvest or HARVEST, 'lora_weights_fixed_%s.txt' % arm)
+    if not os.path.isfile(path):
+        return False
+    seen = {}
+    for line in open(path):
+        m = re.match(r'^(\w+_encoder)\s+(\d+)\s+(\d+)\s', line)
+        if m:
+            seen[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+    return all(e in seen and seen[e][0] > 0 and seen[e][1] == 0 for e in AUDIT_ENCODERS)
+
+
+def seed_rows(root, reasons, harvest=None):
+    """[(row, [(first stage, final) per benchmark])] for the seed runs, then the mean and sample sd
+    over seeds once every seed has every cell; a seed whose audit fails gets no numbers."""
+    rows, complete = [], True
+    for name, pat, arm in SEEDS:
+        if not adapters_all_trained(arm, harvest):
+            reasons.setdefault('Seed table, %s: its final-checkpoint adapter audit is missing or shows an '
+                               'untrained adapter.' % name, None)
+            rows.append((name, [(None, None)] * len(ANALYSIS_BENCHES)))
+            complete = False
+            continue
+        cells = []
+        for b in ANALYSIS_BENCHES:
+            path = os.path.join(root, pat % b)
+            c = sp.cell(path) if os.path.isdir(path) else {}
+            cells.append((c.get('stage1'), c.get('itm')))
+        complete = complete and all(a is not None and v is not None for a, v in cells)
+        rows.append((name, cells))
+    stats = None
+    if complete:
+        stats = []
+        for j in range(len(ANALYSIS_BENCHES)):
+            s1 = [r[1][j][0] for r in rows]
+            it = [r[1][j][1] for r in rows]
+            stats.append((statistics.mean(s1), statistics.stdev(s1), statistics.mean(it), statistics.stdev(it)))
+    return rows, stats
 
 
 def missing_row(root, pat, ref, bench, reasons, name):
@@ -387,6 +440,19 @@ def main():
         reasons.setdefault(ABLATION_PENDING, None)
     for name, pat in ABLATION[1:]:
         sources.append(('Ablation', name, pat % '<benchmark>'))
+    seeds, stats = seed_rows(root, reasons)
+    lines += ['## Seeds: the reported configuration trained with three seeds', '']
+    body = [[name] + ['--' if a is None or b is None else '%.1f / %.1f' % (a, b) for a, b in cells]
+            for name, cells in seeds]
+    body.append(['mean ± sd'] + (['--'] * len(ANALYSIS_BENCHES) if stats is None else
+                                  ['%.1f ± %.1f / %.1f ± %.1f' % s for s in stats]))
+    lines += md_table([''] + [LABEL[b] for b in ANALYSIS_BENCHES], body) + ['']
+    lines += ['First stage / final R@1, 8 test frames, final checkpoint; only the training seed differs.',
+              'sd is the sample standard deviation over the three seeds. Table 1 reports seed 50, the',
+              'configuration fixed before the seed runs. The baselines are single evaluations of their',
+              'released checkpoints, so this spread is ours only.', '']
+    for name, pat, _ in SEEDS[1:]:
+        sources.append(('Seeds', name, pat % '<benchmark>'))
     lines += ['## Missing modality at test time: a share of the gallery clips loses one modality', '']
     body, pending = [], False
     for name, pat, ref in MISSING:
@@ -425,8 +491,11 @@ def main():
     lines += ['## Rules for this file', '',
               '- SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints',
               '  trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run',
-              "  counts only if its log shows every encoder's adapters receiving gradient",
-              '  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).',
+              "  counts only if its log shows every encoder's adapters receiving gradient on the first",
+              '  step (`[LoRA] <encoder>: N of N adapter B tensors received gradient`), or, for the seed',
+              '  runs, the final-checkpoint audit (`harvest/lora_weights_fixed_<arm>.txt`) shows every',
+              '  adapter of every encoder trained. Both seed runs logged 22 of 24 audio adapters on the',
+              '  first step and all 24 trained in the final checkpoint (accepted 23 Dec 2026).',
               '- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own',
               "  recipe's checkpoint selection.",
               '- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and',

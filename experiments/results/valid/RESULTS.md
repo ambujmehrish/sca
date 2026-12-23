@@ -31,9 +31,10 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
   (2,686,976 parameters) plus the heads, projections and embeddings outside them (11,911,684 in all).
   Of these, 6,860,802 received at least one update; the rest belong to heads this recipe
   never calls.
-- Not in Table 1, because they have no usable result: the AudioCaps column and the HyperGRAM
-  row (reasons below). The reranker fix lowered R@1 on every benchmark and is not part of
-  the method; its row is kept in the next table as a record.
+- Not in Table 1, because it has no usable result: the HyperGRAM row (reason below).
+  AudioCaps cells appear once re-evaluated on the re-encoded videos. The reranker fix
+  lowered R@1 on every benchmark and is not part of the method; its row is kept in the
+  next table as a record.
 
 ## First stage: R@1 before reranking, 8 test frames
 
@@ -59,8 +60,23 @@ against its fused video-audio-subtitle feature). Table 1 is the final result.
 | no mask-agreement loss | 45.0 / 54.9 | 33.6 / 50.0 | 32.4 / 55.7 | 80.3 / 90.3 |
 | no semantic loss | 44.7 / 54.5 | 36.2 / 50.0 | 38.7 / 55.8 | 83.1 / 91.2 |
 | no uniformity loss | 44.3 / 54.7 | 35.7 / 50.2 | 38.0 / 56.0 | 82.1 / 90.7 |
+| full fine-tune (no adapters) | -- | -- | -- | -- |
 
 First stage / final R@1, 8 test frames, final checkpoint, one training run per row.
+
+## Seeds: the reported configuration trained with three seeds
+
+|  | MSR-VTT | DiDeMo | ActivityNet | VATEX |
+|---|---|---|---|---|
+| seed 50 (reported) | 44.4 / 54.9 | 34.7 / 50.0 | 34.7 / 55.9 | 82.6 / 90.3 |
+| seed 51 | 44.7 / 54.5 | 33.9 / 50.5 | 35.1 / 55.9 | 82.6 / 90.7 |
+| seed 52 | 44.5 / 54.5 | 33.7 / 51.0 | 34.3 / 56.1 | 82.1 / 90.7 |
+| mean ± sd | 44.5 ± 0.2 / 54.6 ± 0.2 | 34.1 ± 0.5 / 50.5 ± 0.5 | 34.7 ± 0.4 / 56.0 ± 0.1 | 82.4 ± 0.3 / 90.6 ± 0.2 |
+
+First stage / final R@1, 8 test frames, final checkpoint; only the training seed differs.
+sd is the sample standard deviation over the three seeds. Table 1 reports seed 50, the
+configuration fixed before the seed runs. The baselines are single evaluations of their
+released checkpoints, so this spread is ours only.
 
 ## Missing modality at test time: a share of the gallery clips loses one modality
 
@@ -117,6 +133,7 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100; the chunked scorer is used only once its control (MSR-VTT, chunked) reproduces the unchunked MSR-VTT cell, and that has not happened yet.
+- Ablation arms without numbers: not trained and evaluated yet.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 
 ## Where each row is read from
@@ -135,6 +152,9 @@ Paths are under `workdir/` on the cluster (collected into `experiments/results/c
 | Ablation | no mask-agreement loss | `fixed/abl/g10_mask0_fs8_<benchmark>` |
 | Ablation | no semantic loss | `fixed/abl/g8_sem0_fs8_<benchmark>` |
 | Ablation | no uniformity loss | `fixed/abl/g6_lambda0_fs8_<benchmark>` |
+| Ablation | full fine-tune (no adapters) | `fixed/abl/h2_full_ft_fs8_<benchmark>` |
+| Seeds | seed 51 | `fixed/abl/s1_t9_seed51_fs8_<benchmark>` |
+| Seeds | seed 52 | `fixed/abl/s2_t9_seed52_fs8_<benchmark>` |
 | Missing modality | SCALAR | `fixed/missing/t9_qweight_only_<benchmark>_<rate>` |
 | Missing modality | GRAM | `fixed/missing/gram_<benchmark>_<rate>` |
 | Missing modality | SCALAR, no masked training views | `fixed/missing/g11_train_nomask_<benchmark>_<rate>` |
@@ -157,8 +177,11 @@ Paths are under `workdir/` on the cluster (collected into `experiments/results/c
 
 - SCALAR rows are read only from `workdir/fixed/`, which holds evaluations of checkpoints
   trained after the adapter fix (`utils/grad_checkpoint.py`, 2 Dec 2026). A training run
-  counts only if its log shows every encoder's adapters receiving gradient
-  (`[LoRA] <encoder>: N of N adapter B tensors received gradient`).
+  counts only if its log shows every encoder's adapters receiving gradient on the first
+  step (`[LoRA] <encoder>: N of N adapter B tensors received gradient`), or, for the seed
+  runs, the final-checkpoint audit (`harvest/lora_weights_fixed_<arm>.txt`) shows every
+  adapter of every encoder trained. Both seed runs logged 22 of 24 audio adapters on the
+  first step and all 24 trained in the final checkpoint (accepted 23 Dec 2026).
 - SCALAR is reported at its final checkpoint, one configuration; baselines keep their own
   recipe's checkpoint selection.
 - Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and

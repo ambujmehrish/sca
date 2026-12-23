@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 10
+   "PENDING": 13
   },
   "ended_24h": [
    {
@@ -178,7 +178,7 @@
     "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:45:35",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -188,7 +188,7 @@
     "name": "evalfix",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:38:54",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -198,7 +198,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:42:26",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -208,7 +208,7 @@
     "name": "rrswap",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:39:21",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -218,7 +218,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:43:45",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -228,9 +228,29 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:38:54",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "242760",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "242756",
+    "name": "retrainfix",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
    },
    {
     "elapsed": "0:00",
@@ -271,6 +291,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "242762",
+    "name": "count_params",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
    }
   ]
  },
@@ -462,7 +492,10 @@
   "2026-12-23-ac-scalar",
   "2026-12-23-bb-anet",
   "2026-12-23-bb-chunk-control",
-  "2026-12-23-fullft-smoke"
+  "2026-12-23-fullft-eval",
+  "2026-12-23-fullft-params",
+  "2026-12-23-fullft-smoke",
+  "2026-12-23-fullft-train"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -2930,6 +2963,34 @@
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
   },
+  "2026-12-23-fullft-eval": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "242760",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-23T19:19:48",
+   "waiting_for": null
+  },
+  "2026-12-23-fullft-params": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "242762",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-23T19:19:48",
+   "waiting_for": null
+  },
   "2026-12-23-fullft-smoke": {
    "collected": "2026-12-23T17:31:50",
    "finished": "2026-12-23T17:31:50",
@@ -2943,7 +3004,21 @@
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
+  },
+  "2026-12-23-fullft-train": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "242756",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-23T19:19:48",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-23T18:23:38"
+ "updated": "2026-12-23T19:24:58"
 }

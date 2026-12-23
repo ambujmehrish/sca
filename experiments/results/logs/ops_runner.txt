@@ -6050,3 +6050,12 @@ collector: committed locally (local results (runner))
 2026-12-23T19:09:37 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=10
 2026-12-23T19:14:44 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=10
 2026-12-23T19:19:48 submitted=3 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:24:58 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:30:16 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:35:20 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:40:30 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:45:32 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:50:35 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T19:55:39 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+2026-12-23T20:00:48 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=1
+2026-12-23T20:05:59 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=12 RUNNING=1

@@ -18,7 +18,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 | GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 | -- |
 | PMRL | 1396.6 M (100%) | 54.3 | **52.4** | 54.1 | 89.6 | -- |
 | BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 | -- |
-| SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | -- |
+| SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | **35.2** |
 
 Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 
@@ -44,7 +44,7 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 | GRAM | 38.7 | 28.2 | 31.0 | 75.6 | -- |
 | PMRL | 31.5 | 28.8 | 30.0 | 53.6 | -- |
 | BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 | -- |
-| SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | -- |
+| SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | 25.4 |
 
 The ranking each method hands to its reranker, read from the same evaluation logs as
 Table 1. PMRL's row is the ranking its own code takes the rerank candidates from (text
@@ -108,7 +108,7 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 | BaryBind (T-VA) | 51.3 | 48.4 | -- | 89.1 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
 | VAST (starting point) | 48.0 | 39.5 | 29.2 | 88.6 | -- |
-| SCALAR | 54.9 | 50.0 | 55.9 | 90.3 | -- |
+| SCALAR | 54.9 | 50.0 | 55.9 | 90.3 | 35.2 |
 | SCALAR + reranker fix | 45.6 | 46.9 | 50.7 | 74.2 | -- |
 
 ## BaryBind's test frames (MSR-VTT 8, DiDeMo 32, ActivityNet 32, VATEX 16, AudioCaps 8)
@@ -118,7 +118,7 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 | GRAM | 52.5 | 53.4 | 61.0 | 90.7 | -- |
 | BaryBind (T-VA) | 51.3 | 52.0 | -- | 89.6 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
-| SCALAR | 54.9 | 53.0 | 60.1 | 91.2 | -- |
+| SCALAR | 54.9 | 53.0 | 60.1 | 91.2 | 35.2 |
 
 ## Matched modalities (T-VA) on the two subtitle benchmarks
 

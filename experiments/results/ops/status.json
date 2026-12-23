@@ -136,7 +136,7 @@
  "cluster": {
   "counts": {
    "PENDING": 11,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -145,6 +145,14 @@
     "exit": "0:0",
     "jobid": "228815",
     "name": "retrainfix",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:25",
+    "end": "2026-12-23T17:34:56",
+    "exit": "0:0",
+    "jobid": "228814_0",
+    "name": "bbauth",
     "state": "COMPLETED"
    }
   ],
@@ -204,8 +212,8 @@
     "jobid": "228820_[0-1]",
     "name": "bbauth",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:02:32",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -250,16 +258,6 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:21",
-    "jobid": "228814_0",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2122",
-    "start": "2026-12-23T17:24:31",
-    "state": "RUNNING",
-    "time_limit": "1:00:00"
-   },
-   {
     "elapsed": "0:00",
     "jobid": "228816",
     "name": "audio_farms",
@@ -270,7 +268,7 @@
     "time_limit": "1:00:00"
    },
    {
-    "elapsed": "10:23",
+    "elapsed": "16:10",
     "jobid": "228812",
     "name": "reenc_ac",
     "nodes": "1",
@@ -2924,14 +2922,14 @@
    "waiting_for": null
   },
   "2026-12-23-bb-chunk-control": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:36:59",
+   "finished": "2026-12-23T17:36:59",
    "invalid": null,
    "jobid": "228814",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0         55.5         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5         52.4         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1           ok           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2           ok           ok           ok\n\n",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
@@ -2952,5 +2950,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-23T17:31:50"
+ "updated": "2026-12-23T17:36:59"
 }

@@ -40,7 +40,8 @@ tmux new -s sca_runner
 # inside the new tmux window: activate the sca env explicitly (a new window does not
 # reliably inherit it; the runner refuses to start if python3 cannot import torch)
 source /leonardo/home/userexternal/amehrish/miniconda3/etc/profile.d/conda.sh
-conda activate /leonardo_work/AIFAC_S07_041/HyperAlign/envs/Multimodal_hypergraph
+conda activate /leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca   # the env every job runs in (sca_env.rc)
+python3 -c "import torch, decord, easydict" && echo env OK
 cd /leonardo_work/AIFAC_S07_041/sca && bash scripts/ops_runner.sh     # Ctrl-b d to detach
 ```
 - **Session name:** `sca_runner`. `fact_runner` is FaCT's and `ops` belongs to another

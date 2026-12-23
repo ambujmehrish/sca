@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-23-ac-gram-fsbb",
+ "what": "GRAM on re-encoded AudioCaps at BaryBind's frame count",
+ "script": "frames_parity.sh",
+ "env": {
+  "GRAM_RELEASED_CKPT": "${WORK}/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt",
+  "PARITY_BENCHES": "audiocaps"
+ },
+ "sbatch": {
+  "time": "01:00:00",
+  "array": "1"
+ },
+ "after": [
+  "2026-12-23-ac-reencode"
+ ],
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

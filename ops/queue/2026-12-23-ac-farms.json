@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-23-ac-farms",
+ "what": "Rebuild the .mp3 symlink farms PMRL's loader needs, now including the re-encoded AudioCaps audio directory",
+ "script": "build_audio_farms.sh",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "after": [
+  "2026-12-23-ac-reencode"
+ ],
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

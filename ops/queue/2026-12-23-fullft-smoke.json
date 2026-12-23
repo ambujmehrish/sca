@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-23-fullft-smoke",
+ "what": "SCALAR full fine-tune (no adapters): 100-step timing and memory run before the full run is queued",
+ "script": "retrain_fixed.sh",
+ "env": {
+  "FIX_ARM": "H2_full_ft",
+  "FIX_SMOKE_STEPS": "100"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

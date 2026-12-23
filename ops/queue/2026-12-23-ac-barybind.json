@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-23-ac-barybind",
+ "what": "BaryBind T-VA by its own code on re-encoded AudioCaps, both frame sets",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva",
+  "BB_BENCHES": "audiocaps"
+ },
+ "sbatch": {
+  "time": "01:30:00",
+  "array": "0-1"
+ },
+ "after": [
+  "2026-12-23-ac-farms"
+ ],
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

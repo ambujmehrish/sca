@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-23-bb-anet",
+ "what": "BaryBind on ActivityNet, both frame sets, exact row-chunked volume scoring (unchunked ran out of memory)",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva",
+  "VOLUME_CHUNK_ROWS": "512",
+  "BB_BENCHES": "activitynet"
+ },
+ "sbatch": {
+  "time": "04:00:00",
+  "array": "0-1"
+ },
+ "after": [
+  "2026-12-23-bb-chunk-control"
+ ],
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

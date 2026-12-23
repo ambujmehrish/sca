@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-23-bb-chunk-control",
+ "what": "BaryBind control: MSR-VTT 8 frames with exact row-chunked volume scoring; must reproduce the unchunked cell (35.0 / 51.3)",
+ "script": "barybind_authors.sh",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva",
+  "VOLUME_CHUNK_ROWS": "512",
+  "BB_BENCHES": "msrvtt",
+  "BB_OUT_SUFFIX": "_chunked"
+ },
+ "sbatch": {
+  "time": "01:00:00",
+  "array": "0"
+ },
+ "post": {
+  "script": "summarize_parity.py",
+  "args": [
+   "--out",
+   "experiments/results/harvest/parity.txt"
+  ]
+ },
+ "account": "IscrC_HYMISS",
+ "collect": true
+}

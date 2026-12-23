@@ -1,0 +1,53 @@
+adapter fix present: utils/grad_checkpoint.py
+SMOKE: 100 steps of config/sca/ablations/H2_full_ft.json -> workdir_pretrain/fixed_smoke_h2_full_ft/cfg_smoke.json (no validation, no checkpoint)
+arm    : H2_full_ft
+config : workdir_pretrain/fixed_smoke_h2_full_ft/cfg_smoke.json
+outdir : workdir_pretrain/fixed_smoke_h2_full_ft
+START=17:24:41
+  | [GRAD] trainable tensors with gradient after the first backward: audio_encoder 239/239, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 120/120, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 197/202, subtitle_type_embeddings 0/1, vision_encoder 526/678, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+  | [SPEED] step 50 of 100: 1.74 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 40.2 GiB
+  | [SPEED] step 75 of 100: 1.76 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 40.2 GiB
+  | [SPEED] step 100 of 100: 1.76 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 40.2 GiB
+  buffer_ = torch.cuda.ByteTensor(max_size+enc_byte)
+/leonardo_work/AIFAC_S07_041/sca/utils/distributed.py:75: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:83.)
+  buffer_ = torch.cuda.ByteTensor(max_size+enc_byte)
+12/23/2026 17:26:43 - INFO - __main__ -   [GRAD] trainable tensors with gradient after the first backward: audio_encoder 239/239, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 120/120, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 197/202, subtitle_type_embeddings 0/1, vision_encoder 526/678, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:323: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+12/23/2026 17:28:07 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 1.9239035844802856, 'loss_ret%tv%ta--finetune_area/loss_mask': 1.949041461557499e-06, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.025591695681214333, 'loss_ret%tv%ta--finetune_area/total_loss': 1.9494972229003906}
+ 50%|█████     | 50/100 [01:32<01:25,  1.72s/it]12/23/2026 17:28:08 - INFO - __main__ -   [SPEED] step 50 of 100: 1.74 s/step over the last 25 steps, 0.02 h of training steps left, peak GPU memory 40.2 GiB
+ 75%|███████▌  | 75/100 [02:16<00:43,  1.75s/it]12/23/2026 17:28:52 - INFO - __main__ -   [SPEED] step 75 of 100: 1.76 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 40.2 GiB
+12/23/2026 17:29:35 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_align': 1.921532154083252, 'loss_ret%tv%ta--finetune_area/loss_mask': 3.725290298461914e-09, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.027334338054060936, 'loss_ret%tv%ta--finetune_area/total_loss': 1.9488664865493774}
+100%|██████████| 100/100 [03:00<00:00,  1.88s/it]12/23/2026 17:29:36 - INFO - __main__ -   [SPEED] step 100 of 100: 1.76 s/step over the last 25 steps, 0.00 h of training steps left, peak GPU memory 40.2 GiB
+100%|██████████| 100/100 [03:00<00:00,  1.81s/it]
+/var/spool/slurmd/job228815/slurm_script: line 101: 127199 Terminated              ( tail -n +1 -F "$LOG" 2> /dev/null | grep --line-buffered -E "$KEY_RE" | sed -u 's/^.*INFO - [^ ]* -  */  | /' )
+== adapters on the first backward pass:
+[GRAD] trainable tensors with gradient after the first backward: audio_encoder 239/239, audio_frame_embedding 1/1, audio_type_embeddings 1/1, contra_head_a 1/1, contra_head_d 0/1, contra_head_s 1/1, contra_head_t 1/1, contra_head_v 1/1, contra_head_va 0/2, contra_head_vas 0/2, contra_head_vs 0/2, contra_temp 0/1, crossattention 120/120, hidden_trans_audio_multimodal 4/4, hidden_trans_subtitle_multimodal 0/4, hidden_trans_vision_multimodal 4/4, itm_head 6/6, multimodal_encoder 197/202, subtitle_type_embeddings 0/1, vision_encoder 526/678, vision_frame_embedding 1/1, vision_type_embeddings 1/1
+EXIT=0 DONE 17:30:29
+backbone tensors with gradient, vision_encoder: 526 of 678
+backbone tensors with gradient, audio_encoder: 239 of 239
+backbone tensors with gradient, multimodal_encoder: 197 of 202
+speed readings (s/step): 1.74, 1.76, 1.76
+median 1.76 s/step; peak GPU memory 40.2 GiB (rank 0)
+full recipe: 137636 clips kept by the dataset -> 5375 steps -> 2.6 h of training steps
+  (startup and the validation passes during training come on top)
+suggested time limit: 5 h
+SMOKE OK 17:30:29

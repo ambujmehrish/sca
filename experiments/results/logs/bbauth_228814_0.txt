@@ -1,0 +1,6 @@
+BaryBind code : /leonardo_work/AIFAC_S07_041/barybind @ f2e0554
+BaryBind ckpt : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt   task override: ret%tva
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+== [barybind/fs8/msrvtt] START 17:24:48  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fs8/msrvtt.json
+[exit_watch] results logged; allowing 180s to exit

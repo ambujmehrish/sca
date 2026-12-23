@@ -135,10 +135,19 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
-   "RUNNING": 1
+   "PENDING": 11,
+   "RUNNING": 2
   },
-  "ended_24h": [],
+  "ended_24h": [
+   {
+    "elapsed": "00:05:59",
+    "end": "2026-12-23T17:30:30",
+    "exit": "0:0",
+    "jobid": "228815",
+    "name": "retrainfix",
+    "state": "COMPLETED"
+   }
+  ],
   "squeue": [
    {
     "elapsed": "0:00",
@@ -146,16 +155,6 @@
     "name": "fsparity",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "228814_[0]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
@@ -202,16 +201,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "228815",
-    "name": "retrainfix",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "228820_[0-1]",
     "name": "bbauth",
     "nodes": "1",
@@ -219,6 +208,56 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "229199",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "229197",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "229195",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "229194",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "7:21",
+    "jobid": "228814_0",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn2122",
+    "start": "2026-12-23T17:24:31",
+    "state": "RUNNING",
+    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -231,7 +270,7 @@
     "time_limit": "1:00:00"
    },
    {
-    "elapsed": "0:03",
+    "elapsed": "10:23",
     "jobid": "228812",
     "name": "reenc_ac",
     "nodes": "1",
@@ -2892,26 +2931,26 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
   },
   "2026-12-23-fullft-smoke": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:31:50",
+   "finished": "2026-12-23T17:31:50",
    "invalid": null,
    "jobid": "228815",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
   }
  },
- "updated": "2026-12-23T17:21:25"
+ "updated": "2026-12-23T17:31:50"
 }

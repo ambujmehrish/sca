@@ -1,0 +1,45 @@
+100 / 704 done, 0 failing
+200 / 704 done, 0 failing
+300 / 704 done, 0 failing
+400 / 704 done, 0 failing
+500 / 704 done, 0 failing
+600 / 704 done, 0 failing
+700 / 704 done, 0 failing
+audiocaps re-encoded: 704 test videos -> /leonardo_work/AIFAC_S07_041/sca_data/AudioCaps_reenc/videos
+encoder: ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers; libx264 CRF 17, yuv420p, -vsync passthrough, audio stream dropped
+audio: the files of 704 clips copied unchanged to /leonardo_work/AIFAC_S07_041/sca_data/AudioCaps_reenc/audios
+clips failing a check: 0
+
+fidelity on 20 sampled clips (mean PSNR over every frame, re-encoded vs original decode; need >= 35 dB):
+  UV1kdjwpy6U_17.000_27.000            frames  294 /  294   PSNR  43.16 dB
+  Z1Cyj4N05lk_140.000_150.000          frames  301 /  301   PSNR  43.58 dB
+  1Uh74_rZ72k_30.000_40.000            frames  301 /  301   PSNR  41.81 dB
+  Hdxfbpnd2-8_140.000_150.000          frames  300 /  300   PSNR  44.01 dB
+  hVUmQfBIYe8_100.000_110.000          frames  301 /  301   PSNR  44.11 dB
+  fBYDJWChe5c_20.000_30.000            frames  301 /  301   PSNR  41.61 dB
+  Wq4OD3olO2w_90.000_100.000           frames  297 /  297   PSNR  42.72 dB
+  LP_DzNUkAKY_490.000_500.000          frames  148 /  148   PSNR  39.96 dB
+  e6jSpvTvfJ0_20.000_30.000            frames  251 /  251   PSNR  50.89 dB
+  Rp4Ct_TQvAM_520.000_530.000          frames  300 /  300   PSNR  41.94 dB
+  oN0IcZaHD_8_230.000_240.000          frames  299 /  299   PSNR  46.23 dB
+  DlWd7Wmdi1E_150.000_160.000          frames  151 /  151   PSNR  46.01 dB
+  gwQMkQmBITE_80.000_90.000            frames  151 /  151   PSNR  45.83 dB
+  8IdCiapDYCU_20.000_30.000            frames  271 /  271   PSNR  43.37 dB
+  Jon_DEFqsfM_30.000_40.000            frames  251 /  251   PSNR  43.22 dB
+  8OTd45_6cvY_30.000_40.000            frames  301 /  301   PSNR  45.98 dB
+  4xrL4TSgHwU_30.000_40.000            frames  300 /  300   PSNR  40.92 dB
+  rvDcg9DoNKA_380.000_390.000          frames  300 /  300   PSNR  43.88 dB
+  G3YO2unWz7k_290.000_300.000          frames  301 /  301   PSNR  42.43 dB
+  jjfUaMQaG1A_310.000_320.000          frames  251 /  251   PSNR  41.65 dB
+ALL 704 clips pass: header == decoded == decord == original decoded frames
+reencode exit 0
+audiocaps: header frame count vs frames that decode (704 clips, 0 absent)
+header > decoded: 0 clips   header == decoded: 704   header < decoded: 0
+decoded duration (s): min 8.03  median 10.03  max 10.17
+decord length == decoded: 704 of 704
+
+clip                                  header  decoded  decord     fps
+audiocaps: header frame count vs frames that decode (704 clips, 0 absent)
+header > decoded: 0 clips   header == decoded: 704   header < decoded: 0
+decoded duration (s): min 8.03  median 10.03  max 10.17
+AUDIOCAPS RE-ENCODED OK

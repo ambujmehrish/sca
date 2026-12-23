@@ -135,28 +135,50 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
-   "RUNNING": 1
+   "PENDING": 10
   },
-  "ended_24h": [],
+  "ended_24h": [
+   {
+    "elapsed": "00:22:44",
+    "end": "2026-12-23T17:44:13",
+    "exit": "0:0",
+    "jobid": "228812",
+    "name": "reenc_ac",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:05:59",
+    "end": "2026-12-23T17:30:30",
+    "exit": "0:0",
+    "jobid": "228815",
+    "name": "retrainfix",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:35:07",
+    "end": "2026-12-23T18:19:22",
+    "exit": "0:0",
+    "jobid": "228816",
+    "name": "audio_farms",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:25",
+    "end": "2026-12-23T17:34:56",
+    "exit": "0:0",
+    "jobid": "228814_0",
+    "name": "bbauth",
+    "state": "COMPLETED"
+   }
+  ],
   "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "228817_[1]",
     "name": "fsparity",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "228814_[0]",
-    "name": "bbauth",
-    "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-23T18:45:35",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -165,18 +187,38 @@
     "jobid": "228813",
     "name": "evalfix",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:38:54",
     "state": "PENDING",
     "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "228820_[0-1]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:42:26",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "228818_[1-2]",
+    "name": "rrswap",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:39:21",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
     "jobid": "228821_[0-1]",
     "name": "bbauth",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:43:45",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -185,60 +227,50 @@
     "jobid": "228819_[4]",
     "name": "pmrlrel",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-23T18:38:54",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "228818_[1-2]",
-    "name": "rrswap",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "228815",
-    "name": "retrainfix",
+    "jobid": "229194",
+    "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:30:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "228820_[0-1]",
-    "name": "bbauth",
+    "jobid": "229199",
+    "name": "fact-eval-base",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "4:00:00"
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "228816",
-    "name": "audio_farms",
+    "jobid": "229197",
+    "name": "fact-eval-base",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:00:00"
+    "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:03",
-    "jobid": "228812",
-    "name": "reenc_ac",
+    "elapsed": "0:00",
+    "jobid": "229195",
+    "name": "fact-wavedec",
     "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-12-23T17:21:29",
-    "state": "RUNNING",
-    "time_limit": "3:00:00"
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -2787,14 +2819,14 @@
    "waiting_for": null
   },
   "2026-12-23-ac-farms": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T18:23:38",
+   "finished": "2026-12-23T18:23:38",
    "invalid": null,
    "jobid": "228816",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
@@ -2843,14 +2875,14 @@
    "waiting_for": null
   },
   "2026-12-23-ac-reencode": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:47:52",
+   "finished": "2026-12-23T17:47:52",
    "invalid": null,
    "jobid": "228812",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
@@ -2885,33 +2917,33 @@
    "waiting_for": null
   },
   "2026-12-23-bb-chunk-control": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:36:59",
+   "finished": "2026-12-23T17:36:59",
    "invalid": null,
    "jobid": "228814",
-   "post_error": null,
-   "post_output_tail": "",
+   "post_error": "exit 1: FINAL two-stage T->V R@1 (one environment, final/released checkpoints;\nSCALAR/GRAM/HyperGRAM/PMRL/VAST: T-VAS on MSR-VTT and VATEX, T-VA elsewhere; BaryBind: T-VA everywhere;\nHyperGRAM, PMRL and BaryBind: their own code; HyperGRAM and BaryBind keep their recipes' checkpoint selection;\nActivityNet: 4,916 test clips at 8 frames, 4,843 at 32 -- clips with fewer stored frames than sampled\nare excluded for every method, benchmark_eval/activitynet_excluded/)\n                                   ",
+   "post_output_tail": "   29.2         88.6         32.7\nGRAM reranks SCALAR top-50                   52.7         51.4         56.8         89.8         32.0\nSCALAR reranks GRAM top-50                   54.0         50.0         55.5         90.7         35.7\nVAST init reranks SCALAR top-50              52.2         47.5         52.4         89.3         33.0\n\nSELF-CHECK: each swap run recomputes its own-candidate result\n                                       MSR-VTT       DiDeMo  ActivityNet        VATEX    AudioCaps\nGRAM own result reproduced                  ok           ok           ok           ok           ok\nSCALAR own result reproduced                ok   DRIFT -0.1           ok           ok           ok\nVAST init own result reproduced             ok   DRIFT +0.2           ok           ok           ok\n\n",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
   },
   "2026-12-23-fullft-smoke": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T17:31:50",
+   "finished": "2026-12-23T17:31:50",
    "invalid": null,
    "jobid": "228815",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T17:21:25",
    "waiting_for": null
   }
  },
- "updated": "2026-12-23T17:21:25"
+ "updated": "2026-12-23T18:23:38"
 }

@@ -37,6 +37,10 @@ The runner and the collector push from this checkout, so `git push` must work he
 
 ```bash
 tmux new -s sca_runner
+# inside the new tmux window: activate the sca env explicitly (a new window does not
+# reliably inherit it; the runner refuses to start if python3 cannot import torch)
+source /leonardo/home/userexternal/amehrish/miniconda3/etc/profile.d/conda.sh
+conda activate /leonardo_work/AIFAC_S07_041/HyperAlign/envs/Multimodal_hypergraph
 cd /leonardo_work/AIFAC_S07_041/sca && bash scripts/ops_runner.sh     # Ctrl-b d to detach
 ```
 - **Session name:** `sca_runner`. `fact_runner` is FaCT's and `ops` belongs to another
@@ -46,8 +50,8 @@ cd /leonardo_work/AIFAC_S07_041/sca && bash scripts/ops_runner.sh     # Ctrl-b d
   (lock on `<state>.lock`), but a second checkout would submit everything again.
 - **Look:** `tmux attach -t sca_runner`, or `tail -f slurm_scripts/logs/ops_runner.log`.
 - **Stop:** Ctrl-c inside the session, or `tmux kill-session -t sca_runner`.
-- **After a login-node restart** (jobs keep running):
-  `tmux new -d -s sca_runner -c /leonardo_work/AIFAC_S07_041/sca "bash -l -c 'bash scripts/ops_runner.sh; exec bash'"`
+- **After a login-node restart** (jobs keep running): start it exactly as above, env
+  activation included. The state file is outside the repo, so nothing is re-submitted.
 - `INTERVAL=300` by default. `SCA_ENV_RC` defaults to `/leonardo_work/AIFAC_S07_041/sca_env.rc`;
   `SCA_OPS_BASE` defaults to `$WORK/sca_ops`.
 

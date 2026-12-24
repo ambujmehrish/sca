@@ -32,9 +32,12 @@ for pair in "sca:$CODE_DIR" "pmrl:${PMRL_ROOT:-$WORK_ROOT/pmrl}" "barybind:${BAR
   name=${pair%%:*}; root=${pair#*:}
   if [ ! -d "$root/data" ]; then echo "  $name: no data/ under $root"; continue; fi
   mkdir -p "$SRC/$name"
-  for f in "$root"/data/*.py; do
+  # the loader itself only (dataset, readers, batching); saved as .py.txt because the results
+  # collector commits text files, not code
+  for f in "$root"/data/IndexAnno*.py "$root"/data/IndexSrc.py "$root"/data/loader.py \
+           "$root"/data/audio_mapper.py "$root"/data/vision_mapper.py "$root"/data/__init__.py; do
     [ -f "$f" ] || continue
-    cp "$f" "$SRC/$name/"
+    cp "$f" "$SRC/$name/$(basename "$f").txt"
     echo "  $name/$(basename "$f")  $(sha256sum "$f" | cut -c1-16)"
   done
 done

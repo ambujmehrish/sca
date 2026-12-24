@@ -95,7 +95,7 @@ def ties(dump):
     out = {}
     for stage, m in (('final', score), ('first_stage', dual)):
         lo, hi = tie_bounds(m, gt_cols)
-        out[stage] = [round(100.0 * lo.float().mean().item(), 2), round(100.0 * hi.float().mean().item(), 2)]
+        out[stage] = [100.0 * lo.float().mean().item(), 100.0 * hi.float().mean().item()]     # unrounded
     return out
 
 
@@ -153,9 +153,11 @@ def analyse(root):
         _, _, s1 = hits(d, DEPTHS[-1])
         recomputed = {'final': rows[str(DEPTHS[-1])]['r1'], 'first_stage': round(100.0 * s1.float().mean().item(), 2)}
         out.setdefault('ties', {}).setdefault(m, {})[b] = {
-            st: {'range': t[st], 'recomputed': recomputed[st], 'logged': logged.get(st),
+            # the evaluation logs R@1 rounded to one decimal: compare at that precision (32.445
+            # is logged as 32.4, which is inside a range that prints as 32.45)
+            st: {'range': [round(v, 2) for v in t[st]], 'recomputed': recomputed[st], 'logged': logged.get(st),
                  'logged_in_range': None if logged.get(st) is None else
-                 bool(t[st][0] - 0.05 <= logged[st] <= t[st][1] + 0.05)} for st in t}
+                 bool(round(t[st][0], 1) - 1e-9 <= logged[st] <= round(t[st][1], 1) + 1e-9)} for st in t}
     for a, c in PAIRS:
         for b in BENCHES:
             if (a, b) not in dumps or (c, b) not in dumps:

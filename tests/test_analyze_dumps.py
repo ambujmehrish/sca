@@ -122,5 +122,7 @@ def test_tie_range_brackets_any_sort_order_of_equal_scores():
     d = _dump(dual, itm, k=3)
     t = ad.ties(d)
     assert t['final'] == [75.0, 100.0] and t['first_stage'] == [75.0, 100.0]
+    # compared at the evaluation's one-decimal precision: 1595 of 4916 right is 32.445 -> logged 32.4
+    assert round(100.0 * 1595 / 4916, 1) == 32.4 and round(100.0 * 1595 / 4916, 2) == 32.45
     lo, hi = ad.tie_bounds(dual, torch.tensor([0, 1, 2, 3]))
     assert lo.tolist() == [True, False, True, True] and hi.tolist() == [True, True, True, True]

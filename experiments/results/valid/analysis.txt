@@ -108,3 +108,55 @@ G6_lambda0 vs scalar
   activitynet  first_stage  38.0   34.7   +3.4  [ +2.4,  +4.3]   387 /  222  p=0.0000  (4916 queries)
   vatex        final        90.7   90.3   +0.5  [ +0.0,  +1.2]     2 /    0  p=0.5000  (431 queries)
   vatex        first_stage  82.1   82.6   -0.5  [ -2.8,  +1.9]    11 /   13  p=0.8388  (431 queries)
+
+Ties: R@1 over every order of equal scores [strict, lenient], this script's recomputation,
+and the R@1 the evaluation run that wrote the dump logged. Where the range is wider than
+one point the correct clip shares its score with another clip (duplicated gallery clips
+score identically). The logged value must lie in the range.
+
+scalar
+  msrvtt       final [ 54.9,  54.9] recomputed  54.9 logged 54.9   first_stage [ 44.4,  44.4] recomputed  44.4 logged 44.4
+  didemo       final [ 49.9,  50.2] recomputed  50.0 logged 50.0   first_stage [ 34.6,  34.9] recomputed  34.6 logged 34.7
+  activitynet  final [ 55.9,  55.9] recomputed  55.9 logged 55.9   first_stage [ 34.7,  34.7] recomputed  34.7 logged 34.7
+  vatex        final [ 90.3,  90.3] recomputed  90.3 logged 90.3   first_stage [ 82.6,  82.6] recomputed  82.6 logged 82.6
+gram
+  msrvtt       final [ 52.5,  52.5] recomputed  52.5 logged 52.5   first_stage [ 38.7,  38.7] recomputed  38.7 logged 38.7
+  didemo       final [ 50.5,  51.1] recomputed  51.0 logged 50.8   first_stage [ 28.1,  28.3] recomputed  28.2 logged 28.2
+  activitynet  final [ 56.3,  56.3] recomputed  56.3 logged 56.3   first_stage [ 31.0,  31.0] recomputed  31.0 logged 31.0
+  vatex        final [ 90.0,  90.0] recomputed  90.0 logged 90.0   first_stage [ 75.6,  75.6] recomputed  75.6 logged 75.6
+vast
+  msrvtt       final [ 48.0,  48.0] recomputed  48.0 logged 48.0   first_stage [ 23.1,  23.1] recomputed  23.1 logged 23.1
+  didemo       final [ 39.4,  39.8] recomputed  39.5 logged 39.5   first_stage [ 12.9,  13.0] recomputed  13.0 logged 12.9
+  activitynet  final [ 29.2,  29.2] recomputed  29.2 logged 29.2   first_stage [  8.2,   8.2] recomputed   8.2 logged 8.2
+  vatex        final [ 88.6,  88.6] recomputed  88.6 logged 88.6   first_stage [ 51.0,  51.0] recomputed  51.0 logged 51.0
+H1_no_qweight
+  msrvtt       final [ 54.6,  54.6] recomputed  54.6 logged 54.6   first_stage [ 34.4,  34.4] recomputed  34.4 logged 34.4
+  didemo       final [ 50.0,  50.5] recomputed  50.2 logged 50.2   first_stage [ 26.4,  26.8] recomputed  26.4 logged 26.5
+  activitynet  final [ 54.6,  54.6] recomputed  54.6 logged 54.6   first_stage [ 25.8,  25.8] recomputed  25.8 logged 25.8
+  vatex        final [ 90.0,  90.0] recomputed  90.0 logged 90.0   first_stage [ 70.1,  70.1] recomputed  70.1 logged 70.1
+G11_train_nomask
+  msrvtt       final [ 54.1,  54.1] recomputed  54.1 logged 54.1   first_stage [ 34.8,  34.8] recomputed  34.8 logged 34.8
+  didemo       final [ 50.1,  50.5] recomputed  50.1 logged 50.3   first_stage [ 28.7,  28.8] recomputed  28.8 logged 28.7
+  activitynet  final [ 54.6,  54.6] recomputed  54.6 logged 54.6   first_stage [ 27.4,  27.4] recomputed  27.4 logged 27.4
+  vatex        final [ 90.5,  90.5] recomputed  90.5 logged 90.5   first_stage [ 66.8,  66.8] recomputed  66.8 logged 66.8
+G10_mask0
+  msrvtt       final [ 54.9,  54.9] recomputed  54.9 logged 54.9   first_stage [ 45.0,  45.0] recomputed  45.0 logged 45.0
+  didemo       final [ 49.9,  50.2] recomputed  50.0 logged 50.0   first_stage [ 33.6,  33.8] recomputed  33.7 logged 33.6
+  activitynet  final [ 55.7,  55.7] recomputed  55.7 logged 55.7   first_stage [ 32.5,  32.5] recomputed  32.5 logged 32.4  OUTSIDE
+  vatex        final [ 90.3,  90.3] recomputed  90.3 logged 90.3   first_stage [ 80.3,  80.3] recomputed  80.3 logged 80.3
+G8_sem0
+  msrvtt       final [ 54.5,  54.5] recomputed  54.5 logged 54.5   first_stage [ 44.7,  44.7] recomputed  44.7 logged 44.7
+  didemo       final [ 49.9,  50.2] recomputed  50.2 logged 50.0   first_stage [ 36.0,  36.3] recomputed  36.2 logged 36.2
+  activitynet  final [ 55.8,  55.8] recomputed  55.8 logged 55.8   first_stage [ 38.7,  38.7] recomputed  38.7 logged 38.7
+  vatex        final [ 91.2,  91.2] recomputed  91.2 logged 91.2   first_stage [ 83.1,  83.1] recomputed  83.1 logged 83.1
+G6_lambda0
+  msrvtt       final [ 54.7,  54.7] recomputed  54.7 logged 54.7   first_stage [ 44.3,  44.3] recomputed  44.3 logged 44.3
+  didemo       final [ 50.0,  50.5] recomputed  50.4 logged 50.2   first_stage [ 35.6,  35.9] recomputed  35.7 logged 35.7
+  activitynet  final [ 56.0,  56.0] recomputed  56.0 logged 56.0   first_stage [ 38.0,  38.0] recomputed  38.0 logged 38.0
+  vatex        final [ 90.7,  90.7] recomputed  90.7 logged 90.7   first_stage [ 82.1,  82.1] recomputed  82.1 logged 82.1
+
+No dump (not analysed):
+  H2_full_ft/activitynet: expected one rerank_*.pt in fixed/abl/h2_full_ft_fs8_activitynet/dumps, found 0
+  H2_full_ft/didemo: expected one rerank_*.pt in fixed/abl/h2_full_ft_fs8_didemo/dumps, found 0
+  H2_full_ft/msrvtt: expected one rerank_*.pt in fixed/abl/h2_full_ft_fs8_msrvtt/dumps, found 0
+  H2_full_ft/vatex: expected one rerank_*.pt in fixed/abl/h2_full_ft_fs8_vatex/dumps, found 0

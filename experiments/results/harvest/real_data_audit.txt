@@ -1,53 +1,31 @@
-real-data audit 2026-12-24T08:53:38+01:00
+real-data audit 2026-12-24T09:09:36+01:00
 
 == 1. data-loader source copied to experiments/results/harvest/loader_src/<project>/ (sha256)
-  sca/audio_mapper.py  e8340da326aed920
-  sca/av1_convert.py  68ada9cda5ffd47f
-  sca/chronodepth_pipeline.py  dbd5116dd79e124d
-  sca/chronodepth.py  9302d5e38e815aa3
-  sca/create_depth.py  8b2cfdaed21304d1
-  sca/depth_speedtest.py  631d227bfe41417c
-  sca/diag_av1.py  63a8b3984438d7af
-  sca/extract_audio.py  7725b15687015f2f
-  sca/extract_bench_audio.py  b0320acdf26e0da1
-  sca/fresh_extract.py  2f9fdf21c16ea227
   sca/IndexAnno.py  e6a1f183615fd13e
   sca/IndexSrc.py  fa444c7478ca111b
-  sca/__init__.py  bf70604aff925d66
   sca/loader.py  4404e0108d60f956
-  sca/mask_sampler.py  09595a3db554f551
-  sca/recover_7.py  c27221cdadcc5ef4
-  sca/restore_audio.py  6db8deba0ffffbe0
-  sca/semantic_targets.py  9de4fe3d2e152b7a
-  sca/verify_fresh.py  ee8c5208d5bf0001
-  sca/verify_restore.py  952db1b478c805cd
-  sca/vgg5k_setup.py  1f7bfdad8828fd6e
+  sca/audio_mapper.py  e8340da326aed920
   sca/vision_mapper.py  f188c0f7f4292708
-  pmrl/audio_mapper.py  1e7a6712b0d82f20
+  sca/__init__.py  bf70604aff925d66
   pmrl/IndexAnno.py  41d56188189f0a92
   pmrl/IndexSrc.py  fa444c7478ca111b
-  pmrl/__init__.py  bf70604aff925d66
   pmrl/loader.py  120e5aebbdaf1f3d
+  pmrl/audio_mapper.py  1e7a6712b0d82f20
   pmrl/vision_mapper.py  69584bf37c1994bb
-  barybind/audio_mapper.py  983c26ce7e1bf098
-  barybind/chronodepth_pipeline.py  dbd5116dd79e124d
-  barybind/chronodepth.py  b8fde5874861d897
-  barybind/create_depth.py  039d8fb3c74cd160
+  pmrl/__init__.py  bf70604aff925d66
   barybind/IndexAnno_cls.py  8dcccaa169a58afe
   barybind/IndexAnno.py  4a64e465e0d3ef49
   barybind/IndexSrc.py  fa444c7478ca111b
-  barybind/__init__.py  bf70604aff925d66
   barybind/loader.py  4404e0108d60f956
+  barybind/audio_mapper.py  983c26ce7e1bf098
   barybind/vision_mapper.py  e34c0e90715f24f0
-  hypergram/audio_mapper.py  f44f213e0361ef41
-  hypergram/chronodepth_pipeline.py  dbd5116dd79e124d
-  hypergram/chronodepth.py  b8fde5874861d897
-  hypergram/create_depth.py  039d8fb3c74cd160
+  barybind/__init__.py  bf70604aff925d66
   hypergram/IndexAnno.py  187ce59658c46019
   hypergram/IndexSrc.py  6bbef7687d9a01dc
-  hypergram/__init__.py  bf70604aff925d66
   hypergram/loader.py  6533f1c1f9463c79
+  hypergram/audio_mapper.py  f44f213e0361ef41
   hypergram/vision_mapper.py  62ee5351885623c9
+  hypergram/__init__.py  bf70604aff925d66
 
 == 2. training runs: clips loaded (Create Dataset ... Len, when logged) and clips replaced
   workdir_pretrain/fixed_g10_mask0: replaced 40; datasets:       1 finetune_area Success;      1 msrvtt_ret Success. Len 1000;

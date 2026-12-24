@@ -139,14 +139,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:05:49",
-    "end": "2026-12-23T21:58:05",
-    "exit": "0:0",
-    "jobid": "228817_1",
-    "name": "fsparity",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:05:24",
     "end": "2026-12-23T23:24:55",
     "exit": "0:0",
@@ -302,16 +294,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "274090_[0]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "274023_[4]",
     "name": "pmrlrel",
     "nodes": "1",
@@ -319,6 +301,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274090_[0]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -3274,5 +3266,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T21:05:01"
+ "updated": "2026-12-24T22:05:58"
 }

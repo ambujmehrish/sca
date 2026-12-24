@@ -64,6 +64,13 @@
     "vision_frame_embedding": 1536,
     "vision_type_embeddings": 768
    }
+  },
+  "scalar_fullft": {
+   "all": 1397367145,
+   "checkpoint": "workdir_pretrain/fixed_h2_full_ft/ckpt/model_step_5369.pt",
+   "recipe": "updates every parameter",
+   "tensors": 1288,
+   "trained": 1397367145
   }
  },
  "rule": "trained = parameters the recipe's optimizer may update, counted as floating-point tensors of the evaluated checkpoint; integer tensors are not parameters and are not counted"

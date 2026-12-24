@@ -1,3 +1,8 @@
 data age audit 2026-12-24T09:09:36+01:00   (today minus 40 days: 2026-11-14)
 
 == 1. directories and annotation files the configs read
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios    14098 files     49.4 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/videos/Activity_Videos    14931 files     56.8 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/audios      704 files      0.6 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/AudioCaps/videos      704 files      0.5 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/DiDeMo/audios     9399 files     18.9 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-23

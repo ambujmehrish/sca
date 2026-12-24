@@ -1,0 +1,33 @@
+preserve_data: /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset -> /leonardo_work/AIFAC_S07_041/sca_data
+
+msrvtt       vision  1000 test clips,  1000 with a file, 0 without  (MSRVTT_full/MSRVTT/videos/all)
+msrvtt       audio   1000 test clips,  1000 with a file, 0 without  (MSRVTT_full/audios)
+didemo       vision  1003 test clips,  1003 with a file, 0 without  (DiDeMo/videos_flat)
+didemo       audio   1003 test clips,  1003 with a file, 0 without  (DiDeMo/audios)
+activitynet  vision  4917 test clips,  4917 with a file, 0 without  (ActivityNet/videos/Activity_Videos)
+activitynet  audio   4917 test clips,  4685 with a file, 232 without  (ActivityNet/audios)
+vatex        vision   431 test clips,   431 with a file, 0 without  (VATEX/videos_raw)
+vatex        audio    431 test clips,   431 with a file, 0 without  (VATEX/audios)
+checkpoint   fixed_t9_qweight_only      model_step_5369.pt
+checkpoint   fixed_s1_t9_seed51         model_step_5369.pt
+checkpoint   fixed_s2_t9_seed52         model_step_5369.pt
+checkpoint   fixed_h1_no_qweight        model_step_5369.pt
+checkpoint   fixed_g11_train_nomask     model_step_5369.pt
+checkpoint   fixed_g10_mask0            model_step_5369.pt
+checkpoint   fixed_g8_sem0              model_step_5369.pt
+checkpoint   fixed_g6_lambda0           model_step_5369.pt
+checkpoint   fixed_h2_full_ft           model_step_5369.pt
+outputs: workdir/anet_audio not there (skipped)
+
+test media     14470 files     44.6 GiB, still to copy     44.6 GiB
+checkpoints        9 files     46.9 GiB, still to copy     46.9 GiB
+barybind           2 files     10.4 GiB, still to copy     10.4 GiB
+outputs          602 files      3.3 GiB, still to copy      3.3 GiB
+to copy 105.2 GiB; free at the destination 242.6 GiB
+
+copied 15083 files, 0 already there; all 15083 checked by size, 200 by SHA-256
+PRESERVED OK
+To use the copy once the scratch data is gone: set DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset in sca_env.rc
+(test sets only: training needs the training media, which are not copied).
+
+EXIT=0 DONE 20:49:13

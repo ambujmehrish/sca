@@ -135,17 +135,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 14
+   "COMPLETING": 1,
+   "PENDING": 13
   },
   "ended_24h": [
-   {
-    "elapsed": "00:10:54",
-    "end": "2026-12-23T20:08:12",
-    "exit": "0:0",
-    "jobid": "228813",
-    "name": "evalfix",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "00:05:49",
     "end": "2026-12-23T21:58:05",
@@ -257,6 +250,14 @@
     "jobid": "274118",
     "name": "data_age",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:35:50",
+    "end": "2026-12-24T20:49:20",
+    "exit": "0:0",
+    "jobid": "317534",
+    "name": "preserve",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -302,16 +303,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "274090_[0]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "274023_[4]",
     "name": "pmrlrel",
     "nodes": "1",
@@ -319,6 +310,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274090_[0]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -381,6 +382,16 @@
     "time_limit": "1-00:00:00"
    },
    {
+    "elapsed": "35:50",
+    "jobid": "317534",
+    "name": "preserve",
+    "nodes": "1",
+    "reason_or_nodelist": "login13",
+    "start": "2026-12-24T20:13:30",
+    "state": "COMPLETING",
+    "time_limit": "4:00:00"
+   },
+   {
     "elapsed": "0:00",
     "jobid": "273807",
     "name": "analyze_dumps",
@@ -389,16 +400,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "317534",
-    "name": "preserve",
-    "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
    }
   ]
  },
@@ -3270,19 +3271,19 @@
    "waiting_for": null
   },
   "2026-12-24-preserve-data": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-24T20:49:26",
+   "finished": "2026-12-24T20:49:26",
    "invalid": null,
    "jobid": "317534",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T20:03:22",
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T20:03:22"
+ "updated": "2026-12-24T20:49:26"
 }

@@ -135,9 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "COMPLETING": 1,
-   "PENDING": 11,
-   "RUNNING": 1
+   "PENDING": 11
   },
   "ended_24h": [
    {
@@ -283,6 +281,14 @@
     "jobid": "274106",
     "name": "audit_real",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:31:17",
+    "end": "2026-12-24T09:40:29",
+    "exit": "0:0",
+    "jobid": "274118",
+    "name": "data_age",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -301,7 +307,7 @@
     "jobid": "273811_[0-3]",
     "name": "pmrlrel",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
@@ -311,7 +317,7 @@
     "jobid": "274090_[0]",
     "name": "bbauth",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
@@ -321,7 +327,7 @@
     "jobid": "274023_[4]",
     "name": "pmrlrel",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
@@ -331,7 +337,7 @@
     "jobid": "274102_[0-2]",
     "name": "anetaudio",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
@@ -352,7 +358,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T09:10:08",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -387,16 +393,6 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:46",
-    "jobid": "274106",
-    "name": "audit_real",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-12-24T09:09:12",
-    "state": "COMPLETING",
-    "time_limit": "45:00"
-   },
-   {
     "elapsed": "0:00",
     "jobid": "273807",
     "name": "analyze_dumps",
@@ -405,16 +401,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:56",
-    "jobid": "274118",
-    "name": "data_age",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-12-24T09:09:12",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
    }
   ]
  },
@@ -3257,14 +3243,14 @@
    "waiting_for": null
   },
   "2026-12-24-data-age": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-24T09:40:39",
+   "finished": "2026-12-24T09:40:39",
    "invalid": null,
    "jobid": "274118",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T09:04:02",
@@ -3285,5 +3271,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T09:10:02"
+ "updated": "2026-12-24T09:40:39"
 }

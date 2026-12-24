@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-24-data-age",
+ "what": "read-only: size and age of every scratch directory the experiments read (test sets, training media) and of our checkpoints, plus free space on WORK, for the ~40-day scratch purge",
+ "script": "audit_data_age.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "collect": true
+}

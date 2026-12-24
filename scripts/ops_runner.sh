@@ -46,12 +46,23 @@ while true; do
     if [ -n "$(git status --porcelain --untracked-files=no -- experiments/results)" ]; then
         bash scripts/ops_collect.sh --commit-only "local results (runner)" >> "$LOG" 2>&1
     fi
-    if git fetch -q origin "$BRANCH" && git rebase -q FETCH_HEAD; then
+    updated=0
+    if git fetch -q origin "$BRANCH"; then
+        if git rebase -q FETCH_HEAD 2>/dev/null; then updated=1
+        else
+            git rebase --abort 2>/dev/null
+            # local commits hold only files under experiments/results: on a clash keep the
+            # cluster's copy of the generated file (see scripts/ops_collect.sh)
+            if git rebase -q -X theirs FETCH_HEAD 2>/dev/null; then updated=1
+            else git rebase --abort 2>/dev/null; fi
+        fi
+    fi
+    if [ "$updated" = 1 ]; then
         python3 scripts/ops_queue.py tick --repo "$REPO" --state "$STATE" >> "$LOG" 2>&1 \
             || echo "$(date -Is) tick exited with an error" >> "$LOG"
     else
-        git rebase --abort 2>/dev/null
-        echo "$(date -Is) git update failed" >> "$LOG"
+        # say why, so the log alone is enough to fix it
+        echo "$(date -Is) git update failed; tracked files with local changes: $(git status --short --untracked-files=no | head -5 | tr '\n' ';')" >> "$LOG"
     fi
     tail -n 3 "$LOG"
     sleep "$INTERVAL"

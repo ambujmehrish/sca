@@ -56,16 +56,29 @@ if [ -z "$COMMIT_ONLY" ]; then
     done
 fi
 
-find "$DST" -type f \( -name '*.json' -o -name '*.txt' -o -name '*.md' -o -name '*.csv' \) \
+# *.tex too: build_valid_results.py rewrites valid/table1.tex, and a tracked file left modified
+# makes every later rebase refuse ("You have unstaged changes") -- that stopped the runner on
+# 23 Dec 2026.
+find "$DST" -type f \( -name '*.json' -o -name '*.txt' -o -name '*.md' -o -name '*.csv' -o -name '*.tex' \) \
     -size -20M -print0 | xargs -0 -r git add -f --
 if git diff --cached --quiet; then
     echo "collector: nothing changed"; exit 0
 fi
 git commit -q -m "Results: $MSG" || { echo "commit failed"; exit 1; }
 [ -n "$COMMIT_ONLY" ] && { echo "collector: committed locally ($MSG)"; exit 0; }
-if git fetch -q origin "$BRANCH" && git rebase -q FETCH_HEAD && git push -q origin "HEAD:$BRANCH"; then
+# Local commits only ever hold files under experiments/results. If one of them clashes with the
+# branch (a generated file such as valid/RESULTS.md rewritten on both sides), keep the cluster's
+# copy: the next build_valid_results.py run rewrites it anyway.
+sync_branch() {
+    git fetch -q origin "$BRANCH" || return 1
+    git rebase -q FETCH_HEAD 2>/dev/null && return 0
+    git rebase --abort 2>/dev/null
+    git rebase -q -X theirs FETCH_HEAD && { echo "collector: clash on a generated results file, kept the cluster's copy"; return 0; }
+    git rebase --abort 2>/dev/null
+    return 1
+}
+if sync_branch && git push -q origin "HEAD:$BRANCH"; then
     echo "collector: pushed ($MSG)"
 else
-    git rebase --abort 2>/dev/null
     echo "collector: push failed; the commit stays local and goes out with the next push"; exit 1
 fi

@@ -6359,3 +6359,8 @@ collector: nothing changed
 2026-12-24T08:30:14+01:00 git update failed
 2026-12-24T08:47:06 submitted=4 finished=7 collected=7 invalid=0 | cluster: PENDING=9
 collector: committed locally (local results (runner))
+collector failed for 2026-12-23-analysis-ties: error: cannot rebase: You have unstaged changes.
+error: Please commit or stash them.
+
+2026-12-24T08:53:34 submitted=0 finished=1 collected=1 invalid=0 | cluster: CONFIGURING=1 PENDING=7
+collector: committed locally (local results (runner))

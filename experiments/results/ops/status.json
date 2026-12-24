@@ -135,8 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "CONFIGURING": 1,
-   "PENDING": 7
+   "PENDING": 8
   },
   "ended_24h": [
    {
@@ -266,6 +265,14 @@
     "jobid": "273809",
     "name": "analyze_dumps",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:48",
+    "end": "2026-12-24T08:54:02",
+    "exit": "0:0",
+    "jobid": "273810",
+    "name": "audit_real",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -282,6 +289,16 @@
    {
     "elapsed": "0:00",
     "jobid": "273811_[0-3]",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274023_[4]",
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(None)",
@@ -328,16 +345,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:22",
-    "jobid": "273810",
-    "name": "audit_real",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2026-12-24T08:53:14",
-    "state": "CONFIGURING",
-    "time_limit": "45:00"
    },
    {
     "elapsed": "0:00",
@@ -546,7 +553,8 @@
   "2026-12-23-fullft-params",
   "2026-12-23-fullft-smoke",
   "2026-12-23-fullft-train",
-  "2026-12-23-pmrl-size"
+  "2026-12-23-pmrl-size",
+  "2026-12-24-pmrl-size-audiocaps"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3015,14 +3023,14 @@
    "waiting_for": null
   },
   "2026-12-23-audit-real-data": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-24T08:58:42",
+   "finished": "2026-12-24T08:58:42",
    "invalid": null,
    "jobid": "273810",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
@@ -3126,7 +3134,21 @@
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
    "waiting_for": null
+  },
+  "2026-12-24-pmrl-size-audiocaps": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "274023",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T08:58:42",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-24T08:53:34"
+ "updated": "2026-12-24T08:58:42"
 }

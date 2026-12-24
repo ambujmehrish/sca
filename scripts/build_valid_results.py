@@ -31,7 +31,14 @@ LABEL = {'msrvtt': 'MSR-VTT', 'didemo': 'DiDeMo', 'activitynet': 'ActivityNet', 
          'audiocaps': 'AudioCaps'}
 
 # cells that have a log but whose number must not be used, or that cannot be produced
-BLOCKED = {}
+BLOCKED = {
+    # their data/IndexAnno.py (f2e0554), audiocaps branch: a live `import pdb; pdb.set_trace()`,
+    # and clip ids cut at the first dot, which no AudioCaps file name here matches. Running it
+    # would need changes to how their code behaves, so the cell stays empty (user, 24 Dec 2026).
+    ('BaryBind (T-VA)', 'audiocaps'): "BaryBind on AudioCaps: its released code cannot evaluate this benchmark (its "
+                                      "data loader stops at a debugger breakpoint on the AudioCaps branch), and it is "
+                                      "not modified here.",
+}
 
 # AudioCaps: 621 of 704 test videos declared more frames in their header than they hold, so every
 # method's loader mis-sampled 1-3 of 8 frames (harvest/frame_counts_audiocaps.txt). The videos are

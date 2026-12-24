@@ -153,6 +153,7 @@ fingerprint of the clip ids it scored.
 - PMRL on VATEX: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
 - AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind (T-VA) on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
+- BaryBind on AudioCaps: its released code cannot evaluate this benchmark (its data loader stops at a debugger breakpoint on the AudioCaps branch), and it is not modified here.
 - Ablation arms without numbers: not trained and evaluated yet.
 - ActivityNet on the clips with audio, VAST (starting point): the reference evaluation (SCALAR on the clips with audio) has not run yet.
 - ActivityNet on the clips with audio, GRAM: the reference evaluation (SCALAR on the clips with audio) has not run yet.

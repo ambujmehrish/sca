@@ -15,8 +15,8 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 |  | Trained parameters | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
 |---|---|---|---|---|---|---|
 | VAST (starting point) | -- | 48.0 | 39.5 | 29.2 | 88.6 | -- |
-| GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 | -- |
-| PMRL | 1396.6 M (100%) | 54.3 | **52.4** | 54.1 | 89.6 | -- |
+| GRAM | 1396.6 M (100%) | 52.5 | **50.8** | **56.3** | 90.0 | -- |
+| PMRL | 1396.6 M (100%) | -- | -- | -- | -- | -- |
 | BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 | -- |
 | SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | **35.2** |
 
@@ -42,7 +42,7 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 |---|---|---|---|---|---|
 | VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 | -- |
 | GRAM | 38.7 | 28.2 | 31.0 | 75.6 | -- |
-| PMRL | 31.5 | 28.8 | 30.0 | 53.6 | -- |
+| PMRL | -- | -- | -- | -- | -- |
 | BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 | -- |
 | SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | 25.4 |
 
@@ -104,7 +104,7 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
 |---|---|---|---|---|---|
 | GRAM | 52.5 | 50.8 | 56.3 | 90.0 | -- |
-| PMRL | 54.3 | 52.4 | 54.1 | 89.6 | -- |
+| PMRL | -- | -- | -- | -- | -- |
 | BaryBind (T-VA) | 51.3 | 48.4 | -- | 89.1 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
 | VAST (starting point) | 48.0 | 39.5 | 29.2 | 88.6 | -- |
@@ -132,6 +132,10 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
+- PMRL on MSR-VTT: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
+- PMRL on DiDeMo: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
+- PMRL on ActivityNet: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
+- PMRL on VATEX: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
 - BaryBind on ActivityNet: its own evaluation code runs out of memory on a 64 GB A100; the chunked scorer is used only once its control (MSR-VTT, chunked) reproduces the unchunked MSR-VTT cell, and that has not happened yet.
 - Ablation arms without numbers: not trained and evaluated yet.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
@@ -182,6 +186,11 @@ Paths are under `workdir/` on the cluster (collected into `experiments/results/c
   runs, the final-checkpoint audit (`harvest/lora_weights_fixed_<arm>.txt`) shows every
   adapter of every encoder trained. Both seed runs logged 22 of 24 audio adapters on the
   first step and all 24 trained in the final checkpoint (accepted 23 Dec 2026).
+- Real data, all of it: a cell counts only if every one of its logs states that the last
+  evaluation scored the benchmark's full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet
+  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if
+  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),
+  and every launcher refuses a cell in which the loader replaced a test clip.
 - SCALAR is reported at its final checkpoint, one configuration; baselines keep their own
   recipe's checkpoint selection.
 - Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and

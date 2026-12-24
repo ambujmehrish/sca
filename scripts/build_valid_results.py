@@ -119,6 +119,21 @@ CONTROL_TOL = 0.3
 # ("DataLoader over <name>: N items").
 EXPECTED_ITEMS = {'msrvtt': 1000, 'didemo': 1003, 'activitynet': 4916, 'vatex': 431, 'audiocaps': 704}
 EXPECTED_ITEMS_32 = {'activitynet': 4843}
+# ActivityNet on the clips that have audio: PMRL's and BaryBind's own loaders keep a test clip
+# only if its audio file exists (their protocol), so their ActivityNet numbers are on 4,684 of the
+# 4,916 clips. This table scores every method on that one set: the baselines by their own code,
+# unchanged; SCALAR, GRAM and VAST by slurm_scripts/anet_audio_eval.sh on the annotation holding
+# exactly those clips. A cell counts only if its logs state the fingerprint of the clip ids it
+# scored ("ids sha256 ...") and that fingerprint is SCALAR's, i.e. the clips are identical.
+ANET_AUDIO = [
+    ('VAST (starting point)', 'anet_audio/vast_fs8_activitynet'),
+    ('GRAM', 'anet_audio/gram_fs8_activitynet'),
+    ('PMRL', 'pmrl_eval/activitynet'),
+    ('BaryBind (T-VA)', 'parity/barybind_fs8_activitynet_audio'),
+    ('SCALAR', 'anet_audio/sca_fs8_activitynet'),
+]
+ANET_AUDIO_REF = 'anet_audio/sca_fs8_activitynet'
+IDS_RE = re.compile(r'(\d+) (?:test items scored|items)[^\n]*?ids sha256 ([0-9a-f]{16})')
 SIZE_RE = re.compile(r'Create Dataset \S+ Success\. Len (\d+)|\[run_with_forkserver\] DataLoader over \S+: (\d+) items')
 # Seed runs: the reported configuration with only the training seed changed (the reported run used
 # 50), trained by retrain_fixed.sh and evaluated by ablation_eval.sh. Third field: the arm whose
@@ -206,6 +221,44 @@ def read_cell(root, rel, bench, method, reasons):
     if not size_ok(root, rel, bench, method, reasons):
         return {}
     return sp.cell(path)
+
+
+def scored_clips(path):
+    """(clips, fingerprint) of the last evaluation in each log of a cell that states one; None
+    when no log does or the logs disagree."""
+    found = set()
+    for t in cell_texts(path):
+        m = IDS_RE.findall(t)
+        if m:
+            found.add((int(m[-1][0]), m[-1][1]))
+    return found.pop() if len(found) == 1 else None
+
+
+def anet_audio(root, reasons):
+    """(rows, clips): [(method, first stage, final)] on the matched-audio ActivityNet subset, and
+    the number of clips in it; a cell without the reference fingerprint gives no numbers."""
+    ref = scored_clips(os.path.join(root, ANET_AUDIO_REF))
+    rows = []
+    for method, rel in ANET_AUDIO:
+        path = os.path.join(root, rel)
+        got = scored_clips(path) if os.path.isdir(path) else None
+        ok = ref is not None and got == ref
+        if method.startswith('BaryBind') and ok and not barybind_chunk_ok(root, path):
+            reasons.setdefault(BB_PENDING, None)
+            ok = False
+        if not ok:
+            if ref is None:
+                why = 'the reference evaluation (SCALAR on the clips with audio) has not run yet'
+            elif got is None:
+                why = 'its logs do not state which clips it scored'
+            else:
+                why = 'it scored %d clips with fingerprint %s, the reference %d with %s' % (got + ref)
+            reasons.setdefault('ActivityNet on the clips with audio, %s: %s.' % (method, why), None)
+            rows.append((method, None, None))
+            continue
+        c = sp.cell(path)
+        rows.append((method, c.get('stage1'), c.get('itm')))
+    return rows, (ref[0] if ref else None)
 
 
 def audiocaps_reencoded(path):
@@ -524,6 +577,19 @@ def main():
     if pending:
         reasons.setdefault('Missing-modality rows without numbers: the sweep has not finished for them '
                            '(the no-masked-views arm also has to be trained first).', None)
+    aa, aa_clips = anet_audio(root, reasons)
+    lines += ['## ActivityNet on the clips that have audio: all five methods on one set', '']
+    lines += md_table(['', 'First stage', 'Final'],
+                      [[m, '--' if a is None else '%.1f' % a, '--' if b is None else '%.1f' % b]
+                       for m, a, b in aa]) + ['']
+    lines += ["R@1, 8 test frames%s. PMRL's and BaryBind's own loaders keep a test clip only if its"
+              % ('' if aa_clips is None else ', %s clips' % format(aa_clips, ',')),
+              'audio file exists, so by their own code they score this set, not the 4,916 clips of',
+              'Table 1; SCALAR, GRAM and VAST are scored here on exactly the same clips (same',
+              'checkpoints and settings as their Table 1 cells). Every cell shown logged the same',
+              'fingerprint of the clip ids it scored.', '']
+    for m, rel in ANET_AUDIO:
+        sources.append(('ActivityNet, clips with audio', m, rel))
     for title, benches, rows in TABLES:
         lines += ['## ' + title, '']
         body = []

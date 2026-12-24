@@ -64,7 +64,8 @@ EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind
                 "build_audio_farms.sh", "diag_queue.sh", "diag_paths.sh", "audit_lora_weights.sh",
                 "eval_fixed.sh", "count_params.sh", "ablation_eval.sh", "analyze_dumps.sh",
                 # CPU-only: writes a re-encoded copy under $WORK_ROOT, reads the originals
-                "reencode_audiocaps.sh", "audit_real_data.sh"}
+                "reencode_audiocaps.sh", "audit_real_data.sh",
+                "anet_audio_eval.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600

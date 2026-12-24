@@ -217,3 +217,31 @@ def test_a_cell_counts_only_when_it_scored_the_full_test_set(tmp_path):
     assert bv.number(root, 'PMRL', 'activitynet', rel, {}) == 54.1
     assert bv.expected_items('fixed/sca_fsbb_activitynet', 'activitynet') == 4843
     assert bv.expected_items('fixed/sca_fs8_activitynet', 'activitynet') == 4916
+
+
+def test_matched_audio_table_shows_only_cells_that_scored_the_reference_clips(tmp_path):
+    root = str(tmp_path)
+    res = lambda s1, itm: ("==== evaluation--ret%tva--x_ret_ret_area_forward========\n{'volume_T2D_r1': " + str(s1) + "}\n"
+                           "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': " + str(itm) + "}\n")
+    ours = "[DATA] activitynet_ret: 4684 test items scored, exactly the annotation file's 4684 (4684 unique); ids sha256 %s\n"
+    theirs = "[run_with_forkserver] DataLoader over activitynet_ret: %d items, %d unique ids, ids sha256 %s\n"
+    def put(rel, text):
+        d = os.path.join(root, rel, 'log')
+        os.makedirs(d)
+        open(os.path.join(d, 'log.txt'), 'w').write(text)
+    put('anet_audio/gram_fs8_activitynet', ours % ('a' * 16) + res(31.0, 56.0))
+    reasons = {}
+    rows, clips = bv.anet_audio(root, reasons)                                   # no reference yet
+    assert clips is None and all(a is None and b is None for _, a, b in rows)
+    put('anet_audio/sca_fs8_activitynet', ours % ('a' * 16) + res(35.0, 56.5))
+    put('pmrl_eval/activitynet', theirs % (4684, 4684, 'a' * 16) + res(30.0, 54.1))
+    put('anet_audio/vast_fs8_activitynet', (ours % ('b' * 16)) + res(8.0, 29.0))  # other clips
+    put('parity/barybind_fs8_activitynet_audio', res(24.9, 55.6))                # no fingerprint
+    reasons = {}
+    rows, clips = bv.anet_audio(root, reasons)
+    got = {m: (a, b) for m, a, b in rows}
+    assert clips == 4684
+    assert got['SCALAR'] == (35.0, 56.5) and got['GRAM'] == (31.0, 56.0) and got['PMRL'] == (30.0, 54.1)
+    assert got['VAST (starting point)'] == (None, None) and got['BaryBind (T-VA)'] == (None, None)
+    assert any('VAST' in r and 'fingerprint' in r for r in reasons)
+    assert any('BaryBind' in r and 'do not state' in r for r in reasons)

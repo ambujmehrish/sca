@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-24-anet-audio-barybind",
+ "what": "BaryBind by its own code on ActivityNet 8 frames again (exact chunked scoring), now logging the fingerprint of the clips its loader keeps",
+ "script": "barybind_authors.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "BB_CKPT": "/leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt",
+  "BB_TASK": "ret%tva",
+  "VOLUME_CHUNK_ROWS": "512",
+  "BB_BENCHES": "activitynet",
+  "BB_OUT_SUFFIX": "_audio"
+ },
+ "sbatch": {
+  "time": "01:00:00",
+  "array": "0"
+ },
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

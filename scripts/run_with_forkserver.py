@@ -111,7 +111,12 @@ def log_dataset_sizes():
         if isinstance(annos, list) and annos and isinstance(annos[0], dict):
             keys = [next((k for k in ID_KEYS if k in a), None) for a in annos]
             if None not in keys:
-                uniq = ', %d unique ids' % len({str(a[k]) for a, k in zip(annos, keys)})
+                import hashlib
+                ids = sorted(str(a[k]) for a, k in zip(annos, keys))
+                # the same fingerprint our own evaluation logs ([DATA] ... ids sha256): two
+                # methods scored the same clips exactly when these agree
+                uniq = ', %d unique ids, ids sha256 %s' % (
+                    len(set(ids)), hashlib.sha256('\n'.join(ids).encode()).hexdigest()[:16])
         print('[run_with_forkserver] DataLoader over %s: %d items%s' % (name, n, uniq), flush=True)
 
     tud.DataLoader.__init__ = init

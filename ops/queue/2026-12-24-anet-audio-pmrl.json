@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-24-anet-audio-pmrl",
+ "what": "PMRL by its own code on ActivityNet 8 frames, logging the fingerprint of the clips its loader keeps (in case the earlier re-run started before the logging was pulled)",
+ "script": "pmrl_released.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:30:00",
+  "array": "2"
+ },
+ "after": [
+  "2026-12-23-pmrl-size"
+ ],
+ "after_mode": "afterany",
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

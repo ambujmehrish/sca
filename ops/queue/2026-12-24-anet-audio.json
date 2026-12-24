@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-24-anet-audio",
+ "what": "ActivityNet 8 frames on the test clips that have audio (the set PMRL's and BaryBind's own loaders keep): SCALAR, GRAM, VAST, same checkpoints as Table 1",
+ "script": "anet_audio_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "GRAM_RELEASED_CKPT": "${WORK}/HyperAlign/pretrained_weights/GRAM_pretrained_TVAS/ckpt/model_step_459.pt"
+ },
+ "sbatch": {
+  "time": "01:15:00",
+  "array": "0-2"
+ },
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

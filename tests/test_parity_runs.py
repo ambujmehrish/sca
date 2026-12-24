@@ -213,7 +213,10 @@ def test_activitynet_test_entries_use_the_subset_for_their_frame_count():
         for part in ('train', 'val'):
             for e in json.loads(txt)['data_cfg'].get(part, []):
                 if 'activitynet_test_fs' in e.get('txt', ''):
-                    assert e['txt'] == 'benchmark_eval/derived/activitynet_test_fs%d.json' % e['vision_sample_num'], f
+                    # configs_anet_audio: the 8-frame subset restricted to clips with audio
+                    suffix = '_audio' if os.sep + 'configs_anet_audio' + os.sep in f else ''
+                    assert e['txt'] == 'benchmark_eval/derived/activitynet_test_fs%d%s.json' % (
+                        e['vision_sample_num'], suffix), f
 
 
 def test_activitynet_exclusions_nest_and_have_the_audited_sizes():

@@ -530,8 +530,10 @@ def check_test_items(val_loader, ids):
                            'scored: %s. The loader replaced or dropped test clips.'
                            % (getattr(dataset, 'name', '?'), sum(got.values()), sum(want.values()),
                               extra, lost))
-    LOGGER.info('[DATA] %s: %d test items scored, exactly the annotation file\'s %d (%d unique)'
-                % (getattr(dataset, 'name', '?'), sum(got.values()), sum(want.values()), len(want)))
+    import hashlib
+    digest = hashlib.sha256('\n'.join(sorted(got.elements())).encode()).hexdigest()[:16]
+    LOGGER.info('[DATA] %s: %d test items scored, exactly the annotation file\'s %d (%d unique); ids sha256 %s'
+                % (getattr(dataset, 'name', '?'), sum(got.values()), sum(want.values()), len(want), digest))
 
 
 def _dump_rerank(task, area, itm_fwd, itm_bwd, ids, ids_txt, itm_rerank_num, global_step):

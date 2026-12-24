@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 13
+   "PENDING": 14
   },
   "ended_24h": [
    {
@@ -302,16 +302,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "274023_[4]",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "274090_[0]",
     "name": "bbauth",
     "nodes": "1",
@@ -319,6 +309,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274023_[4]",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -389,6 +389,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "317534",
+    "name": "preserve",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
    }
   ]
  },
@@ -593,7 +603,8 @@
   "2026-12-24-anet-audio-pmrl",
   "2026-12-24-audit-real-data-2",
   "2026-12-24-data-age",
-  "2026-12-24-pmrl-size-audiocaps"
+  "2026-12-24-pmrl-size-audiocaps",
+  "2026-12-24-preserve-data"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3257,7 +3268,21 @@
    "submit_error": null,
    "submitted": "2026-12-24T08:58:42",
    "waiting_for": null
+  },
+  "2026-12-24-preserve-data": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "317534",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T20:03:22",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-24T19:01:35"
+ "updated": "2026-12-24T20:03:22"
 }

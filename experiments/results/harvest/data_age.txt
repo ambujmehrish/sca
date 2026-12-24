@@ -10,3 +10,4 @@ data age audit 2026-12-24T09:09:36+01:00   (today minus 40 days: 2026-11-14)
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/audios    10000 files      6.1 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-24
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/MSRVTT_full/MSRVTT/videos/all    10004 files      6.3 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-24
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json        1 files      0.2 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-12-24 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav   137636 files     56.5 GiB  modified 2026-11-24 .. 2026-11-30  accessed 2026-11-24 .. 2026-12-24

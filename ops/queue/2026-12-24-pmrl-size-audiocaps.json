@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-24-pmrl-size-audiocaps",
+ "what": "PMRL released checkpoint by its own code on re-encoded AudioCaps again, now logging how many test clips it scores (last night's run used the checkout before the size logging)",
+ "script": "pmrl_released.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:30:00",
+  "array": "4"
+ },
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

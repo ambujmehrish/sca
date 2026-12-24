@@ -1,0 +1,52 @@
+BaryBind code : /leonardo_work/AIFAC_S07_041/barybind @ f2e0554
+BaryBind ckpt : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt   task override: ret%tva
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+== [barybind/fs8/audiocaps] START 23:19:51  cfg=/leonardo_work/AIFAC_S07_041/sca/workdir/barybind_cfg/fs8/audiocaps.json
+[exit_watch] fatal error logged: allowing 120s to exit
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/leonardo_work/AIFAC_S07_041/sca/scripts/run_with_forkserver.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-23_23:20:39
+  host      : lrdn1409-net4-3.leonardo.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 540758)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-23_23:20:39
+  host      : lrdn1409-net4-3.leonardo.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 540759)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-23_23:20:39
+  host      : lrdn1409.leonardo.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 540760)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-23_23:20:39
+  host      : lrdn1409.leonardo.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 540757)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+srun: error: lrdn1409: task 0: Exited with exit code 1
+== [barybind/fs8/audiocaps] missing keys: 0 []
+== [barybind/fs8/audiocaps] test clips replaced by the loader: 0
+== [barybind/fs8/audiocaps] FAILED rc=1 (no ret_itm_area block, or missing keys: 0 [])
+
+  python3 scripts/summarize_parity.py
+EXIT=1 DONE 23:20:51

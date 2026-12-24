@@ -135,7 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9
+   "CONFIGURING": 1,
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -257,6 +258,14 @@
     "jobid": "242762",
     "name": "count_params",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:02",
+    "end": "2026-12-24T08:52:32",
+    "exit": "0:0",
+    "jobid": "273809",
+    "name": "analyze_dumps",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -321,14 +330,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "273809",
-    "name": "analyze_dumps",
+    "elapsed": "0:22",
+    "jobid": "273810",
+    "name": "audit_real",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
+    "reason_or_nodelist": "login08",
+    "start": "2026-12-24T08:53:14",
+    "state": "CONFIGURING",
+    "time_limit": "45:00"
    },
    {
     "elapsed": "0:00",
@@ -339,16 +348,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "273810",
-    "name": "audit_real",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "45:00"
    }
   ]
  },
@@ -3002,14 +3001,14 @@
    "waiting_for": null
   },
   "2026-12-23-analysis-ties": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-24T08:53:34",
+   "finished": "2026-12-24T08:53:34",
    "invalid": null,
    "jobid": "273809",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
@@ -3023,7 +3022,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
@@ -3129,5 +3128,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T08:47:06"
+ "updated": "2026-12-24T08:53:34"
 }

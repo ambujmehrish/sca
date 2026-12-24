@@ -6357,3 +6357,5 @@ collector: nothing changed
 2026-12-24T08:25:13+01:00 git update failed
 collector: nothing changed
 2026-12-24T08:30:14+01:00 git update failed
+2026-12-24T08:47:06 submitted=4 finished=7 collected=7 invalid=0 | cluster: PENDING=9
+collector: committed locally (local results (runner))

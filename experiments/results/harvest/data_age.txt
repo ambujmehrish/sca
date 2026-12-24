@@ -13,3 +13,59 @@ data age audit 2026-12-24T09:09:36+01:00   (today minus 40 days: 2026-11-14)
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/audios_wav   137636 files     56.5 GiB  modified 2026-11-24 .. 2026-11-30  accessed 2026-11-24 .. 2026-12-24
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/clips   137656 files     98.9 GiB  modified 2026-11-24 .. 2026-11-30  accessed 2026-11-24 .. 2026-12-24
   /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/audios    32135 files     12.4 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-23
+  /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/VATEX/videos_raw    32141 files     33.3 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-11-24 .. 2026-12-17
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/audiocaps_tva_annotation.json        1 files      0.0 GiB  modified 2026-08-15 .. 2026-08-15  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json        1 files      0.0 GiB  modified 2026-12-23 .. 2026-12-23  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/vgg5k_annotation_5000.json        1 files      0.0 GiB  modified 2026-08-15 .. 2026-08-15  accessed 2026-11-15 .. 2026-11-15
+  /leonardo_work/AIFAC_S07_041/sca_data/AudioCaps_reenc/audios                704 files      0.6 GiB  modified 2026-11-24 .. 2026-11-24  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_work/AIFAC_S07_041/sca_data/AudioCaps_reenc/videos                704 files      0.7 GiB  modified 2026-12-23 .. 2026-12-23  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/didemo/descs_ret_test.json        1 files      0.0 GiB  modified 2026-08-16 .. 2026-08-16  accessed 2026-12-23 .. 2026-12-23
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/msrvtt/descs_ret_test.json        1 files      0.0 GiB  modified 2026-08-16 .. 2026-08-16  accessed 2026-12-24 .. 2026-12-24
+  /leonardo_work/AIFAC_S07_041/sca/datasets/annotations/vatex/descs_ret_test_431.json        1 files      0.0 GiB  modified 2026-08-16 .. 2026-08-16  accessed 2026-12-23 .. 2026-12-23
+
+== 2. our own files on scratch
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_g10_mask0/ckpt        3 files     10.5 GiB  modified 2026-12-09 .. 2026-12-09  accessed 2026-12-09 .. 2026-12-12
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_g11_train_nomask/ckpt        3 files     10.5 GiB  modified 2026-12-09 .. 2026-12-09  accessed 2026-12-09 .. 2026-12-12
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_g6_lambda0/ckpt        3 files     10.5 GiB  modified 2026-12-09 .. 2026-12-09  accessed 2026-12-09 .. 2026-12-12
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_g8_sem0/ckpt        3 files     10.5 GiB  modified 2026-12-11 .. 2026-12-11  accessed 2026-12-11 .. 2026-12-13
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_h1_no_qweight/ckpt        3 files     10.5 GiB  modified 2026-12-09 .. 2026-12-09  accessed 2026-12-09 .. 2026-12-12
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_h2_full_ft/ckpt        3 files     19.7 GiB  modified 2026-12-24 .. 2026-12-24  accessed 2026-12-24 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_p2_mined_rerank/ckpt        4 files      5.4 GiB  modified 2026-12-06 .. 2026-12-06  accessed 2026-12-06 .. 2026-12-06
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_p2_smoke/ckpt EMPTY
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_s1_t9_seed51/ckpt        3 files     10.5 GiB  modified 2026-12-17 .. 2026-12-17  accessed 2026-12-17 .. 2026-12-17
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_s2_t9_seed52/ckpt        3 files     10.5 GiB  modified 2026-12-17 .. 2026-12-17  accessed 2026-12-17 .. 2026-12-17
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_smoke_h2_full_ft/ckpt EMPTY
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_smoke_t9_qweight_only/ckpt EMPTY
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt        3 files     10.5 GiB  modified 2026-12-05 .. 2026-12-05  accessed 2026-12-05 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir/rerank_swap/dumps       15 files      0.9 GiB  modified 2026-11-30 .. 2026-12-23  accessed 2026-12-24 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir/fixed        472 files      2.4 GiB  modified 2026-12-05 .. 2026-12-23  accessed 2026-12-05 .. 2026-12-24
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt          2 files     10.4 GiB  modified 2026-11-15 .. 2026-11-15  accessed 2026-11-15 .. 2026-12-24
+  /leonardo_work/AIFAC_S07_041/sca_caches                                      13 files      5.8 GiB  modified 2026-08-16 .. 2026-08-20  accessed 2026-08-17 .. 2026-12-24
+  /leonardo_scratch/fast/AIFAC_S07_041/models/sca_models                      199 files     20.7 GiB  modified 2026-08-16 .. 2026-08-23  accessed 2026-08-16 .. 2026-12-24
+  /leonardo_scratch/fast/AIFAC_S07_041/conda_envs/sca                      113670 files     10.6 GiB  modified 2022-10-27 .. 2026-11-30  accessed 2026-06-09 .. 2026-12-24
+
+== 3. space on WORK (/leonardo_work/AIFAC_S07_041)
+Filesystem                                        Size  Used Avail Use% Mounted on
+10.128.82.1@o2ib:10.128.82.2@o2ib:/larchive/work  4.0T  3.8T  243G  95% /leonardo_work
+USER       AREADESCR                                     AREAID                                   FRESH     USED      QTA    USED%    aUSED     aQTA   aUSED%
+amehrish   /leonardo_scratch/fast/IscrC_HYMISS           leonardo_scratch_fast-22150961           21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_scratch/fast/IscrC_CASPER-A_0       leonardo_scratch_fast-22147825           21hou       --       --      --%     988G       1T    96.5%
+amehrish   /leonardo_work/IscrC_CASPER-A_1               leonardo_work-20147826                   21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_scratch/fast/IscrC_RHYME_1          leonardo_scratch_fast-22150838           21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_work/IscrC_CASPER-A_0               leonardo_work-20147825                   21hou       --       --      --%     1.0T       1T   103.3%
+amehrish   /leonardo_work/IscrC_GMEG                     leonardo_work-20147839                   21hou       --       --      --%     973G       1T    95.0%
+amehrish   /leonardo_work/IscrC_RHYME_1                  leonardo_work-20150838                   21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_work/IscrC_HYMISS                   leonardo_work-20150961                   21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_scratch/fast/IscrC_GMEG             leonardo_scratch_fast-22147839           21hou       --       --      --%      31G       1T     3.1%
+amehrish   /leonardo_work/AIFAC_S07_041                  leonardo_work-20149030                   21hou       --       --      --%     3.8T       4T    94.0%
+amehrish   /leonardo_scratch/fast/IscrC_RHYME_0          leonardo_scratch_fast-22150837           21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_scratch/fast/IscrC_CASPER-A_1       leonardo_scratch_fast-22147826           21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_work/IscrC_RHYME_0                  leonardo_work-20150837                   21hou       --       --      --%       4K       1T     0.0%
+amehrish   /leonardo_scratch/fast/AIFAC_S07_041          leonardo_scratch_fast-22149030           21hou       --       --      --%     535G       1T    52.3%
+amehrish   /leonardo/home/userexternal/amehrish          leonardo_home-10131765                   21hou      41G      50G    82.1%       --       --      --%
+amehrish   /leonardo_scratch/large/userexternal/amehrish leonardo_scratch-11131765                21hou     8.8T       --      --%       --       --      --%
+Disk quotas for prj 20149030 (pid 20149030):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/AIFAC_S07_041
+                 3.763T      4T      0k       - 2575813       0       0       -
+1.4G	/leonardo_work/AIFAC_S07_041/sca_data

@@ -135,7 +135,6 @@
  },
  "cluster": {
   "counts": {
-   "COMPLETING": 1,
    "PENDING": 13
   },
   "ended_24h": [
@@ -303,16 +302,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "274023_[4]",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "274090_[0]",
     "name": "bbauth",
     "nodes": "1",
@@ -320,6 +309,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274023_[4]",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -380,16 +379,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "35:50",
-    "jobid": "317534",
-    "name": "preserve",
-    "nodes": "1",
-    "reason_or_nodelist": "login13",
-    "start": "2026-12-24T20:13:30",
-    "state": "COMPLETING",
-    "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
@@ -3285,5 +3274,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T20:49:26"
+ "updated": "2026-12-24T21:05:01"
 }

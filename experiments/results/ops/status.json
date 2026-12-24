@@ -135,7 +135,9 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8
+   "COMPLETING": 1,
+   "PENDING": 11,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -273,6 +275,14 @@
     "jobid": "273810",
     "name": "audit_real",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:46",
+    "end": "2026-12-24T09:09:58",
+    "exit": "0:0",
+    "jobid": "274106",
+    "name": "audit_real",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -298,6 +308,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "274090_[0]",
+    "name": "bbauth",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "274023_[4]",
     "name": "pmrlrel",
     "nodes": "1",
@@ -308,11 +328,31 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "274102_[0-2]",
+    "name": "anetaudio",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "274094_[2]",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "229194",
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-24T09:10:08",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -347,6 +387,16 @@
     "time_limit": "1-00:00:00"
    },
    {
+    "elapsed": "0:46",
+    "jobid": "274106",
+    "name": "audit_real",
+    "nodes": "1",
+    "reason_or_nodelist": "login08",
+    "start": "2026-12-24T09:09:12",
+    "state": "COMPLETING",
+    "time_limit": "45:00"
+   },
+   {
     "elapsed": "0:00",
     "jobid": "273807",
     "name": "analyze_dumps",
@@ -355,6 +405,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:56",
+    "jobid": "274118",
+    "name": "data_age",
+    "nodes": "1",
+    "reason_or_nodelist": "login08",
+    "start": "2026-12-24T09:09:12",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
    }
   ]
  },
@@ -554,6 +614,11 @@
   "2026-12-23-fullft-smoke",
   "2026-12-23-fullft-train",
   "2026-12-23-pmrl-size",
+  "2026-12-24-anet-audio",
+  "2026-12-24-anet-audio-barybind",
+  "2026-12-24-anet-audio-pmrl",
+  "2026-12-24-audit-real-data-2",
+  "2026-12-24-data-age",
   "2026-12-24-pmrl-size-audiocaps"
  ],
  "requests": {
@@ -3135,6 +3200,76 @@
    "submitted": "2026-12-24T08:47:06",
    "waiting_for": null
   },
+  "2026-12-24-anet-audio": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "274102",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T09:04:02",
+   "waiting_for": null
+  },
+  "2026-12-24-anet-audio-barybind": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "274090",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T09:04:02",
+   "waiting_for": null
+  },
+  "2026-12-24-anet-audio-pmrl": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "274094",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T09:04:02",
+   "waiting_for": null
+  },
+  "2026-12-24-audit-real-data-2": {
+   "collected": "2026-12-24T09:10:02",
+   "finished": "2026-12-24T09:10:02",
+   "invalid": null,
+   "jobid": "274106",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T09:04:02",
+   "waiting_for": null
+  },
+  "2026-12-24-data-age": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "274118",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "RUNNING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-24T09:04:02",
+   "waiting_for": null
+  },
   "2026-12-24-pmrl-size-audiocaps": {
    "collected": null,
    "finished": null,
@@ -3150,5 +3285,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-24T08:58:42"
+ "updated": "2026-12-24T09:10:02"
 }

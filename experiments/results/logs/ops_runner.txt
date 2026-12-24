@@ -6364,3 +6364,6 @@ error: Please commit or stash them.
 
 2026-12-24T08:53:34 submitted=0 finished=1 collected=1 invalid=0 | cluster: CONFIGURING=1 PENDING=7
 collector: committed locally (local results (runner))
+2026-12-24T08:58:42 submitted=1 finished=1 collected=1 invalid=0 | cluster: PENDING=8
+2026-12-24T09:04:02 submitted=5 finished=0 collected=0 invalid=0 | cluster: PENDING=13
+collector: committed locally (local results (runner))

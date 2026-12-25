@@ -140,30 +140,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:04:02",
-    "end": "2026-12-24T08:52:32",
-    "exit": "0:0",
-    "jobid": "273809",
-    "name": "analyze_dumps",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:48",
-    "end": "2026-12-24T08:54:02",
-    "exit": "0:0",
-    "jobid": "273810",
-    "name": "audit_real",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:46",
-    "end": "2026-12-24T09:09:58",
-    "exit": "0:0",
-    "jobid": "274106",
-    "name": "audit_real",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:31:17",
     "end": "2026-12-24T09:40:29",
     "exit": "0:0",
@@ -298,7 +274,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "55:25",
+    "elapsed": "1:56:51",
     "jobid": "340490",
     "name": "q_2026-12-25a-cone-lorentz-train",
     "nodes": "1",
@@ -308,7 +284,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "55:25",
+    "elapsed": "1:56:51",
     "jobid": "340487",
     "name": "q_2026-12-25a-cone-euclid-train",
     "nodes": "1",
@@ -3211,5 +3187,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-25T08:18:14"
+ "updated": "2026-12-25T09:19:35"
 }

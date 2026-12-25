@@ -167,23 +167,23 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "242760",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "229194",
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "242760",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
    },
    {
     "elapsed": "0:00",
@@ -191,7 +191,7 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -201,7 +201,7 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -211,7 +211,7 @@
     "name": "bbauth",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -221,7 +221,7 @@
     "name": "anetaudio",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:21:05",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
    },
@@ -266,7 +266,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:58:13",
+    "elapsed": "3:59:34",
     "jobid": "340490",
     "name": "q_2026-12-25a-cone-lorentz-train",
     "nodes": "1",
@@ -276,7 +276,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:58:13",
+    "elapsed": "3:59:34",
     "jobid": "340487",
     "name": "q_2026-12-25a-cone-euclid-train",
     "nodes": "1",
@@ -3179,5 +3179,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-25T10:20:57"
+ "updated": "2026-12-25T11:22:13"
 }

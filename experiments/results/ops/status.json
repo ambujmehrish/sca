@@ -154,14 +154,6 @@
     "jobid": "275525",
     "name": "q_2026-12-24a-cone-lorentz-check",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:35:50",
-    "end": "2026-12-24T20:49:20",
-    "exit": "0:0",
-    "jobid": "317534",
-    "name": "preserve",
-    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -266,7 +258,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "13:08:23",
+    "elapsed": "14:09:15",
     "jobid": "340490",
     "name": "q_2026-12-25a-cone-lorentz-train",
     "nodes": "1",
@@ -276,7 +268,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "13:08:23",
+    "elapsed": "14:09:15",
     "jobid": "340487",
     "name": "q_2026-12-25a-cone-euclid-train",
     "nodes": "1",
@@ -3179,5 +3171,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-25T20:31:14"
+ "updated": "2026-12-25T21:32:04"
 }

@@ -258,7 +258,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "14:09:15",
+    "elapsed": "15:09:57",
     "jobid": "340490",
     "name": "q_2026-12-25a-cone-lorentz-train",
     "nodes": "1",
@@ -268,7 +268,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:09:15",
+    "elapsed": "15:09:57",
     "jobid": "340487",
     "name": "q_2026-12-25a-cone-euclid-train",
     "nodes": "1",
@@ -3171,5 +3171,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-25T21:32:04"
+ "updated": "2026-12-25T22:32:46"
 }

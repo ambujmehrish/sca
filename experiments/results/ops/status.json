@@ -135,9 +135,25 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 11
+   "PENDING": 9
   },
   "ended_24h": [
+   {
+    "elapsed": "00:00:45",
+    "end": "2026-12-26T04:29:17",
+    "exit": "3:0",
+    "jobid": "242760",
+    "name": "ablev",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:03:14",
+    "end": "2026-12-26T04:33:23",
+    "exit": "0:0",
+    "jobid": "273807",
+    "name": "analyze_dumps",
+    "state": "COMPLETED"
+   },
    {
     "elapsed": "00:08:48",
     "end": "2026-12-25T05:46:46",
@@ -181,16 +197,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "242760",
-    "name": "ablev",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
    },
    {
     "elapsed": "0:00",
@@ -271,16 +277,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "273807",
-    "name": "analyze_dumps",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
    }
   ]
  },
@@ -2927,14 +2923,14 @@
    "waiting_for": null
   },
   "2026-12-23-analysis-fullft": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-26T04:33:58",
+   "finished": "2026-12-26T04:33:58",
    "invalid": null,
    "jobid": "273807",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
@@ -2998,14 +2994,14 @@
    "waiting_for": null
   },
   "2026-12-23-fullft-eval": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-26T04:33:58",
+   "finished": "2026-12-26T04:33:58",
    "invalid": null,
    "jobid": "242760",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "n the final checkpoint (accepted 23 Dec 2026).\n- Real data, all of it: a cell counts only if every one of its logs states that the last\n  evaluation scored the benchmark's full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet\n  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if\n  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),\n  and every launcher refuses a cell in which the loader replaced a test clip.\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T19:19:48",
@@ -3166,5 +3162,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-26T03:38:15"
+ "updated": "2026-12-26T04:33:58"
 }

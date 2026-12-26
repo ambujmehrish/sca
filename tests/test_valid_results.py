@@ -245,3 +245,16 @@ def test_matched_audio_table_shows_only_cells_that_scored_the_reference_clips(tm
     assert got['VAST (starting point)'] == (None, None) and got['BaryBind (T-VA)'] == (None, None)
     assert any('VAST' in r and 'fingerprint' in r for r in reasons)
     assert any('BaryBind' in r and 'do not state' in r for r in reasons)
+
+
+def test_audiocaps_check_ignores_a_log_that_never_carries_results(tmp_path):
+    root, rel = str(tmp_path), 'pmrl_eval/audiocaps'
+    _log(root, rel, "val_vision : /work/sca_data/AudioCaps_reenc/videos\n"
+                    "==== evaluation--ret%tva--x_ret_ret_itm_area========\n{'volume_ITM_T2D_r1': 34.4}\n")
+    # the launcher's own output names the videos and the test-set size, never the results
+    open(os.path.join(root, rel, 'run.txt'), 'w').write(
+        "val_vision : /work/sca_data/AudioCaps_reenc/videos\n"
+        "[run_with_forkserver] DataLoader over audiocaps_ret: 704 items, 704 unique ids, ids sha256 0123456789abcdef\n")
+    assert bv.number(root, 'PMRL', 'audiocaps', rel, {}) == 34.4
+    open(os.path.join(root, rel, 'run.txt'), 'a').write("val_vision : /data/AudioCaps/videos\n")   # old videos last
+    assert bv.number(root, 'PMRL', 'audiocaps', rel, {}) is None

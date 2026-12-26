@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-26-preserve-data",
+ "what": "copy job again (resumes; skips what is already on WORK): picks up the new evaluation outputs (ActivityNet audio subset, PMRL re-runs, full fine-tune evaluation)",
+ "script": "preserve_data.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "after": [
+  "2026-12-26-fullft-eval",
+  "2026-12-23-pmrl-size",
+  "2026-12-24-anet-audio-pmrl",
+  "2026-12-24-pmrl-size-audiocaps"
+ ],
+ "after_mode": "afterany",
+ "collect": true
+}

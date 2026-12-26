@@ -272,15 +272,17 @@ def audiocaps_reencoded(path):
     """True when the cell's last evaluation ran on the re-encoded AudioCaps videos: in every log the
     re-encoded path appears after any mention of the original one, and a result follows it."""
     texts = cell_texts(path)
-    if not any(AC_NEW in t for t in texts):
-        return False
+    confirmed = False
     for t in texts:
-        new, old = t.rfind(AC_NEW), t.rfind(AC_OLD)
+        new, old, res = t.rfind(AC_NEW), t.rfind(AC_OLD), t.rfind('ret_itm')
         if old > new:
             return False
-        if new >= 0 and t.rfind('ret_itm') < new:
-            return False
-    return True
+        if new >= 0 and res >= 0:
+            if res < new:
+                return False            # results, then a run on the new videos that gave none
+            confirmed = True
+        # a log that never carries results (another project's launcher output) decides nothing
+    return confirmed
 
 
 def barybind_chunk_ok(root, path):

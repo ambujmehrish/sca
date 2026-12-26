@@ -89,7 +89,14 @@ print(('yes' if m.get('sca_query_weighting') else 'no') + (' adapters' if m.get(
   grep -h '\[LoRA\] .* adapter B tensors received gradient\|\[GRAD\]' "$T9_ARM"/train_run.*.log 2>/dev/null \
     | sed 's/^.*INFO - [^ ]* -  *//' | sort -u
   INIT="$WORK_ROOT/GRAM/code/pretrained_models/VAST_foundation/pretrain_vast/ckpt/model_step_204994.pt"
-  python3 scripts/audit_lora_weights.py --require-trained --init "$INIT" \
+  # full fine-tune: the init file holds no vision-encoder weights, so that encoder is compared
+  # with the frozen backbone of the reported adapter run (the same initial values)
+  REF=""
+  if [ "$FT" = full ]; then
+    REF=$(ls workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_*.pt 2>/dev/null | sort -V | tail -1)
+    [ -n "$REF" ] || { echo "FATAL: no reference checkpoint (fixed_t9_qweight_only) for the full fine-tune audit" >&2; exit 2; }
+  fi
+  python3 scripts/audit_lora_weights.py --require-trained --init "$INIT" ${REF:+--reference "$REF"} \
     --out "experiments/results/harvest/lora_weights_fixed_${NAME}.txt" "$CKPT" \
     || { echo "FATAL: $CKPT has an encoder that did not train (adapters all zero, or no adapters and no weight changed)" >&2; exit 3; }
 fi

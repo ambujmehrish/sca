@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-26-analysis-fullft",
+ "what": "read-only: rerank depth, paired tests and tie check including the full fine-tune arm",
+ "script": "analyze_dumps.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "after": [
+  "2026-12-26-fullft-eval"
+ ],
+ "after_mode": "afterany",
+ "collect": true
+}

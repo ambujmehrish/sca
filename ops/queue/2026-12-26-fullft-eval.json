@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-26-fullft-eval",
+ "what": "Full fine-tune ablation evaluation again (8 frames, 4 benchmarks); the weight audit now has a reference for the vision encoder, which the first attempt lacked",
+ "script": "ablation_eval.sh",
+ "account": "IscrC_HYMISS",
+ "env": {
+  "ABL_MODEL": "H2_full_ft",
+  "ABL_PART": "std"
+ },
+ "sbatch": {
+  "time": "01:15:00"
+ },
+ "post": {
+  "script": "build_valid_results.py",
+  "args": []
+ },
+ "collect": true
+}

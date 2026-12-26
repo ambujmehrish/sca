@@ -135,7 +135,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9
+   "PENDING": 9,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -200,7 +201,7 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "273811_[0-3]",
+    "jobid": "273811_[2-3]",
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -276,6 +277,26 @@
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "1:24",
+    "jobid": "273811_1",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3415",
+    "start": "2026-12-26T04:37:53",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "4:29",
+    "jobid": "273811_0",
+    "name": "pmrlrel",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn3207",
+    "start": "2026-12-26T04:34:48",
+    "state": "RUNNING",
     "time_limit": "1:30:00"
    }
   ]
@@ -3057,7 +3078,8 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "PENDING",
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
@@ -3162,5 +3184,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-26T04:33:58"
+ "updated": "2026-12-26T04:39:16"
 }

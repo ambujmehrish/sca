@@ -142,7 +142,7 @@ G11_train_nomask
 G10_mask0
   msrvtt       final [ 54.9,  54.9] recomputed  54.9 logged 54.9   first_stage [ 45.0,  45.0] recomputed  45.0 logged 45.0
   didemo       final [ 49.9,  50.2] recomputed  50.0 logged 50.0   first_stage [ 33.6,  33.8] recomputed  33.7 logged 33.6
-  activitynet  final [ 55.7,  55.7] recomputed  55.7 logged 55.7   first_stage [ 32.5,  32.5] recomputed  32.5 logged 32.4  OUTSIDE
+  activitynet  final [ 55.7,  55.7] recomputed  55.7 logged 55.7   first_stage [ 32.5,  32.5] recomputed  32.5 logged 32.4
   vatex        final [ 90.3,  90.3] recomputed  90.3 logged 90.3   first_stage [ 80.3,  80.3] recomputed  80.3 logged 80.3
 G8_sem0
   msrvtt       final [ 54.5,  54.5] recomputed  54.5 logged 54.5   first_stage [ 44.7,  44.7] recomputed  44.7 logged 44.7

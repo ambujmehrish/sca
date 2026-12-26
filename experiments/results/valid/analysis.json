@@ -1419,7 +1419,7 @@
     },
     "first_stage": {
      "logged": 32.4,
-     "logged_in_range": false,
+     "logged_in_range": true,
      "range": [
       32.45,
       32.45

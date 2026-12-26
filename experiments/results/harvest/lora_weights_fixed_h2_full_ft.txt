@@ -1,0 +1,46 @@
+LoRA adapters and encoder weights of trained checkpoints, against the initialisation
+init: /leonardo_work/AIFAC_S07_041/GRAM/code/pretrained_models/VAST_foundation/pretrain_vast/ckpt/model_step_204994.pt
+
+== workdir_pretrain/fixed_h2_full_ft/ckpt/model_step_5369.pt  (1291 tensors)
+encoder                lora_B all-zero      max |B| |       base  identical    changed
+vision_encoder              0        0          nan |          0          0          0
+audio_encoder               0        0          nan |        250          0        250
+multimodal_encoder          0        0          nan |        324          6        318
+trainable heads (positive control: these should have changed):
+  contra_temp                                          max |change| 0.000e+00
+  vision_frame_embedding                               (not comparable: absent in init)
+  audio_frame_embedding                                (not comparable: shape differs)
+  vision_type_embeddings                               (not comparable: absent in init)
+  audio_type_embeddings                                max |change| 2.075e-03
+  subtitle_type_embeddings                             max |change| 0.000e+00
+  sca_tau                                              (not comparable: absent in init)
+  contra_head_t.linear.weight                          max |change| 1.099e-02
+  contra_head_s.linear.weight                          max |change| 1.717e-02
+  contra_head_v.linear.weight                          max |change| 9.822e-03
+  contra_head_a.linear.weight                          max |change| 7.848e-03
+  contra_head_d.linear.weight                          (not comparable: absent in init)
+  contra_head_va.weight                                max |change| 0.000e+00
+  contra_head_va.bias                                  max |change| 0.000e+00
+  contra_head_vs.weight                                max |change| 0.000e+00
+  contra_head_vs.bias                                  max |change| 0.000e+00
+  contra_head_vas.weight                               max |change| 0.000e+00
+  contra_head_vas.bias                                 max |change| 0.000e+00
+  itm_head.linear1.weight                              max |change| 3.614e-03
+  itm_head.linear1.bias                                max |change| 2.612e-03
+  itm_head.layernorm.weight                            max |change| 2.059e-03
+  itm_head.layernorm.bias                              max |change| 1.854e-03
+  itm_head.linear2.weight                              max |change| 2.109e-03
+  itm_head.linear2.bias                                max |change| 7.567e-04
+  hidden_trans_vision_multimodal.0.weight              (not comparable: absent in init)
+  hidden_trans_vision_multimodal.0.bias                (not comparable: absent in init)
+  hidden_trans_vision_multimodal.1.weight              (not comparable: absent in init)
+  hidden_trans_vision_multimodal.1.bias                (not comparable: absent in init)
+  hidden_trans_audio_multimodal.0.weight               max |change| 4.327e-03
+  hidden_trans_audio_multimodal.0.bias                 max |change| 1.967e-03
+  hidden_trans_audio_multimodal.1.weight               max |change| 3.419e-03
+  hidden_trans_audio_multimodal.1.bias                 max |change| 2.066e-03
+  hidden_trans_subtitle_multimodal.0.weight            max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.0.bias              max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.1.weight            max |change| 0.000e+00
+  hidden_trans_subtitle_multimodal.1.bias              max |change| 0.000e+00
+

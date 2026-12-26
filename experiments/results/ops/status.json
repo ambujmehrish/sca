@@ -135,8 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
-   "RUNNING": 2
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -153,6 +152,54 @@
     "exit": "0:0",
     "jobid": "273807",
     "name": "analyze_dumps",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:33",
+    "end": "2026-12-26T04:44:21",
+    "exit": "0:0",
+    "jobid": "273811_0",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:44",
+    "end": "2026-12-26T04:47:37",
+    "exit": "0:0",
+    "jobid": "273811_1",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:26:48",
+    "end": "2026-12-26T05:07:44",
+    "exit": "0:0",
+    "jobid": "274090_0",
+    "name": "bbauth",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:24:51",
+    "end": "2026-12-26T05:05:47",
+    "exit": "0:0",
+    "jobid": "274102_0",
+    "name": "anetaudio",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:36",
+    "end": "2026-12-26T05:04:32",
+    "exit": "0:0",
+    "jobid": "274102_1",
+    "name": "anetaudio",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:53",
+    "end": "2026-12-26T05:08:46",
+    "exit": "0:0",
+    "jobid": "274102_2",
+    "name": "anetaudio",
     "state": "COMPLETED"
    },
    {
@@ -221,26 +268,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "274090_[0]",
-    "name": "bbauth",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "274102_[0-2]",
-    "name": "anetaudio",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:15:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "229199",
     "name": "fact-eval-base",
     "nodes": "1",
@@ -277,26 +304,6 @@
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "1:24",
-    "jobid": "273811_1",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3415",
-    "start": "2026-12-26T04:37:53",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "4:29",
-    "jobid": "273811_0",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3207",
-    "start": "2026-12-26T04:34:48",
-    "state": "RUNNING",
     "time_limit": "1:30:00"
    }
   ]
@@ -3078,36 +3085,36 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING",
-    "RUNNING"
+    "COMPLETED",
+    "PENDING"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:47:06",
    "waiting_for": null
   },
   "2026-12-24-anet-audio": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-26T05:09:38",
+   "finished": "2026-12-26T05:09:38",
    "invalid": null,
    "jobid": "274102",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "n the final checkpoint (accepted 23 Dec 2026).\n- Real data, all of it: a cell counts only if every one of its logs states that the last\n  evaluation scored the benchmark's full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet\n  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if\n  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),\n  and every launcher refuses a cell in which the loader replaced a test clip.\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T09:04:02",
    "waiting_for": null
   },
   "2026-12-24-anet-audio-barybind": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-26T05:09:38",
+   "finished": "2026-12-26T05:09:38",
    "invalid": null,
    "jobid": "274090",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "n the final checkpoint (accepted 23 Dec 2026).\n- Real data, all of it: a cell counts only if every one of its logs states that the last\n  evaluation scored the benchmark's full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet\n  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if\n  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),\n  and every launcher refuses a cell in which the loader replaced a test clip.\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T09:04:02",
@@ -3184,5 +3191,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-26T04:39:16"
+ "updated": "2026-12-26T05:09:38"
 }

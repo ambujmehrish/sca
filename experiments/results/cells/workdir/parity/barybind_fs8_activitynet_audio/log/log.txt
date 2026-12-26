@@ -1,0 +1,119 @@
+12/26/2026 04:41:21 - INFO - __main__ -   ==================model_configs==================
+
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_model_type : barybind
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_itm_ratio : 0.1
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_frozen_vision : False
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_frozen_audio : False
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_checkpointing : False
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_max_caption_len : 70
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_max_omni_caption_len : 70
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_max_subtitle_len : 70
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_contra_dim : 512
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_modality_num : 4
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_inherit_keys : ['vision_encoder_type', 'audio_encoder_type', 'audio_melbins', 'audio_target_length']
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_frame_embedding_type : adaptive
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_vision_resolution : 224
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_vision_encoder_type : evaclip01_giant
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_audio_encoder_type : beats
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_audio_melbins : 64
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_audio_target_length : 1024
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_beam_size : 3
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_captioner_mode : False
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_generate_nums : 1
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_ret_bidirection_evaluation : True
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_itm_rerank_num : 50
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_evaluation_type : evaluation_mm
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_default : ./config/barybind/default_model_cfg.json
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_max_vision_sample_num : 8
+12/26/2026 04:41:21 - INFO - __main__ -   model_cfg_max_audio_sample_num : 2
+12/26/2026 04:41:21 - INFO - __main__ -   ==================run_configs==================
+
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_checkpoint : /leonardo_scratch/large/userexternal/amehrish/sca_runs/barybind_ckpt/barybindTVA.pt
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_output_dir : /leonardo_work/AIFAC_S07_041/sca/workdir/parity/barybind_fs8_activitynet_audio
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_gradient_accumulation_steps : 1
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_clip_lr : 5e-07
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_optim : adamw
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_learning_rate : 2e-05
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_betas : [0.9, 0.98]
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_weight_decay : 0.01
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_grad_norm : 2.0
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_warmup_ratio : 0.1
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_resume : False
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_seed : 50
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_fp16 : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_bf16 : False
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_zero_shot : False
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_scheduler : warmup_linear
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_new_lr : 0
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_new_params_name : []
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_valid_freq : 10
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_dataset_mix_type : random
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_remove_before_ckpt : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_first_eval : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_pretrain_dir : False
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_num_train_steps : 0
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_save_best : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_pin_mem : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_vision_resolution : 224
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_use_ddp : True
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_mode : testing
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_log_steps : 100
+12/26/2026 04:41:21 - INFO - __main__ -   run_cfg_default : ./config/barybind/default_run_cfg.json
+12/26/2026 04:41:21 - INFO - __main__ -   ==================data_configs==================
+
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_type : annoindexed
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_training : False
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_name : activitynet_ret
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_txt : /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_vision : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/videos/Activity_Videos
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_audio : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_vision_format : video_rawvideo
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_vision_sample_num : 8
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_audio_sample_num : 2
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_task : ret%tva
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_n_workers : 8
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_batch_size : 64
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_train_epoch : 1
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_type : annoindexed
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_training : False
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_name : activitynet_ret
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_txt : /leonardo_work/AIFAC_S07_041/sca/benchmark_eval/derived/activitynet_test_fs8.json
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_vision : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/videos/Activity_Videos
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_audio : /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/ActivityNet/audios
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_vision_format : video_rawvideo
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_vision_sample_num : 8
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_audio_sample_num : 2
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_task : ret%tva
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_n_workers : 8
+12/26/2026 04:41:21 - INFO - __main__ -   data_cfg_activitynet_ret_val_batch_size : 64
+12/26/2026 04:41:56 - INFO - __main__ -   Unexpected keys []
+12/26/2026 04:41:56 - INFO - __main__ -   missing_keys  []
+12/26/2026 04:41:58 - INFO - __main__ -   activitynet_ret Using clip mean and std.
+12/26/2026 04:41:58 - INFO - __main__ -   activitynet_ret transforms none
+12/26/2026 04:42:16 - INFO - __main__ -   Create Dataset activitynet_ret Success. Len 4684
+12/26/2026 04:42:16 - INFO - __main__ -   evaluate on ret%tva--activitynet_ret task
+12/26/2026 04:42:16 - INFO - __main__ -   start running ret%tva validation...
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_volume_value========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'value': 0.8564853072166443}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_forward========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'volume_T2D_r1': 24.9, 'volume_T2D_recall': '24.9/51.5/64.4', 'volume_T2D_ravg': 46.9}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_area_backard========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'forward_r1': 23.0, 'forward_recall': '23.0/47.3/60.8', 'forward_ravg': 43.7}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_ret_itm_area========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'volume_ITM_T2D_r1': 55.6, 'volume_ITM_T2D_recall': '55.6/78.1/83.9', 'volume_ITM_T2D_ravg': 72.5, 'volume_ITM_D2T_r1': 49.7, 'volume_ITM_D2T_recall': '49.7/73.5/80.6', 'volume_ITM_D2T_ravg': 67.9}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TV========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'forward_r1': 35.8, 'forward_recall': '35.8/64.3/76.8', 'forward_ravg': 59.0}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_VT========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'forward_r1': 23.6, 'forward_recall': '23.6/48.6/62.0', 'forward_ravg': 44.7}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_TA========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'forward_r1': 3.2, 'forward_recall': '3.2/9.0/13.9', 'forward_ravg': 8.7}
+12/26/2026 05:04:03 - INFO - __main__ -   ==== evaluation--ret%tva--activitynet_ret_cosine_AT========
+
+12/26/2026 05:04:03 - INFO - __main__ -   {'forward_r1': 2.5, 'forward_recall': '2.5/8.1/12.0', 'forward_ravg': 7.5}

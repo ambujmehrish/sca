@@ -220,3 +220,27 @@
 12/26/2026 04:35:52 - INFO - __main__ -   Create Dataset msrvtt_ret Success
 12/26/2026 04:35:52 - INFO - __main__ -   evaluate on ret%tvas--msrvtt_ret task
 12/26/2026 04:35:52 - INFO - __main__ -   start running ret%tvas validation...
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_eigenvalue_max========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'value': 1.266142725944519}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_eigenvector_uniformity========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'value': 0.07375001907348633}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_cosine_TV========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'forward_r1': 43.7, 'forward_recall': '43.7/71.6/81.2', 'forward_ravg': 65.5}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_cosine_VT========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'forward_r1': 38.5, 'forward_recall': '38.5/66.6/78.3', 'forward_ravg': 61.1}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_cosine_TA========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'forward_r1': 6.4, 'forward_recall': '6.4/19.0/27.6', 'forward_ravg': 17.7}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_cosine_AT========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'forward_r1': 6.4, 'forward_recall': '6.4/16.7/23.1', 'forward_ravg': 15.4}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_ret_itc_tvas========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'video_r1': 31.5, 'video_recall': '31.5/56.6/66.5', 'video_ravg': 51.5}
+12/26/2026 04:40:47 - INFO - __main__ -   ==== evaluation--ret%tvas--msrvtt_ret_msrvtt_ret_ret_itm_tvas========
+
+12/26/2026 04:40:47 - INFO - __main__ -   {'video_r1': 54.3, 'video_recall': '54.3/73.0/79.5', 'video_ravg': 68.9, 'txt_r1': 52.9, 'txt_recall': '52.9/73.2/79.4', 'txt_ravg': 68.5}

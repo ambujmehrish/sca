@@ -15,8 +15,8 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 |  | Trained parameters | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
 |---|---|---|---|---|---|---|
 | VAST (starting point) | -- | 48.0 | 39.5 | 29.2 | 88.6 | 32.7 |
-| GRAM | 1396.6 M (100%) | 52.5 | **50.8** | **56.3** | 90.0 | 33.0 |
-| PMRL | 1396.6 M (100%) | -- | -- | -- | -- | -- |
+| GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 | 33.0 |
+| PMRL | 1396.6 M (100%) | 54.3 | **52.6** | -- | -- | -- |
 | BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 | -- |
 | SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | **35.2** |
 
@@ -42,7 +42,7 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 |---|---|---|---|---|---|
 | VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 | 3.4 |
 | GRAM | 38.7 | 28.2 | 31.0 | 75.6 | 23.6 |
-| PMRL | -- | -- | -- | -- | -- |
+| PMRL | 31.5 | 28.7 | -- | -- | -- |
 | BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 | -- |
 | SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | 25.4 |
 
@@ -103,13 +103,13 @@ higher rate masks a superset of a lower one. The 0% column must reproduce Table 
 
 |  | First stage | Final |
 |---|---|---|
-| VAST (starting point) | -- | -- |
-| GRAM | -- | -- |
+| VAST (starting point) | 8.5 | 30.1 |
+| GRAM | 31.8 | 56.7 |
 | PMRL | -- | -- |
-| BaryBind (T-VA) | -- | -- |
-| SCALAR | -- | -- |
+| BaryBind (T-VA) | 24.9 | 55.6 |
+| SCALAR | 35.2 | 56.6 |
 
-R@1, 8 test frames. PMRL's and BaryBind's own loaders keep a test clip only if its
+R@1, 8 test frames, 4,684 clips. PMRL's and BaryBind's own loaders keep a test clip only if its
 audio file exists, so by their own code they score this set, not the 4,916 clips of
 Table 1; SCALAR, GRAM and VAST are scored here on exactly the same clips (same
 checkpoints and settings as their Table 1 cells). Every cell shown logged the same
@@ -120,7 +120,7 @@ fingerprint of the clip ids it scored.
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
 |---|---|---|---|---|---|
 | GRAM | 52.5 | 50.8 | 56.3 | 90.0 | 33.0 |
-| PMRL | -- | -- | -- | -- | -- |
+| PMRL | 54.3 | 52.6 | -- | -- | -- |
 | BaryBind (T-VA) | 51.3 | 48.4 | -- | 89.1 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
 | VAST (starting point) | 48.0 | 39.5 | 29.2 | 88.6 | 32.7 |
@@ -147,19 +147,13 @@ fingerprint of the clip ids it scored.
 ## Why a cell is `--`
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
-- PMRL on MSR-VTT: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
-- PMRL on DiDeMo: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
 - PMRL on ActivityNet: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
 - PMRL on VATEX: its logs do not state how many test clips were scored, so the cell is not used (re-run with the size-logging launcher).
 - AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind (T-VA) on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 - BaryBind on AudioCaps: its released code cannot evaluate this benchmark (its data loader stops at a debugger breakpoint on the AudioCaps branch), and it is not modified here.
 - Ablation arms without numbers: not trained and evaluated yet.
-- ActivityNet on the clips with audio, VAST (starting point): the reference evaluation (SCALAR on the clips with audio) has not run yet.
-- ActivityNet on the clips with audio, GRAM: the reference evaluation (SCALAR on the clips with audio) has not run yet.
-- ActivityNet on the clips with audio, PMRL: the reference evaluation (SCALAR on the clips with audio) has not run yet.
-- ActivityNet on the clips with audio, BaryBind (T-VA): the reference evaluation (SCALAR on the clips with audio) has not run yet.
-- ActivityNet on the clips with audio, SCALAR: the reference evaluation (SCALAR on the clips with audio) has not run yet.
+- ActivityNet on the clips with audio, PMRL: its logs do not state which clips it scored.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 - BaryBind (T-VA) on ActivityNet: scored 4612 test clips, not the benchmark's 4843 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 

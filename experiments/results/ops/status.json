@@ -237,7 +237,7 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T21:04:23",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -247,7 +247,7 @@
     "name": "pmrlrel",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T21:04:23",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -257,7 +257,7 @@
     "name": "ablev",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T21:04:23",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:15:00"
    },
@@ -302,7 +302,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "5:39:25",
+    "elapsed": "6:40:59",
     "jobid": "229194",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -3261,5 +3261,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-26T21:04:15"
+ "updated": "2026-12-26T22:05:45"
 }

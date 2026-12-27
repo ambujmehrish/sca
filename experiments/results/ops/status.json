@@ -135,21 +135,20 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 10,
+   "PENDING": 9,
    "RUNNING": 1
   },
-  "ended_24h": [],
-  "squeue": [
+  "ended_24h": [
    {
-    "elapsed": "0:00",
+    "elapsed": "00:09:49",
+    "end": "2026-12-27T06:35:33",
+    "exit": "0:0",
     "jobid": "397836",
     "name": "q_2026-12-26a-val-errors-softfam",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
+    "state": "COMPLETED"
+   }
+  ],
+  "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "273811_[2-3]",
@@ -221,7 +220,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "14:51:30",
+    "elapsed": "15:53:04",
     "jobid": "229194",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -3180,5 +3179,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-27T06:16:20"
+ "updated": "2026-12-27T07:17:51"
 }

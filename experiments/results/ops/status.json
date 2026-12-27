@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9
+   "PENDING": 10
   },
   "ended_24h": [
    {
@@ -156,6 +156,16 @@
    }
   ],
   "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "474652",
+    "name": "q_2026-12-27a-pool-union",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
    {
     "elapsed": "0:00",
     "jobid": "273811_[2-3]",
@@ -3176,5 +3186,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-27T19:34:16"
+ "updated": "2026-12-27T20:35:40"
 }

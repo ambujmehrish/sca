@@ -135,7 +135,6 @@
  },
  "cluster": {
   "counts": {
-   "COMPLETING": 1,
    "PENDING": 9
   },
   "ended_24h": [
@@ -157,16 +156,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "1-00:03:25",
-    "jobid": "229194",
-    "name": "fact-wavedec",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3245",
-    "start": "2026-12-26T15:24:58",
-    "state": "COMPLETING",
-    "time_limit": "1-00:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "273811_[2-3]",
@@ -199,6 +188,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "229195",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "229199",
     "name": "fact-eval-base",
     "nodes": "1",
@@ -216,16 +215,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "229195",
-    "name": "fact-wavedec",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -3187,5 +3176,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-27T15:28:43"
+ "updated": "2026-12-27T16:29:36"
 }

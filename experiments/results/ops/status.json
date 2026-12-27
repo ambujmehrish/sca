@@ -286,7 +286,7 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "11:47:49",
+    "elapsed": "12:48:52",
     "jobid": "229194",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -3245,5 +3245,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-27T03:12:42"
+ "updated": "2026-12-27T04:13:47"
 }

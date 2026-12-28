@@ -16,7 +16,7 @@ the subset without clips too short for the sampled frames (4,916 clips at 8 fram
 |---|---|---|---|---|---|---|
 | VAST (starting point) | -- | 48.0 | 39.5 | 29.2 | 88.6 | 32.7 |
 | GRAM | 1396.6 M (100%) | 52.5 | 50.8 | **56.3** | 90.0 | 33.0 |
-| PMRL | 1396.6 M (100%) | 54.3 | **52.6** | -- | 89.6 | -- |
+| PMRL | 1396.6 M (100%) | 54.3 | **52.6** | -- | 89.6 | 34.1 |
 | BaryBind (T-VA) | 1398.7 M (100%) | 51.3 | 48.4 | -- | 89.1 | -- |
 | SCALAR | 11.9 M (0.85%) | **54.9** | 50.0 | 55.9 | **90.3** | **35.2** |
 
@@ -42,7 +42,7 @@ Best per benchmark in bold. LaTeX: `experiments/results/valid/table1.tex`.
 |---|---|---|---|---|---|
 | VAST (starting point) | 23.1 | 12.9 | 8.2 | 51.0 | 3.4 |
 | GRAM | 38.7 | 28.2 | 31.0 | 75.6 | 23.6 |
-| PMRL | 31.5 | 28.7 | -- | 53.6 | -- |
+| PMRL | 31.5 | 28.7 | -- | 53.6 | 34.1 |
 | BaryBind (T-VA) | 35.0 | 21.7 | -- | 70.8 | -- |
 | SCALAR | 44.4 | 34.7 | 34.7 | 82.6 | 25.4 |
 
@@ -120,7 +120,7 @@ fingerprint of the clip ids it scored.
 |  | MSR-VTT | DiDeMo | ActivityNet | VATEX | AudioCaps |
 |---|---|---|---|---|---|
 | GRAM | 52.5 | 50.8 | 56.3 | 90.0 | 33.0 |
-| PMRL | 54.3 | 52.6 | -- | 89.6 | -- |
+| PMRL | 54.3 | 52.6 | -- | 89.6 | 34.1 |
 | BaryBind (T-VA) | 51.3 | 48.4 | -- | 89.1 | -- |
 | HyperGRAM | -- | -- | -- | -- | -- |
 | VAST (starting point) | 48.0 | 39.5 | 29.2 | 88.6 | 32.7 |
@@ -148,11 +148,11 @@ fingerprint of the clip ids it scored.
 
 - VAST is the checkpoint every method starts from; no recipe in this table trains it.
 - PMRL on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
-- AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind (T-VA) on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 - BaryBind on AudioCaps: its released code cannot evaluate this benchmark (its data loader stops at a debugger breakpoint on the AudioCaps branch), and it is not modified here.
 - Ablation arms without numbers: not trained and evaluated yet.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
+- AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind (T-VA) on ActivityNet: scored 4612 test clips, not the benchmark's 4843 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 
 ## Where each row is read from

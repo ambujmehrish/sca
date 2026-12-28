@@ -135,7 +135,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -163,6 +163,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:08:13",
+    "end": "2026-12-28T07:29:36",
+    "exit": "0:0",
+    "jobid": "274023_4",
+    "name": "pmrlrel",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:09:08",
     "end": "2026-12-28T04:20:05",
     "exit": "0:0",
@@ -172,16 +180,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "274023_[4]",
-    "name": "pmrlrel",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "397600",
@@ -3111,14 +3109,14 @@
    "waiting_for": null
   },
   "2026-12-24-pmrl-size-audiocaps": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T07:34:08",
+   "finished": "2026-12-28T07:34:08",
    "invalid": null,
    "jobid": "274023",
    "post_error": null,
-   "post_output_tail": "",
+   "post_output_tail": "n the final checkpoint (accepted 23 Dec 2026).\n- Real data, all of it: a cell counts only if every one of its logs states that the last\n  evaluation scored the benchmark's full test set (MSR-VTT 1,000, DiDeMo 1,003, ActivityNet\n  4,916 at 8 frames / 4,843 at 32, VATEX 431, AudioCaps 704). Our evaluation also stops if\n  the clips it scored differ from the annotation file in any way (evaluation_mm.check_test_items),\n  and every launcher refuses a cell in which the loader replaced a test clip.\n- SCALAR is reported at its final checkpoint, one configuration; baselines keep their own\n  recipe's checkpoint selection.\n- Numbers in `experiments/results/tables_final/`, `tables_archive/`, the arXiv v1 paper and\n  `STATUS_2026-12-02.md` predate the fix for every SCALAR row and are not carried over.\n\n",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-24T08:58:42",
@@ -3181,5 +3179,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-28T06:48:21"
+ "updated": "2026-12-28T07:34:08"
 }

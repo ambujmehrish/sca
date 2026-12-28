@@ -130,7 +130,32 @@ def fuse(itm, dual, mask, w, direction):
     return torch.where(mask, fused, torch.zeros_like(fused))
 
 
-def report(path, weights):
+def fuse_logit(itm, dual, mask, w, direction, eps=1e-7):
+    """z(logit(itm)) + w * z(dual), both standardised within each query's candidate set.
+
+    The ITM probability saturates: among the top candidates it is often 0.99x for several
+    clips, so in probability space even w = 0.01 lets the first-stage score reorder them (the
+    August sweep lost 7.6 R@1 on ActivityNet at w = 0.01). The logit keeps the reranker's
+    margins, and standardising both terms makes w the relative weight of the two rankings.
+    At w = 0 the order is the reranker's own (the logit is monotone in the probability)."""
+    dim = 1 if direction == 'forward' else 0
+    m = mask.float()
+    n = m.sum(dim=dim, keepdim=True).clamp(min=1)
+
+    def z(x):
+        mean = (x * m).sum(dim=dim, keepdim=True) / n
+        var = (((x - mean) * m) ** 2).sum(dim=dim, keepdim=True) / n
+        return (x - mean) / var.sqrt().clamp(min=1e-6)
+
+    p = itm.double().clamp(eps, 1 - eps)
+    logit = (p.log() - (-p).log1p()).float()
+    fused = z(torch.where(mask, logit, torch.zeros_like(logit))) + (w * z(dual) if w else 0.0)
+    lo = torch.where(mask, fused, torch.full_like(fused, float('inf'))).min(dim=dim, keepdim=True)[0]
+    fused = fused + (1e-3 - lo).clamp(min=0)
+    return torch.where(mask, fused, torch.zeros_like(fused))
+
+
+def report(path, weights, space='prob'):
     d = torch.load(path, map_location='cpu')
     dual, itm_f, itm_b = d['dual'].float(), d['itm_fwd'].float(), d['itm_bwd'].float()
     ids, ids_txt, k = d['ids'], d['ids_txt'], d['itm_rerank_num']
@@ -156,9 +181,10 @@ def report(path, weights):
 
     print('   %-6s %-22s %-22s' % ('w', 'T2V R@1/R@5/R@10', 'V2T R@1/R@5/R@10'))
     base = None
+    fn = fuse_logit if space == 'logit' else fuse
     for w in weights:
-        f = recall_forward(fuse(itm_f, dual, m_f, w, 'forward'), gt_cols)
-        b = recall_backward(fuse(itm_b, dual, m_b, w, 'backward'), gt_rows)
+        f = recall_forward(fn(itm_f, dual, m_f, w, 'forward'), gt_cols)
+        b = recall_backward(fn(itm_b, dual, m_b, w, 'backward'), gt_rows)
         if base is None:
             base = (f[0], b[0])
         print('   %-6.2f %5.1f/%5.1f/%5.1f  (%+5.1f)  %5.1f/%5.1f/%5.1f  (%+5.1f)'
@@ -175,6 +201,8 @@ def main():
                     # so w=0.1 is already a large perturbation. The informative region is
                     # BELOW it -- the first sweep's only gain was at its smallest weight.
                     default=[0.0, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0])
+    ap.add_argument('--space', choices=('prob', 'logit'), default='prob',
+                    help="prob: itm + w*z(dual) (the first sweep); logit: z(logit(itm)) + w*z(dual)")
     args = ap.parse_args()
 
     paths = sorted(p for pat in args.dumps for p in glob.glob(pat))
@@ -183,7 +211,7 @@ def main():
               file=sys.stderr)
         return 2
     for p in paths:
-        report(p, args.weights)
+        report(p, args.weights, args.space)
     print('\nRead cand recall@k first. Where it is saturated for both methods, the reported')
     print('metric cannot reflect the aggregator at all and fusion is the only channel left.')
     print('Any w chosen here must then be fixed once and applied to every arm, GRAM included.')

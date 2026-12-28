@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-28-fusion-diag",
+ "what": "read-only CPU go/no-go for score fusion: sweep on the saved test score matrices of SCALAR, GRAM, VAST in probability and logit space; lists the dev annotation files; no weight is chosen from it",
+ "script": "fusion_diag.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "collect": true
+}

@@ -142,7 +142,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 5,
+   "PENDING": 4,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -192,6 +192,14 @@
     "exit": "0:0",
     "jobid": "397600",
     "name": "ablev",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:05:34",
+    "end": "2026-12-28T15:19:08",
+    "exit": "0:0",
+    "jobid": "397604",
+    "name": "analyze_dumps",
     "state": "COMPLETED"
    },
    {
@@ -245,24 +253,14 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "0:42",
     "jobid": "397602",
     "name": "preserve",
     "nodes": "1",
-    "reason_or_nodelist": "(QOSMaxMemoryPerUser)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "2:01",
-    "jobid": "397604",
-    "name": "analyze_dumps",
-    "nodes": "1",
     "reason_or_nodelist": "login08",
-    "start": "2026-12-28T15:13:34",
+    "start": "2026-12-28T15:20:06",
     "state": "RUNNING",
-    "time_limit": "30:00"
+    "time_limit": "2:00:00"
    }
   ]
  },
@@ -3151,14 +3149,14 @@
    "waiting_for": null
   },
   "2026-12-26-analysis-fullft": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T15:20:44",
+   "finished": "2026-12-28T15:20:44",
    "invalid": null,
    "jobid": "397604",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-26T07:59:03",
@@ -3186,12 +3184,12 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-26T07:59:03",
    "waiting_for": null
   }
  },
- "updated": "2026-12-28T15:15:23"
+ "updated": "2026-12-28T15:20:44"
 }

@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-28-cancel-anet-audio-pmrl",
+ "what": "not needed any more: the PMRL ActivityNet re-run (2026-12-23-pmrl-size, task 2) already logged its clip fingerprint (4,684 clips, 52582b2e328e9e2a); a second run would only spend GPU hours",
+ "requests": [
+  "2026-12-24-anet-audio-pmrl"
+ ]
+}

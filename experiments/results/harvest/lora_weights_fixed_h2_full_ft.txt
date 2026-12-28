@@ -1,9 +1,10 @@
 LoRA adapters and encoder weights of trained checkpoints, against the initialisation
 init: /leonardo_work/AIFAC_S07_041/GRAM/code/pretrained_models/VAST_foundation/pretrain_vast/ckpt/model_step_204994.pt
+reference: workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
 
 == workdir_pretrain/fixed_h2_full_ft/ckpt/model_step_5369.pt  (1291 tensors)
 encoder                lora_B all-zero      max |B| |       base  identical    changed
-vision_encoder              0        0          nan |          0          0          0
+vision_encoder              0        0          nan |        678        152        526   (compared with the frozen backbone of --reference)
 audio_encoder               0        0          nan |        250          0        250
 multimodal_encoder          0        0          nan |        324          6        318
 trainable heads (positive control: these should have changed):

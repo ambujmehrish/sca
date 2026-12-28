@@ -217,7 +217,7 @@
     "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-28T20:08:43",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -3180,5 +3180,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-28T19:07:09"
+ "updated": "2026-12-28T20:08:39"
 }

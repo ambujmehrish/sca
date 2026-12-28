@@ -17,15 +17,14 @@ checkpoint   fixed_g10_mask0            model_step_5369.pt
 checkpoint   fixed_g8_sem0              model_step_5369.pt
 checkpoint   fixed_g6_lambda0           model_step_5369.pt
 checkpoint   fixed_h2_full_ft           model_step_5369.pt
-outputs: workdir/anet_audio not there (skipped)
 
-test media     14470 files     44.6 GiB, still to copy     44.6 GiB
-checkpoints        9 files     46.9 GiB, still to copy     46.9 GiB
-barybind           2 files     10.4 GiB, still to copy     10.4 GiB
-outputs          602 files      3.3 GiB, still to copy      3.3 GiB
-to copy 105.2 GiB; free at the destination 242.6 GiB
+test media     14470 files     44.6 GiB, still to copy      0.0 GiB
+checkpoints        9 files     46.9 GiB, still to copy      0.0 GiB
+barybind           2 files     10.4 GiB, still to copy      0.0 GiB
+outputs          638 files      3.6 GiB, still to copy      0.3 GiB
+to copy 0.3 GiB; free at the destination 128.7 GiB
 
-copied 15083 files, 0 already there; all 15083 checked by size, 200 by SHA-256
+copied 50 files, 15069 already there; all 15119 checked by size, 200 by SHA-256
 PRESERVED OK
 To use the copy once the scratch data is gone: set DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset in sca_env.rc
 (test sets only: training needs the training media, which are not copied).

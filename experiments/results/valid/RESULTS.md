@@ -60,7 +60,7 @@ against its fused video-audio-subtitle feature). Table 1 is the final result.
 | no mask-agreement loss | 45.0 / 54.9 | 33.6 / 50.0 | 32.4 / 55.7 | 80.3 / 90.3 |
 | no semantic loss | 44.7 / 54.5 | 36.2 / 50.0 | 38.7 / 55.8 | 83.1 / 91.2 |
 | no uniformity loss | 44.3 / 54.7 | 35.7 / 50.2 | 38.0 / 56.0 | 82.1 / 90.7 |
-| full fine-tune (no adapters) | -- | -- | -- | -- |
+| full fine-tune (no adapters) | 40.7 / 51.1 | 28.7 / 47.8 | 32.4 / 53.8 | 76.1 / 88.6 |
 
 First stage / final R@1, 8 test frames, final checkpoint, one training run per row.
 
@@ -150,7 +150,6 @@ fingerprint of the clip ids it scored.
 - PMRL on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 - BaryBind (T-VA) on ActivityNet: scored 4684 test clips, not the benchmark's 4916 (its loader drops clips whose files it cannot find), so the cell is not comparable.
 - BaryBind on AudioCaps: its released code cannot evaluate this benchmark (its data loader stops at a debugger breakpoint on the AudioCaps branch), and it is not modified here.
-- Ablation arms without numbers: not trained and evaluated yet.
 - HyperGRAM: its retraining (authors' code) did not start before the GPU project expired on 1 Dec 2026.
 - AudioCaps: the original test videos mis-state their frame count, so a cell counts only once it is re-evaluated on the re-encoded copy (slurm_scripts/reencode_audiocaps.sh); the cells shown as -- have not been.
 - BaryBind (T-VA) on ActivityNet: scored 4612 test clips, not the benchmark's 4843 (its loader drops clips whose files it cannot find), so the cell is not comparable.

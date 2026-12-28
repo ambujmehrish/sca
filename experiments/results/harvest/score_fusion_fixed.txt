@@ -1,0 +1,7 @@
+score fusion on the saved TEST score matrices (go/no-go only; no weight is chosen here)  2026-12-28T23:02:56+01:00
+
+######## probability space: itm + w * z(first stage)
+usage: sweep_score_fusion.py [-h] [--weights WEIGHTS [WEIGHTS ...]]
+                             [--space {prob,logit}]
+                             dumps [dumps ...]
+sweep_score_fusion.py: error: argument --weights: invalid float value: 'workdir/fixed/abl/t9_qweight_only_fs8_activitynet/dumps/rerank_tva_step0.pt'

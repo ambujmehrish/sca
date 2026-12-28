@@ -142,7 +142,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6
+   "PENDING": 7
   },
   "ended_24h": [
    {
@@ -197,13 +197,13 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "397600",
-    "name": "ablev",
+    "jobid": "505087",
+    "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:15:00"
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -214,6 +214,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "397600",
+    "name": "ablev",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:15:00"
    },
    {
     "elapsed": "0:00",
@@ -3184,5 +3194,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-28T08:05:08"
+ "updated": "2026-12-28T08:51:08"
 }

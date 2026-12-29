@@ -1,0 +1,78 @@
+Replicator-dynamics / consensus reranking, text-to-video R@1, 8 frames, top 50 candidates, 50 steps.
+TEST queries: go/no-go only; no setting may be chosen from this file.
+The clip-to-clip affinity (B) and the reciprocal scorer (C) are computed from the test queries here;
+a fair version would need clip embeddings instead. lam > 0: look-alike candidates support each other;
+lam < 0: they compete; lam = 0 is row A.
+
+scalar  msrvtt       first stage  44.4  reported  54.9
+                     A no interaction : from uniform  54.9 (= reported)   from the first stage  55.4 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  54.2  lam=-1.0  54.7  lam=-0.5  54.7  lam=+0.0  54.9  lam=+0.5  54.8  lam=+1.0  54.8  lam=+2.0  54.7
+                     B candidate game, from the first stage: lam=-2.0  56.5  lam=-1.0  56.9  lam=-0.5  56.6  lam=+0.0  55.4  lam=+0.5  55.6  lam=+1.0  55.3  lam=+2.0  55.1
+                     C scorer game, first stage + reranker: plain sum  53.4 | eta=0.02  53.4 (mean weight of the reranker 0.44)  eta=0.10  52.3 (mean weight of the reranker 0.22)  eta=0.50  51.3 (mean weight of the reranker 0.20)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  51.1 | eta=0.02  51.3 (mean weight of the reranker 0.27)  eta=0.10  49.9 (mean weight of the reranker 0.15)  eta=0.50  49.4 (mean weight of the reranker 0.14)
+scalar  didemo       first stage  34.8  reported  50.0
+                     A no interaction : from uniform  50.0 (= reported)   from the first stage  51.0 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  50.3  lam=-1.0  50.2  lam=-0.5  50.1  lam=+0.0  50.0  lam=+0.5  50.2  lam=+1.0  50.3  lam=+2.0  50.4
+                     B candidate game, from the first stage: lam=-2.0  49.8  lam=-1.0  50.0  lam=-0.5  50.7  lam=+0.0  51.0  lam=+0.5  50.8  lam=+1.0  50.4  lam=+2.0  50.3
+                     C scorer game, first stage + reranker: plain sum  45.7 | eta=0.02  45.7 (mean weight of the reranker 0.47)  eta=0.10  44.8 (mean weight of the reranker 0.33)  eta=0.50  44.5 (mean weight of the reranker 0.32)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  45.4 | eta=0.02  45.2 (mean weight of the reranker 0.30)  eta=0.10  46.2 (mean weight of the reranker 0.26)  eta=0.50  45.1 (mean weight of the reranker 0.27)
+scalar  activitynet  first stage  34.7  reported  55.9
+                     A no interaction : from uniform  55.9 (= reported)   from the first stage  56.0 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  55.3  lam=-1.0  55.5  lam=-0.5  55.7  lam=+0.0  55.9  lam=+0.5  55.9  lam=+1.0  55.7  lam=+2.0  55.4
+                     B candidate game, from the first stage: lam=-2.0  52.1  lam=-1.0  54.3  lam=-0.5  55.4  lam=+0.0  56.0  lam=+0.5  55.9  lam=+1.0  55.9  lam=+2.0  55.7
+                     C scorer game, first stage + reranker: plain sum  47.2 | eta=0.02  46.9 (mean weight of the reranker 0.46)  eta=0.10  45.2 (mean weight of the reranker 0.23)  eta=0.50  43.9 (mean weight of the reranker 0.20)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  48.3 | eta=0.02  48.3 (mean weight of the reranker 0.31)  eta=0.10  47.5 (mean weight of the reranker 0.20)  eta=0.50  46.7 (mean weight of the reranker 0.18)
+scalar  vatex        first stage  82.6  reported  90.3
+                     A no interaction : from uniform  90.3 (= reported)   from the first stage  91.0 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  89.6  lam=-1.0  90.3  lam=-0.5  90.5  lam=+0.0  90.3  lam=+0.5  90.5  lam=+1.0  90.3  lam=+2.0  90.5
+                     B candidate game, from the first stage: lam=-2.0  89.6  lam=-1.0  90.7  lam=-0.5  90.7  lam=+0.0  91.0  lam=+0.5  90.3  lam=+1.0  90.3  lam=+2.0  90.3
+                     C scorer game, first stage + reranker: plain sum  87.9 | eta=0.02  87.9 (mean weight of the reranker 0.43)  eta=0.10  87.0 (mean weight of the reranker 0.22)  eta=0.50  86.5 (mean weight of the reranker 0.19)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  87.5 | eta=0.02  87.2 (mean weight of the reranker 0.27)  eta=0.10  87.2 (mean weight of the reranker 0.17)  eta=0.50  86.5 (mean weight of the reranker 0.15)
+gram    msrvtt       first stage  38.7  reported  52.5
+                     A no interaction : from uniform  52.5 (= reported)   from the first stage  53.8 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  52.5  lam=-1.0  53.2  lam=-0.5  53.1  lam=+0.0  52.5  lam=+0.5  52.9  lam=+1.0  53.0  lam=+2.0  51.9
+                     B candidate game, from the first stage: lam=-2.0  55.0  lam=-1.0  55.0  lam=-0.5  54.6  lam=+0.0  53.8  lam=+0.5  53.6  lam=+1.0  53.4  lam=+2.0  53.1
+                     C scorer game, first stage + reranker: plain sum  49.3 | eta=0.02  48.9 (mean weight of the reranker 0.41)  eta=0.10  46.0 (mean weight of the reranker 0.13)  eta=0.50  45.1 (mean weight of the reranker 0.13)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  45.5 | eta=0.02  45.4 (mean weight of the reranker 0.23)  eta=0.10  44.2 (mean weight of the reranker 0.08)  eta=0.50  43.9 (mean weight of the reranker 0.08)
+gram    didemo       first stage  28.2  reported  50.8
+                     A no interaction : from uniform  50.8 (= reported)   from the first stage  50.6 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  49.7  lam=-1.0  50.5  lam=-0.5  50.5  lam=+0.0  50.8  lam=+0.5  51.1  lam=+1.0  50.7  lam=+2.0  50.7
+                     B candidate game, from the first stage: lam=-2.0  48.6  lam=-1.0  50.6  lam=-0.5  50.9  lam=+0.0  50.6  lam=+0.5  50.9  lam=+1.0  51.6  lam=+2.0  51.2
+                     C scorer game, first stage + reranker: plain sum  43.6 | eta=0.02  43.2 (mean weight of the reranker 0.44)  eta=0.10  40.1 (mean weight of the reranker 0.22)  eta=0.50  38.5 (mean weight of the reranker 0.22)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  44.2 | eta=0.02  44.0 (mean weight of the reranker 0.29)  eta=0.10  43.6 (mean weight of the reranker 0.17)  eta=0.50  42.3 (mean weight of the reranker 0.17)
+gram    activitynet  first stage  31.0  reported  56.3
+                     A no interaction : from uniform  56.3 (= reported)   from the first stage  56.3 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  55.0  lam=-1.0  56.0  lam=-0.5  56.3  lam=+0.0  56.3  lam=+0.5  56.2  lam=+1.0  56.3  lam=+2.0  56.0
+                     B candidate game, from the first stage: lam=-2.0  52.5  lam=-1.0  55.2  lam=-0.5  56.0  lam=+0.0  56.3  lam=+0.5  56.6  lam=+1.0  56.6  lam=+2.0  56.4
+                     C scorer game, first stage + reranker: plain sum  44.9 | eta=0.02  44.5 (mean weight of the reranker 0.45)  eta=0.10  41.9 (mean weight of the reranker 0.18)  eta=0.50  40.4 (mean weight of the reranker 0.17)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  46.1 | eta=0.02  45.8 (mean weight of the reranker 0.30)  eta=0.10  44.5 (mean weight of the reranker 0.16)  eta=0.50  43.2 (mean weight of the reranker 0.15)
+gram    vatex        first stage  75.6  reported  90.0
+                     A no interaction : from uniform  90.0 (= reported)   from the first stage  89.1 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  88.4  lam=-1.0  89.1  lam=-0.5  89.3  lam=+0.0  90.0  lam=+0.5  89.8  lam=+1.0  89.6  lam=+2.0  88.6
+                     B candidate game, from the first stage: lam=-2.0  88.9  lam=-1.0  88.9  lam=-0.5  89.3  lam=+0.0  89.1  lam=+0.5  89.3  lam=+1.0  89.6  lam=+2.0  89.8
+                     C scorer game, first stage + reranker: plain sum  86.3 | eta=0.02  85.8 (mean weight of the reranker 0.43)  eta=0.10  84.2 (mean weight of the reranker 0.26)  eta=0.50  83.1 (mean weight of the reranker 0.26)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  84.9 | eta=0.02  84.7 (mean weight of the reranker 0.27)  eta=0.10  84.2 (mean weight of the reranker 0.19)  eta=0.50  84.2 (mean weight of the reranker 0.21)
+vast    msrvtt       first stage  23.1  reported  48.0
+                     A no interaction : from uniform  48.0 (= reported)   from the first stage  48.3 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  46.7  lam=-1.0  48.1  lam=-0.5  48.0  lam=+0.0  48.0  lam=+0.5  47.9  lam=+1.0  47.7  lam=+2.0  47.6
+                     B candidate game, from the first stage: lam=-2.0  48.0  lam=-1.0  48.8  lam=-0.5  48.6  lam=+0.0  48.3  lam=+0.5  48.8  lam=+1.0  49.0  lam=+2.0  47.9
+                     C scorer game, first stage + reranker: plain sum  42.6 | eta=0.02  42.5 (mean weight of the reranker 0.49)  eta=0.10  41.6 (mean weight of the reranker 0.36)  eta=0.50  40.9 (mean weight of the reranker 0.36)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  46.7 | eta=0.02  47.0 (mean weight of the reranker 0.28)  eta=0.10  46.8 (mean weight of the reranker 0.11)  eta=0.50  46.1 (mean weight of the reranker 0.10)
+vast    didemo       first stage  13.0  reported  39.6
+                     A no interaction : from uniform  39.6 (= reported)   from the first stage  40.1 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  38.9  lam=-1.0  39.4  lam=-0.5  39.7  lam=+0.0  39.6  lam=+0.5  39.7  lam=+1.0  40.0  lam=+2.0  39.9
+                     B candidate game, from the first stage: lam=-2.0  37.1  lam=-1.0  38.6  lam=-0.5  39.7  lam=+0.0  40.1  lam=+0.5  39.9  lam=+1.0  40.1  lam=+2.0  39.5
+                     C scorer game, first stage + reranker: plain sum  29.9 | eta=0.02  30.1 (mean weight of the reranker 0.50)  eta=0.10  31.2 (mean weight of the reranker 0.43)  eta=0.50  30.7 (mean weight of the reranker 0.43)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  36.0 | eta=0.02  36.8 (mean weight of the reranker 0.31)  eta=0.10  37.1 (mean weight of the reranker 0.14)  eta=0.50  36.9 (mean weight of the reranker 0.13)
+vast    activitynet  first stage   8.2  reported  29.2
+                     A no interaction : from uniform  29.2 (= reported)   from the first stage  29.5 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  29.4  lam=-1.0  29.4  lam=-0.5  29.4  lam=+0.0  29.2  lam=+0.5  29.3  lam=+1.0  29.2  lam=+2.0  29.2
+                     B candidate game, from the first stage: lam=-2.0  27.0  lam=-1.0  28.6  lam=-0.5  29.1  lam=+0.0  29.5  lam=+0.5  29.6  lam=+1.0  29.4  lam=+2.0  29.1
+                     C scorer game, first stage + reranker: plain sum  22.5 | eta=0.02  22.5 (mean weight of the reranker 0.51)  eta=0.10  23.4 (mean weight of the reranker 0.43)  eta=0.50  23.3 (mean weight of the reranker 0.43)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  25.4 | eta=0.02  26.0 (mean weight of the reranker 0.34)  eta=0.10  26.5 (mean weight of the reranker 0.22)  eta=0.50  26.0 (mean weight of the reranker 0.20)
+vast    vatex        first stage  51.0  reported  88.6
+                     A no interaction : from uniform  88.6 (= reported)   from the first stage  87.9 (= logit fusion, w=0.1)
+                     B candidate game, from uniform        : lam=-2.0  87.9  lam=-1.0  88.6  lam=-0.5  88.4  lam=+0.0  88.6  lam=+0.5  88.9  lam=+1.0  88.6  lam=+2.0  88.6
+                     B candidate game, from the first stage: lam=-2.0  85.4  lam=-1.0  87.0  lam=-0.5  87.9  lam=+0.0  87.9  lam=+0.5  88.2  lam=+1.0  88.4  lam=+2.0  88.6
+                     C scorer game, first stage + reranker: plain sum  81.0 | eta=0.02  80.7 (mean weight of the reranker 0.49)  eta=0.10  79.6 (mean weight of the reranker 0.48)  eta=0.50  78.9 (mean weight of the reranker 0.48)
+                     C scorer game, first stage + reranker + reciprocal: plain sum  84.5 | eta=0.02  85.2 (mean weight of the reranker 0.26)  eta=0.10  85.2 (mean weight of the reranker 0.09)  eta=0.50  84.0 (mean weight of the reranker 0.07)

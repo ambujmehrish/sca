@@ -30,10 +30,10 @@ VAST=(workdir/rerank_swap/dumps/vast_*/rerank_*.pt)
 echo "score fusion on the saved TEST score matrices (go/no-go only; no weight is chosen here)  $(date -Is)"
 echo
 echo "######## probability space: itm + w * z(first stage)"
-python3 scripts/sweep_score_fusion.py --space prob --weights 0 0.01 0.02 0.05 0.1 0.25 "${SCA[@]}" "${GRAM[@]}" "${VAST[@]}" || exit 3
+python3 scripts/sweep_score_fusion.py "${SCA[@]}" "${GRAM[@]}" "${VAST[@]}" --space prob --weights 0 0.01 0.02 0.05 0.1 0.25 || exit 3
 echo
 echo "######## logit space: z(logit(itm)) + w * z(first stage)"
-python3 scripts/sweep_score_fusion.py --space logit --weights 0 0.1 0.25 0.5 1 2 "${SCA[@]}" "${GRAM[@]}" "${VAST[@]}" || exit 3
+python3 scripts/sweep_score_fusion.py "${SCA[@]}" "${GRAM[@]}" "${VAST[@]}" --space logit --weights 0 0.1 0.25 0.5 1 2 || exit 3
 echo
 echo "######## dev annotation files (for choosing w off the test sets)"
 for d in didemo msrvtt activitynet vatex; do

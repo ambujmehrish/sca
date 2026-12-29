@@ -70,7 +70,8 @@ EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind
                 # CPU-only: copies test clips, final checkpoints and outputs from scratch to
                 # $WORK_ROOT/sca_data; sources are only read
                 "preserve_data.sh", "fusion_diag.sh", "rerank_headroom.sh",
-                "replicator_rerank.sh", "reranker_train_audit.sh"}
+                "replicator_rerank.sh", "reranker_train_audit.sh",
+                "rerank_premise.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600

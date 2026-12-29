@@ -146,22 +146,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:08:13",
-    "end": "2026-12-28T07:29:36",
-    "exit": "0:0",
-    "jobid": "274023_4",
-    "name": "pmrlrel",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T08:05:10",
-    "exit": "0:0",
-    "jobid": "274094_[2]",
-    "name": "pmrlrel",
-    "state": "CANCELLED"
-   },
-   {
     "elapsed": "00:39:52",
     "end": "2026-12-28T15:12:37",
     "exit": "0:0",
@@ -3179,5 +3163,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T07:24:08"
+ "updated": "2026-12-29T08:25:06"
 }

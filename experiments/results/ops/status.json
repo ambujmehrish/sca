@@ -142,7 +142,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4
+   "PENDING": 5
   },
   "ended_24h": [
    {
@@ -242,6 +242,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "593434",
+    "name": "rr_trainaudit",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
    }
   ]
  },
@@ -454,7 +464,8 @@
   "2026-12-28-fusion-diag",
   "2026-12-29-fusion-diag",
   "2026-12-29-replicator-rerank",
-  "2026-12-29-rerank-headroom"
+  "2026-12-29-rerank-headroom",
+  "2026-12-29-reranker-train-audit"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3230,7 +3241,21 @@
    "submit_error": null,
    "submitted": "2026-12-29T10:06:29",
    "waiting_for": null
+  },
+  "2026-12-29-reranker-train-audit": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "593434",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-29T10:27:03",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-29T10:21:47"
+ "updated": "2026-12-29T10:27:03"
 }

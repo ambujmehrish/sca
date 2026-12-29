@@ -87,3 +87,44 @@ def test_refuses_when_a_test_video_is_missing_or_space_is_short(tmp_path):
     assert r.returncode == 3 and 'NOT COPIED' in r.stdout
     r = _run(repo, data, bb, os.path.join(data, 'inside'))
     assert r.returncode != 0 and 'inside DATA_ROOT' in r.stderr
+
+
+def test_train_media_copies_the_training_set_alone_resumes_and_refuses_a_missing_part(tmp_path):
+    data = tmp_path / 'scratch' / 'Multimodal_HyperGraph_Dataset'
+    tr = data / 'vast27m_150k'
+    (tr / 'clips').mkdir(parents=True)
+    (tr / 'audios_wav').mkdir()
+    (tr / 'annotations150k.json').write_text('[{"clip_id": "a.1"}, {"clip_id": "b.2"}]')
+    for name in ('a.1', 'b.2'):
+        (tr / 'clips' / (name + '.mp4')).write_bytes(os.urandom(300))
+        (tr / 'audios_wav' / (name + '.wav')).write_bytes(os.urandom(200))
+    (data / 'MSRVTT_full').mkdir()
+    (data / 'MSRVTT_full' / 'x.mp4').write_bytes(b'test clip, not training data')
+    dest = tmp_path / 'work' / 'sca_data'
+    report = tmp_path / 'report.txt'
+    cmd = [sys.executable, os.path.join(ROOT, 'scripts', 'preserve_data.py'), '--dest', str(dest),
+           '--data-root', str(data), '--train-media', '--threads', '4', '--report', str(report)]
+
+    r = subprocess.run(cmd + ['--dry-run'], capture_output=True, text=True)
+    assert r.returncode == 0 and not dest.joinpath('Multimodal_HyperGraph_Dataset').exists()
+
+    out = dest / 'Multimodal_HyperGraph_Dataset' / 'vast27m_150k'
+    out.joinpath('clips').mkdir(parents=True)
+    out.joinpath('clips', 'a.1.mp4.part.123').write_bytes(b'half')        # a killed job's leftover
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    text = report.read_text()
+    assert 'TRAINING MEDIA PRESERVED OK' in text and 'copied 5 files, 0 already there (1 unfinished' in text
+    got = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file())
+    assert got == ['annotations150k.json', 'audios_wav/a.1.wav', 'audios_wav/b.2.wav', 'clips/a.1.mp4', 'clips/b.2.mp4']
+    for rel in got:
+        assert (out / rel).read_bytes() == (tr / rel).read_bytes()
+    assert not (dest / 'Multimodal_HyperGraph_Dataset' / 'MSRVTT_full').exists()      # nothing else
+    assert (tr / 'clips' / 'a.1.mp4').exists()                                         # sources untouched
+
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0 and 'copied 0 files, 5 already there' in report.read_text()
+
+    (tr / 'annotations150k.json').unlink()
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 2 and 'annotations150k.json not found' in report.read_text()

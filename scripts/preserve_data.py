@@ -52,6 +52,9 @@ RUNS = ('fixed_t9_qweight_only', 'fixed_s1_t9_seed51', 'fixed_s2_t9_seed52', 'fi
         'fixed_g11_train_nomask', 'fixed_g10_mask0', 'fixed_g8_sem0', 'fixed_g6_lambda0', 'fixed_h2_full_ft')
 OUTPUT_DIRS = ('workdir/fixed', 'workdir/rerank_swap/dumps', 'workdir/anet_audio', 'workdir/pmrl_eval',
                'workdir/parity')
+# what the training entry of every config reads (config/sca/*: txt, vision, audio), under DATA_ROOT
+TRAIN_DIR = 'vast27m_150k'
+TRAIN_PARTS = ('annotations150k.json', 'clips', 'audios_wav')
 
 
 def by_stem(directory):
@@ -116,6 +119,51 @@ def tree_plan(src, dst):
     return pairs
 
 
+def train_plan(data_root, dest, problems, notes):
+    """The training set as the training entry reads it: the annotation file and the whole clip
+    and audio directories, to <dest>/Multimodal_HyperGraph_Dataset/vast27m_150k/ (same layout)."""
+    pairs = []
+    for part in TRAIN_PARTS:
+        src = os.path.join(data_root, TRAIN_DIR, part)
+        dst = os.path.join(dest, DATA_NAME, TRAIN_DIR, part)
+        if os.path.isfile(src):
+            got = [(src, dst)]
+        elif os.path.isdir(src):
+            got = tree_plan(src, dst)
+        else:
+            problems.append('training data: %s not found' % src)
+            continue
+        if not got:
+            problems.append('training data: %s is empty' % src)
+        notes.append('%-22s %7d files' % (part, len(got)))
+        pairs += got
+    return pairs
+
+
+def stale_parts(dest):
+    """Temporary files a job that hit its time limit left behind (never a finished copy)."""
+    out = []
+    for base, _, files in os.walk(dest):
+        out += [os.path.join(base, f) for f in files if re.search(r'\.part\.\d+$', f)]
+    return out
+
+
+def copy_all(pairs, threads=1):
+    """copy_one over every pair; -> {'copied': n, 'skipped': n}. The first failure is raised."""
+    done = {'copied': 0, 'skipped': 0}
+    if threads <= 1:
+        for src, dst in pairs:
+            done[copy_one(src, dst)] += 1
+        return done
+    from concurrent.futures import ThreadPoolExecutor
+    for d in {os.path.dirname(dst) for _, dst in pairs}:     # not from the threads: mkdir races
+        os.makedirs(d, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        for result in pool.map(lambda p: copy_one(*p), pairs):
+            done[result] += 1
+    return done
+
+
 def size(path):
     return os.stat(path).st_size            # follows symlinks: the content's size
 
@@ -145,6 +193,59 @@ def copy_one(src, dst):
     return 'copied'
 
 
+def preserve_train(args, dest):
+    """--train-media: the training set alone, resumable, checked like the other copies."""
+    problems, notes = [], []
+    pairs = train_plan(args.data_root, dest, problems, notes)
+    lines = ['preserve_data --train-media: %s -> %s%s'
+             % (os.path.join(args.data_root, TRAIN_DIR), os.path.join(dest, DATA_NAME, TRAIN_DIR),
+                '  (dry run)' if args.dry_run else ''), ''] + notes + ['']
+
+    def finish(code):
+        text = '\n'.join(lines) + '\n'
+        if args.report:
+            os.makedirs(os.path.dirname(os.path.abspath(args.report)), exist_ok=True)
+            with open(args.report, 'w') as f:
+                f.write(text)
+        print(text)
+        return code
+
+    if problems:
+        lines += ['NOT COPIED, problems:'] + ['  ' + p for p in problems]
+        return finish(2)
+    sizes = {s: size(s) for s, _ in pairs}
+    total = sum(sizes.values())
+    todo = sum(sizes[s] for s, d in pairs if not (os.path.isfile(d) and size(d) == sizes[s]))
+    os.makedirs(dest, exist_ok=True)
+    st = os.statvfs(dest)
+    free = st.f_bavail * st.f_frsize
+    lines.append('training media %7d files %8.1f GiB, still to copy %8.1f GiB; free at the destination %.1f GiB'
+                 % (len(pairs), total / 2 ** 30, todo / 2 ** 30, free / 2 ** 30))
+    if todo > args.max_fraction * free:
+        lines.append('NOT COPIED: that is more than %.0f%% of the free space' % (100 * args.max_fraction))
+        return finish(3)
+    if args.dry_run:
+        return finish(0)
+    old = stale_parts(os.path.join(dest, DATA_NAME, TRAIN_DIR))
+    for p in old:
+        os.remove(p)
+    done = copy_all(pairs, args.threads)
+    bad = [d for s, d in pairs if not os.path.isfile(d) or size(d) != sizes[s]]
+    sample = random.Random(0).sample(pairs, min(args.sample, len(pairs)))
+    bad += [d for s, d in sample if sha256(s) != sha256(d)]
+    lines += ['', 'copied %d files, %d already there (%d unfinished temporary files of an earlier job removed); '
+              'all %d checked by size, %d by SHA-256'
+              % (done['copied'], done['skipped'], len(old), len(pairs), len(sample))]
+    if bad:
+        lines += ['FAILED: %d file(s) differ from their source, e.g. %s' % (len(bad), bad[:3])]
+        return finish(4)
+    lines += ['TRAINING MEDIA PRESERVED OK',
+              'Nothing reads this copy yet: DATA_ROOT is unchanged. After the scratch purge the training entry',
+              'needs %s under DATA_ROOT (one symbolic link from the test-set copy, or DATA_ROOT itself).'
+              % os.path.join(dest, DATA_NAME, TRAIN_DIR)]
+    return finish(0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dest', required=True)
@@ -154,6 +255,9 @@ def main():
     ap.add_argument('--max-fraction', type=float, default=0.8)
     ap.add_argument('--sample', type=int, default=200)
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--train-media', action='store_true',
+                    help='copy the TRAINING set (annotation file, clips, audio) and nothing else')
+    ap.add_argument('--threads', type=int, default=1)
     ap.add_argument('--report', default=None)
     args = ap.parse_args()
     if not args.data_root or not os.path.isdir(args.data_root):
@@ -163,6 +267,8 @@ def main():
         sys.exit('FATAL: the destination is inside DATA_ROOT')
 
     problems, notes, groups = [], [], []
+    if args.train_media:
+        return preserve_train(args, dest)
     groups.append(('test media', media_plan(args.repo, args.data_root, dest, problems, notes)))
     groups.append(('checkpoints', checkpoint_plan(args.repo, dest, problems, notes)))
     if os.path.isdir(args.barybind):

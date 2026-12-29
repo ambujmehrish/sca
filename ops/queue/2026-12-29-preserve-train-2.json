@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-29-preserve-train-2",
+ "what": "CPU: the training-set copy again: continues if the first job hit its time limit, otherwise only re-checks every file",
+ "script": "preserve_train_media.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "after": [
+  "2026-12-29-preserve-train-1"
+ ],
+ "after_mode": "afterany",
+ "collect": true
+}

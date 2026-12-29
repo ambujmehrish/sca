@@ -281,7 +281,7 @@
     "name": "rr_premise",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-29T14:32:56",
     "state": "PENDING",
     "time_limit": "1:00:00"
    }
@@ -3334,5 +3334,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T13:32:06"
+ "updated": "2026-12-29T14:32:54"
 }

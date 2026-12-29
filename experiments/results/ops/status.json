@@ -146,30 +146,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:39:52",
-    "end": "2026-12-28T15:12:37",
-    "exit": "0:0",
-    "jobid": "397600",
-    "name": "ablev",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:01:05",
-    "end": "2026-12-28T15:21:11",
-    "exit": "0:0",
-    "jobid": "397602",
-    "name": "preserve",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:05:34",
-    "end": "2026-12-28T15:19:08",
-    "exit": "0:0",
-    "jobid": "397604",
-    "name": "analyze_dumps",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:24",
     "end": "2026-12-28T23:03:09",
     "exit": "3:0",
@@ -232,6 +208,14 @@
     "jobid": "605316",
     "name": "q_2026-12-29a-policy-ceiling-1gpu",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:20:39",
+    "end": "2026-12-29T15:14:23",
+    "exit": "0:0",
+    "jobid": "613556",
+    "name": "q_2026-12-29b-policy-ceiling-1gpu",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -241,7 +225,7 @@
     "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-29T15:34:19",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -251,7 +235,7 @@
     "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-29T15:34:19",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -281,7 +265,7 @@
     "name": "rr_premise",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T14:32:56",
+    "start": "2026-12-29T15:34:19",
     "state": "PENDING",
     "time_limit": "1:00:00"
    }
@@ -3334,5 +3318,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T14:32:54"
+ "updated": "2026-12-29T15:34:15"
 }

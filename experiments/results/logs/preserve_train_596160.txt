@@ -1,0 +1,16 @@
+destination: /leonardo_work/IscrC_HYMISS/sca_data
+10.128.82.1@o2ib:10.128.82.2@o2ib:/larchive/work  1.0T  157G  868G  16% /leonardo_work
+preserve_data --train-media: /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k -> /leonardo_work/IscrC_HYMISS/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k
+
+annotations150k.json         1 files
+clips                   137656 files
+audios_wav              137636 files
+
+training media  275293 files    155.6 GiB, still to copy      0.0 GiB; free at the destination 867.8 GiB
+
+copied 0 files, 275293 already there (0 unfinished temporary files of an earlier job removed); all 275293 checked by size, 200 by SHA-256
+TRAINING MEDIA PRESERVED OK
+Nothing reads this copy yet: DATA_ROOT is unchanged. After the scratch purge the training entry
+needs /leonardo_work/IscrC_HYMISS/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k under DATA_ROOT (one symbolic link from the test-set copy, or DATA_ROOT itself).
+
+EXIT=0 DONE 12:05:01

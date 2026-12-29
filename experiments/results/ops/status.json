@@ -142,7 +142,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4
+   "PENDING": 6,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -217,7 +218,7 @@
     "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T10:32:18",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -230,6 +231,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "596163",
+    "name": "rr_premise",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -250,6 +261,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "596160",
+    "name": "preserve_train",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "19:52",
+    "jobid": "596153",
+    "name": "preserve_train",
+    "nodes": "1",
+    "reason_or_nodelist": "login08",
+    "start": "2026-12-29T11:08:33",
+    "state": "RUNNING",
+    "time_limit": "4:00:00"
    }
   ]
  },
@@ -461,8 +492,11 @@
   "2026-12-26-preserve-data",
   "2026-12-28-fusion-diag",
   "2026-12-29-fusion-diag",
+  "2026-12-29-preserve-train-1",
+  "2026-12-29-preserve-train-2",
   "2026-12-29-replicator-rerank",
   "2026-12-29-rerank-headroom",
+  "2026-12-29-rerank-premise",
   "2026-12-29-reranker-train-audit"
  ],
  "requests": {
@@ -3212,6 +3246,34 @@
    "submitted": "2026-12-29T09:00:36",
    "waiting_for": null
   },
+  "2026-12-29-preserve-train-1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "596153",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "RUNNING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-29T11:07:57",
+   "waiting_for": null
+  },
+  "2026-12-29-preserve-train-2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "596160",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-29T11:07:57",
+   "waiting_for": null
+  },
   "2026-12-29-replicator-rerank": {
    "collected": "2026-12-29T10:21:47",
    "finished": "2026-12-29T10:21:47",
@@ -3240,6 +3302,20 @@
    "submitted": "2026-12-29T10:06:29",
    "waiting_for": null
   },
+  "2026-12-29-rerank-premise": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "596163",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-29T11:07:57",
+   "waiting_for": null
+  },
   "2026-12-29-reranker-train-audit": {
    "collected": "2026-12-29T10:32:14",
    "finished": "2026-12-29T10:32:14",
@@ -3255,5 +3331,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T10:32:14"
+ "updated": "2026-12-29T11:28:24"
 }

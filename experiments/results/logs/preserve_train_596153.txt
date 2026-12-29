@@ -1,0 +1,2 @@
+destination: /leonardo_work/IscrC_HYMISS/sca_data
+10.128.82.1@o2ib:10.128.82.2@o2ib:/larchive/work  1.0T  8.0K  1.0T   1% /leonardo_work

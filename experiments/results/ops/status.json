@@ -142,8 +142,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8,
-   "RUNNING": 1
+   "PENDING": 5
   },
   "ended_24h": [
    {
@@ -225,6 +224,38 @@
     "jobid": "625414",
     "name": "q_2026-12-29c-answer-exact-flat-check",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:40",
+    "end": "2026-12-29T18:16:20",
+    "exit": "0:0",
+    "jobid": "628861",
+    "name": "q_2026-12-29d-answer-control-check",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:40",
+    "end": "2026-12-29T18:16:20",
+    "exit": "0:0",
+    "jobid": "628864",
+    "name": "q_2026-12-29d-answer-exact-lorentz-check",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:40",
+    "end": "2026-12-29T18:16:20",
+    "exit": "0:0",
+    "jobid": "628865",
+    "name": "q_2026-12-29d-answer-sampled-flat-check",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:41",
+    "end": "2026-12-29T17:41:03",
+    "exit": "0:0",
+    "jobid": "628870",
+    "name": "q_2026-12-29d-answer-sampled-lorentz-check",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -237,36 +268,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "628865",
-    "name": "q_2026-12-29d-answer-sampled-flat-check",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "628864",
-    "name": "q_2026-12-29d-answer-exact-lorentz-check",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "628861",
-    "name": "q_2026-12-29d-answer-control-check",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -307,16 +308,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "7:24",
-    "jobid": "628870",
-    "name": "q_2026-12-29d-answer-sampled-lorentz-check",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0450",
-    "start": "2026-12-29T17:29:22",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
    }
   ]
  },
@@ -3367,5 +3358,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T17:36:44"
+ "updated": "2026-12-29T18:37:41"
 }

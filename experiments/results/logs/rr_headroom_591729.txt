@@ -1,0 +1,29 @@
+Headroom for first-stage-aware reranking, text-to-video R@1, 8 frames, top 50 reranked.
+TEST queries: go/no-go only; no setting may be chosen from this file.
+q% of queries kept = q% fewer cross-encoder calls (50 per query otherwise).
+
+scalar  msrvtt       first stage  44.4  final  54.9 | both right  37.3  broken by the reranker   7.1  fixed by the reranker  17.6  both wrong  38.0 (of which correct clip among the candidates  30.7) | either right (ceiling)  62.0
+                     keep the first stage on its q% most confident queries -> R@1: q=0 54.9   q=10 55.0   q=20 55.1   q=30 54.6   q=40 53.6   q=50 53.2   q=60 50.8   q=70 49.5
+scalar  didemo       first stage  34.8  final  50.0 | both right  29.9  broken by the reranker   4.9  fixed by the reranker  20.1  both wrong  45.1 (of which correct clip among the candidates  29.0) | either right (ceiling)  54.9
+                     keep the first stage on its q% most confident queries -> R@1: q=0 50.0   q=10 49.9   q=20 49.4   q=30 47.9   q=40 46.2   q=50 44.3   q=60 42.9   q=70 41.0
+scalar  activitynet  first stage  34.7  final  55.9 | both right  30.1  broken by the reranker   4.6  fixed by the reranker  25.8  both wrong  39.5 (of which correct clip among the candidates  34.1) | either right (ceiling)  60.5
+                     keep the first stage on its q% most confident queries -> R@1: q=0 55.9   q=10 55.6   q=20 54.1   q=30 52.8   q=40 50.6   q=50 48.1   q=60 45.6   q=70 43.0
+scalar  vatex        first stage  82.6  final  90.3 | both right  80.7  broken by the reranker   1.9  fixed by the reranker   9.5  both wrong   7.9 (of which correct clip among the candidates   7.7) | either right (ceiling)  92.1
+                     keep the first stage on its q% most confident queries -> R@1: q=0 90.3   q=10 90.3   q=20 90.3   q=30 90.0   q=40 90.0   q=50 89.8   q=60 89.1   q=70 88.6
+gram    msrvtt       first stage  38.7  final  52.5 | both right  31.7  broken by the reranker   7.0  fixed by the reranker  20.8  both wrong  40.5 (of which correct clip among the candidates  30.7) | either right (ceiling)  59.5
+                     keep the first stage on its q% most confident queries -> R@1: q=0 52.5   q=10 52.5   q=20 52.2   q=30 51.0   q=40 50.5   q=50 48.5   q=60 46.4   q=70 44.9
+gram    didemo       first stage  28.2  final  50.8 | both right  24.1  broken by the reranker   4.1  fixed by the reranker  26.7  both wrong  45.1 (of which correct clip among the candidates  25.7) | either right (ceiling)  54.9
+                     keep the first stage on its q% most confident queries -> R@1: q=0 50.8   q=10 50.1   q=20 48.7   q=30 46.9   q=40 44.6   q=50 41.6   q=60 39.3   q=70 37.5
+gram    activitynet  first stage  31.0  final  56.3 | both right  26.0  broken by the reranker   5.0  fixed by the reranker  30.3  both wrong  38.6 (of which correct clip among the candidates  32.1) | either right (ceiling)  61.4
+                     keep the first stage on its q% most confident queries -> R@1: q=0 56.3   q=10 55.8   q=20 54.2   q=30 52.1   q=40 49.5   q=50 46.6   q=60 43.9   q=70 40.7
+gram    vatex        first stage  75.6  final  90.0 | both right  71.7  broken by the reranker   3.9  fixed by the reranker  18.3  both wrong   6.0 (of which correct clip among the candidates   6.0) | either right (ceiling)  94.0
+                     keep the first stage on its q% most confident queries -> R@1: q=0 90.0   q=10 90.0   q=20 90.0   q=30 90.0   q=40 90.5   q=50 89.1   q=60 87.5   q=70 85.2
+vast    msrvtt       first stage  23.1  final  48.0 | both right  19.4  broken by the reranker   3.7  fixed by the reranker  28.6  both wrong  48.3 (of which correct clip among the candidates  23.6) | either right (ceiling)  51.7
+                     keep the first stage on its q% most confident queries -> R@1: q=0 48.0   q=10 47.2   q=20 46.2   q=30 44.6   q=40 41.5   q=50 39.5   q=60 36.2   q=70 33.1
+vast    didemo       first stage  13.0  final  39.5 | both right  10.9  broken by the reranker   2.1  fixed by the reranker  28.6  both wrong  58.4 (of which correct clip among the candidates  19.3) | either right (ceiling)  41.6
+                     keep the first stage on its q% most confident queries -> R@1: q=0 39.5   q=10 38.2   q=20 35.4   q=30 32.5   q=40 30.6   q=50 27.8   q=60 24.2   q=70 21.2
+vast    activitynet  first stage   8.2  final  29.2 | both right   6.5  broken by the reranker   1.7  fixed by the reranker  22.7  both wrong  69.1 (of which correct clip among the candidates  14.9) | either right (ceiling)  30.9
+                     keep the first stage on its q% most confident queries -> R@1: q=0 29.2   q=10 27.2   q=20 24.6   q=30 22.2   q=40 20.3   q=50 18.7   q=60 16.8   q=70 14.9
+vast    vatex        first stage  51.0  final  88.6 | both right  49.9  broken by the reranker   1.2  fixed by the reranker  38.7  both wrong  10.2 (of which correct clip among the candidates   6.5) | either right (ceiling)  89.8
+                     keep the first stage on its q% most confident queries -> R@1: q=0 88.6   q=10 88.6   q=20 87.7   q=30 84.7   q=40 82.4   q=50 77.3   q=60 72.9   q=70 68.0
+EXIT=0 DONE 10:07:15

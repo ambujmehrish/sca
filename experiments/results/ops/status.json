@@ -176,6 +176,14 @@
     "jobid": "562101",
     "name": "fusion_diag",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:04:13",
+    "end": "2026-12-29T09:05:25",
+    "exit": "0:0",
+    "jobid": "585651",
+    "name": "fusion_diag",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -427,7 +435,8 @@
   "2026-12-26-analysis-fullft",
   "2026-12-26-fullft-eval",
   "2026-12-26-preserve-data",
-  "2026-12-28-fusion-diag"
+  "2026-12-28-fusion-diag",
+  "2026-12-29-fusion-diag"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3161,7 +3170,21 @@
    "submit_error": null,
    "submitted": "2026-12-28T22:59:41",
    "waiting_for": null
+  },
+  "2026-12-29-fusion-diag": {
+   "collected": "2026-12-29T09:05:42",
+   "finished": "2026-12-29T09:05:42",
+   "invalid": null,
+   "jobid": "585651",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "COMPLETED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-29T09:00:36",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-29T08:25:06"
+ "updated": "2026-12-29T09:05:42"
 }

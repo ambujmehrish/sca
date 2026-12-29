@@ -142,7 +142,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 5
+   "PENDING": 4
   },
   "ended_24h": [
    {
@@ -200,6 +200,14 @@
     "jobid": "592423",
     "name": "rr_replicator",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:31",
+    "end": "2026-12-29T10:27:57",
+    "exit": "0:0",
+    "jobid": "593434",
+    "name": "rr_trainaudit",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -209,7 +217,7 @@
     "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-29T10:32:18",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -242,16 +250,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "593434",
-    "name": "rr_trainaudit",
-    "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
    }
   ]
  },
@@ -3243,19 +3241,19 @@
    "waiting_for": null
   },
   "2026-12-29-reranker-train-audit": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T10:32:14",
+   "finished": "2026-12-29T10:32:14",
    "invalid": null,
    "jobid": "593434",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T10:27:03",
    "waiting_for": null
   }
  },
- "updated": "2026-12-29T10:27:03"
+ "updated": "2026-12-29T10:32:14"
 }

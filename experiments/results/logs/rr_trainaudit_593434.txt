@@ -1,0 +1,37 @@
+== 1 captions: /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset/vast27m_150k/annotations150k.json
+entries 150154, unique clip ids 150154, fields of the first entry: {'clip_id': 'str', 'clip_span': 'list[2]', 'url': 'str', 'vision_cap': 'list[5]', 'audio_cap': 'list[5]', 'subtitle': 'str', 'vast_cap': 'str'}
+the loader trains on the field: vast_cap
+text field                       texts     p10  median     p90 over 30 words
+train: audio_cap                750770       3       6       9         0.0%
+train: clip_span                300308       4       4       4         0.0%
+train: subtitle                 150154      13      25      46        34.3%
+train: url                      150154       7       7       8         0.0%
+train: vast_cap                 150154      18      28      42        41.1%
+train: vision_cap               750770       6      12      17         0.2%
+msrvtt train queries            180000       5       8      15         0.2%
+didemo train queries              8363      17      29      43        43.9%
+activitynet train queries        10009      26      43      84        79.6%
+vatex train queries             259910      11      13      19         0.4%
+audiocaps train queries          44102       4       8      14         0.1%
+(the model truncates captions at max_caption_len tokens: 40 in training; about 30 words)
+
+== 2 sources
+150154 clips from 140659 source videos; clips per source: p10 1, median 1, p90 1, max 9; 12.1% of the clips share their source with another clip
+
+== 3 mined look-alikes: /leonardo_work/AIFAC_S07_041/sca/workdir_pretrain/fixed_p2_mined_rerank/neighbours.pt
+137628 clips with 50 look-alikes each (stage-1 ranking of the reported model, 8 frames)
+look-alike from the SAME source video: nearest 0.2%, 5th 0.1%, 10th 0.0%, 50th 0.0%
+clips with at least one same-source look-alike: 2.2%; same-source look-alikes per clip: 0.0 of 50
+word overlap (Jaccard) between a clip's caption and the caption of ... (20000 clips sampled)
+  same source   pairs      450   p10 0.07  median 0.14  p90 0.22   overlap above 0.5:   0.0%
+  other source  pairs   999550   p10 0.06  median 0.12  p90 0.20   overlap above 0.5:   0.0%
+  random pair   pairs    20000   p10 0.05  median 0.10  p90 0.16   overlap above 0.5:   0.0%
+
+== three clips, their caption and their nearest look-alike (to read the task by eye)
+t_3fCyz5gMQ.93: A man is speaking in front of the camera while a couple of pictures are shown, and a character is speaking, mentioning that not all people need the 4K, and it also supports Slofies.
+   nearest 0EbuyyI-6AE.52: Despite the complexity of finding a new format for 2 music, it is ultimately simple.
+1ggBOD7V4gQ.212: Two men in a studio argued and one man died of suffocation due to the argument.
+   nearest d6FHbgae-lA.8: A man in a suit is talking as a man in a tie stands behind him in front of the stage, where music is being played, and the speaker mentions the work of the hospital and its deputy hospital work.
+000s3WbYPao.21: A person is playing a video game while describing the game they're playing, with a simple commentary in the background, and they mention that the demo is easy.
+   nearest MGWkcmJRfCo.20: A person is playing a game while talking about it, and they might have crashed into someone's wings while creating something on a computer.
+EXIT=0 DONE 10:27:57

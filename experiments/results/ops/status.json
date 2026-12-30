@@ -161,14 +161,6 @@
     "state": "CANCELLED"
    },
    {
-    "elapsed": "00:20:39",
-    "end": "2026-12-29T15:14:23",
-    "exit": "0:0",
-    "jobid": "613556",
-    "name": "q_2026-12-29b-policy-ceiling-1gpu",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:15:57",
     "end": "2026-12-29T17:02:52",
     "exit": "0:0",
@@ -3364,5 +3356,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-30T15:03:55"
+ "updated": "2026-12-30T16:05:43"
 }

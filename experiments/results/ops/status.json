@@ -147,14 +147,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:50:25",
-    "end": "2026-12-29T11:58:58",
-    "exit": "0:0",
-    "jobid": "596153",
-    "name": "preserve_train",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:05:11",
     "end": "2026-12-29T12:05:01",
     "exit": "0:0",
@@ -271,7 +263,7 @@
     "time_limit": "1:00:00"
    },
    {
-    "elapsed": "11:26:17",
+    "elapsed": "12:27:49",
     "jobid": "646900",
     "name": "q_2026-12-29e-answer-sampled-lorentz",
     "nodes": "1",
@@ -281,7 +273,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "11:26:17",
+    "elapsed": "12:27:49",
     "jobid": "646898",
     "name": "q_2026-12-29e-answer-sampled-flat",
     "nodes": "1",
@@ -291,7 +283,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "11:26:17",
+    "elapsed": "12:27:49",
     "jobid": "646896",
     "name": "q_2026-12-29e-answer-exact-lorentz",
     "nodes": "1",
@@ -301,7 +293,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "11:18:25",
+    "elapsed": "12:19:57",
     "jobid": "646895",
     "name": "q_2026-12-29e-answer-exact-flat",
     "nodes": "1",
@@ -311,7 +303,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "11:16:46",
+    "elapsed": "12:18:18",
     "jobid": "646894",
     "name": "q_2026-12-29e-answer-control",
     "nodes": "1",
@@ -3369,5 +3361,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-30T10:57:25"
+ "updated": "2026-12-30T11:58:48"
 }

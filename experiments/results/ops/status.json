@@ -303,7 +303,7 @@
     "time_limit": "1:00:00"
    },
    {
-    "elapsed": "3:15:30",
+    "elapsed": "4:17:00",
     "jobid": "646900",
     "name": "q_2026-12-29e-answer-sampled-lorentz",
     "nodes": "1",
@@ -313,7 +313,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "3:15:30",
+    "elapsed": "4:17:00",
     "jobid": "646898",
     "name": "q_2026-12-29e-answer-sampled-flat",
     "nodes": "1",
@@ -323,7 +323,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "3:15:30",
+    "elapsed": "4:17:00",
     "jobid": "646896",
     "name": "q_2026-12-29e-answer-exact-lorentz",
     "nodes": "1",
@@ -333,7 +333,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "3:07:38",
+    "elapsed": "4:09:08",
     "jobid": "646895",
     "name": "q_2026-12-29e-answer-exact-flat",
     "nodes": "1",
@@ -343,7 +343,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "3:05:59",
+    "elapsed": "4:07:29",
     "jobid": "646894",
     "name": "q_2026-12-29e-answer-control",
     "nodes": "1",
@@ -3401,5 +3401,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-30T02:46:39"
+ "updated": "2026-12-30T03:48:00"
 }

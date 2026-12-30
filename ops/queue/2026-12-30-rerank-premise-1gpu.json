@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-30-rerank-premise-1gpu",
+ "what": "the reranker premise test on ONE GPU (same script, 500 clips, report): the 4-GPU job waited over a day in the queue; no test data, nothing trained",
+ "script": "rerank_premise_1gpu.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "collect": true
+}

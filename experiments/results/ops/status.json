@@ -138,14 +138,28 @@
     "274094"
    ],
    "skipped": {}
+  },
+  "2026-12-30-cancel-rerank-premise-4gpu": {
+   "at": "2026-12-30T14:27:16",
+   "jobs": [
+    "596163"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 5,
-   "RUNNING": 5
+   "PENDING": 5
   },
   "ended_24h": [
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-30T14:28:01",
+    "exit": "0:0",
+    "jobid": "596163",
+    "name": "rr_premise",
+    "state": "CANCELLED"
+   },
    {
     "elapsed": "00:20:39",
     "end": "2026-12-29T15:14:23",
@@ -193,6 +207,46 @@
     "jobid": "628870",
     "name": "q_2026-12-29d-answer-sampled-lorentz-check",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "14:41:32",
+    "end": "2026-12-30T14:22:13",
+    "exit": "0:0",
+    "jobid": "646894",
+    "name": "q_2026-12-29e-answer-control",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "14:33:43",
+    "end": "2026-12-30T14:12:45",
+    "exit": "0:0",
+    "jobid": "646895",
+    "name": "q_2026-12-29e-answer-exact-flat",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "14:55:11",
+    "end": "2026-12-30T14:26:21",
+    "exit": "0:0",
+    "jobid": "646896",
+    "name": "q_2026-12-29e-answer-exact-lorentz",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "14:38:34",
+    "end": "2026-12-30T14:09:44",
+    "exit": "0:0",
+    "jobid": "646898",
+    "name": "q_2026-12-29e-answer-sampled-flat",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "14:38:48",
+    "end": "2026-12-30T14:09:58",
+    "exit": "0:0",
+    "jobid": "646900",
+    "name": "q_2026-12-29e-answer-sampled-lorentz",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -238,63 +292,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "596163",
-    "name": "rr_premise",
+    "jobid": "671783",
+    "name": "rr_premise1",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "14:30:28",
-    "jobid": "646900",
-    "name": "q_2026-12-29e-answer-sampled-lorentz",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0018",
-    "start": "2026-12-29T23:31:10",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
-   },
-   {
-    "elapsed": "14:30:28",
-    "jobid": "646898",
-    "name": "q_2026-12-29e-answer-sampled-flat",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0092",
-    "start": "2026-12-29T23:31:10",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
-   },
-   {
-    "elapsed": "14:30:28",
-    "jobid": "646896",
-    "name": "q_2026-12-29e-answer-exact-lorentz",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0133",
-    "start": "2026-12-29T23:31:10",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
-   },
-   {
-    "elapsed": "14:22:36",
-    "jobid": "646895",
-    "name": "q_2026-12-29e-answer-exact-flat",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn3433",
-    "start": "2026-12-29T23:39:02",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
-   },
-   {
-    "elapsed": "14:20:57",
-    "jobid": "646894",
-    "name": "q_2026-12-29e-answer-control",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn1226",
-    "start": "2026-12-29T23:40:41",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
+    "time_limit": "3:00:00"
    }
   ]
  },
@@ -511,7 +515,8 @@
   "2026-12-29-replicator-rerank",
   "2026-12-29-rerank-headroom",
   "2026-12-29-rerank-premise",
-  "2026-12-29-reranker-train-audit"
+  "2026-12-29-reranker-train-audit",
+  "2026-12-30-rerank-premise-1gpu"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3317,14 +3322,14 @@
    "waiting_for": null
   },
   "2026-12-29-rerank-premise": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T14:27:16",
+   "finished": "2026-12-30T14:27:16",
    "invalid": null,
    "jobid": "596163",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T11:07:57",
@@ -3343,7 +3348,21 @@
    "submit_error": null,
    "submitted": "2026-12-29T10:27:03",
    "waiting_for": null
+  },
+  "2026-12-30-rerank-premise-1gpu": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "671783",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-30T14:27:16",
+   "waiting_for": null
   }
  },
- "updated": "2026-12-30T14:01:37"
+ "updated": "2026-12-30T14:27:16"
 }

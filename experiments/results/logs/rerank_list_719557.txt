@@ -1,0 +1,57 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+stages: smoke before
+sca -> workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+start (reported SCALAR, final checkpoint): /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+config                                   : config/sca/reranker/P3_listwise.json
+== [smoke] START 20:38:29
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+12/31/2026 20:40:47 - INFO - __main__ -   [RERANK-LIST] step 5375 vision/va: list loss 1.8180, pair loss 1.7053 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.777
+12/31/2026 20:42:13 - INFO - __main__ -   [RERANK-LIST] step 5400 vision/va: list loss 1.8320, pair loss 0.8785 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.736
+12/31/2026 20:43:27 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.3124510943889618, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.060274120420217514, 'loss_ret%tv%ta--finetune_area/total_loss': 0.3727252185344696}
+ 83%|████████▎ | 50/60 [03:01<00:42,  4.24s/it]12/31/2026 20:43:28 - INFO - __main__ -   [SPEED] step 50 of 60: 3.90 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 18.3 GiB
+12/31/2026 20:43:57 - INFO - __main__ -   [RERANK-LIST] step 5425 audio/va: list loss 2.6737, pair loss 0.4297 (unscaled), own clip first in 8.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.928
+100%|██████████| 60/60 [03:39<00:00,  3.55s/it]100%|██████████| 60/60 [03:39<00:00,  3.66s/it]
+12/31/2026 20:44:14 - INFO - __main__ -   [SAVE] final checkpoint at step 60
+[GRAD] trainable tensors with gradient after the first backward: crossattention 48/48, itm_head 6/6
+[HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51
+[LoRA] multimodal_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: r=8, wrapped 48 layers
+[RERANK-LIST] queries per GPU 12, candidates 15, query mix [('audio', 0.2), ('caption', 0.3), ('vision', 0.5)], sets ['va', 'vas'], ambiguous above the 0.990 quantile, 15 per mille of the clips held out
+[RERANK-LIST] step 5369 caption/va: list loss 1.5906, pair loss 1.0524 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.598
+[RERANK-LIST] step 5375 vision/va: list loss 1.8180, pair loss 1.7053 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.777
+[RERANK-LIST] step 5400 vision/va: list loss 1.8320, pair loss 0.8785 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.736
+[RERANK-LIST] step 5425 audio/va: list loss 2.6737, pair loss 0.4297 (unscaled), own clip first in 8.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.928
+[RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+[RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+[RERANK-ONLY] training 888578 parameters in ['crossattention', 'itm_head']; 1375656492 frozen
+[SPEED] step 50 of 60: 3.90 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 18.3 GiB
+list-wise reranker training: tensors that differ between
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+  workdir_pretrain/fixed_p3_smoke/ckpt/model_step_60.pt
+
+itm_head                      6 tensors changed,     593666 parameters
+cross-attention adapters     48 tensors changed,     294912 parameters
+total                        54 tensors,     888578 parameters updated in all
+allowed to train but unchanged: 0 []
+changed outside the ITM head and the cross-attention adapters: 0 []
+missing in one file or reshaped: 1 ['vision_frame_embedding']
+FAILED: the checkpoint is not "the reported first stage with a retrained reranker"
+== [smoke] FAILED: the weight check

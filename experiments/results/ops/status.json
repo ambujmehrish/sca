@@ -247,19 +247,17 @@
     "jobid": "709783",
     "name": "rr_premise1",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:21:05",
+    "end": "2026-12-31T12:08:26",
+    "exit": "0:0",
+    "jobid": "714073",
+    "name": "q_2026-12-31a-episode-oracle",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "505087",
-    "name": "q_2026-12-28a-policy-ceiling",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "229199",
@@ -281,7 +279,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:59:07",
+    "elapsed": "0:00",
+    "jobid": "505087",
+    "name": "q_2026-12-28a-policy-ceiling",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "5:00:36",
     "jobid": "229195",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -3369,5 +3377,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T11:31:51"
+ "updated": "2026-12-31T12:33:13"
 }

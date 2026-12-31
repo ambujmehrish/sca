@@ -8361,3 +8361,8 @@ collector: committed locally (local results (runner))
 2026-12-31T09:49:50 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=4 RUNNING=1
 2026-12-31T09:54:56 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=4 RUNNING=1
 2026-12-31T10:00:04 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=4 RUNNING=1
+2026-12-31T10:05:12 submitted=1 finished=1 collected=1 invalid=0 | cluster: PENDING=4 RUNNING=1
+2026-12-31T10:10:24 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=3 RUNNING=2
+2026-12-31T10:15:30 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=3 RUNNING=2
+2026-12-31T10:20:36 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=3 RUNNING=2
+2026-12-31T10:25:40 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=3 RUNNING=2

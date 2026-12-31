@@ -156,8 +156,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
-   "RUNNING": 1
+   "PENDING": 9
   },
   "ended_24h": [
    {
@@ -231,6 +230,22 @@
     "jobid": "714073",
     "name": "q_2026-12-31a-episode-oracle",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:27:05",
+    "end": "2026-12-31T15:19:05",
+    "exit": "0:0",
+    "jobid": "719399",
+    "name": "q_2026-12-31b-episode-a-flat-pilot",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:17",
+    "end": "2026-12-31T14:48:48",
+    "exit": "0:0",
+    "jobid": "721224",
+    "name": "fact-tripwires",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -246,13 +261,33 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "721224",
-    "name": "fact-tripwires",
+    "jobid": "722952",
+    "name": "fact-wavedec",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1:00:00"
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "722960",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "722958",
+    "name": "fact-eval-base",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -276,10 +311,20 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "722957",
+    "name": "fact-wavedec",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "719401",
     "name": "q_2026-12-31b-episode-a-lorentz-pilot",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "3:00:00"
@@ -293,16 +338,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "44:03",
-    "jobid": "719399",
-    "name": "q_2026-12-31b-episode-a-flat-pilot",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn2891",
-    "start": "2026-12-31T13:52:00",
-    "state": "RUNNING",
-    "time_limit": "3:00:00"
    }
   ]
  },
@@ -3428,5 +3463,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T14:36:01"
+ "updated": "2026-12-31T15:37:54"
 }

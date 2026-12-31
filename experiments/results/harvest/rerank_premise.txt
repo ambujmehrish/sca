@@ -1,0 +1,29 @@
+Reranker premise test on TRAINING clips (no test data, nothing trained).
+checkpoint /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+500 clips sampled (seed 0), each with its 50 mined look-alikes: 51 candidates, 8 frames.
+500 groups scored; 0 dropped because the loader replaced an unreadable clip []
+R@1: the clip's own text ranks the clip first among the 51 (ties count against it).
+For scale (harvest/rerank_headroom.txt): on MSR-VTT the reranker is right on 54.9 of the 92.7% of queries whose clip is among its 50 candidates, i.e. on 59% of them.
+
+query           set   groups | first stage R@1   reranker R@1 | reranker R@5    rr right,    rr wrong, | p(own clip) p(best other)
+                             |                               |                  s1 wrong     s1 right |       mean         mean
+caption         va       500 |            7.2           29.4 |         53.0         24.4          2.2 |      0.898        0.991
+caption         vas      500 |           87.0           97.0 |         98.6         10.2          0.2 |      0.999        0.990
+vision caption  va       500 |           33.6           47.8 |         75.0         18.0          3.8 |      0.888        0.877
+vision caption  vas      500 |           33.6           45.2 |         72.2         16.4          4.8 |      0.869        0.863
+audio caption   va       500 |           14.4           14.4 |         35.8          6.0          6.0 |      0.442        0.656
+audio caption   vas      500 |           13.6           13.2 |         34.4          6.2          6.6 |      0.431        0.670
+
+the three texts of the first groups (to read the task by eye):
+  caption:        The young man is explaining to the camera and showing what he's doing, while someone is reading text, and the speech subtitle reveals that the speaker is trying to understand and practice creating winter power, inspired by their mentor, who told them that it's
+  vision caption: a man is in a gym and he is showing how to do a arm exercises
+  audio caption:  a speech is being recorded.
+
+  caption:        A man with an accent is speaking to friends over music, encouraging them to make a simple outfit stylish.
+  vision caption: a guy is saying something
+  audio caption:  a man is speaking.
+
+  caption:        A man wearing glasses and a suit with a voice effect is being played, and he is talking about painting the spare room.
+  vision caption: advertisement with a man in glasses, wearing a suit and smoking a pipe, and holding another man's hand to his mouth.
+  audio caption:  a voice effect is being played.
+

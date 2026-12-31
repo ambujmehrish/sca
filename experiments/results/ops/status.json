@@ -157,7 +157,7 @@
  "cluster": {
   "counts": {
    "PENDING": 3,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -239,6 +239,14 @@
     "jobid": "683672",
     "name": "q_2026-12-30b-episode-oracle",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:42:22",
+    "end": "2026-12-31T10:48:17",
+    "exit": "0:0",
+    "jobid": "709783",
+    "name": "rr_premise1",
+    "state": "COMPLETED"
    }
   ],
   "squeue": [
@@ -273,7 +281,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:58:03",
+    "elapsed": "3:18:32",
     "jobid": "229195",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -281,16 +289,6 @@
     "start": "2026-12-31T07:32:45",
     "state": "RUNNING",
     "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "24:53",
-    "jobid": "709783",
-    "name": "rr_premise1",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn0200",
-    "start": "2026-12-31T10:05:55",
-    "state": "RUNNING",
-    "time_limit": "3:00:00"
    }
   ]
  },
@@ -3357,19 +3355,19 @@
    "waiting_for": null
   },
   "2026-12-31-rerank-premise-rhyme": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T10:51:11",
+   "finished": "2026-12-31T10:51:11",
    "invalid": null,
    "jobid": "709783",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T10:05:12",
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T10:30:44"
+ "updated": "2026-12-31T10:51:11"
 }

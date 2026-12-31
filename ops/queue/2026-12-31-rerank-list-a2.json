@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-31-rerank-list-a2",
+ "what": "list-wise reranker retraining, part 1 again (the smoke trained fine; my weight check did not know the loader's 2-to-8 frame resampling, fixed): smoke, then held-out before",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "env": {
+  "P3_STAGES": "smoke before"
+ },
+ "collect": true
+}

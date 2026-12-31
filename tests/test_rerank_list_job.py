@@ -108,3 +108,31 @@ def test_queue_accepts_the_retraining_on_rhyme_only():
     assert q.validate(req, req['id'], pathlib.Path(ROOT), set()) == []
     assert q.validate(dict(req, account='IscrC_HYMISS'), req['id'], pathlib.Path(ROOT), set())
     assert q.validate(dict(req, sbatch={'time': '05:00:00'}), req['id'], pathlib.Path(ROOT), set())
+
+
+def test_weight_check_follows_the_loaders_frame_resampling_and_nothing_else():
+    """The reported run stores 2 frame positions; training at 8 frames loads them repeated
+    (nearest). That is not a changed weight -- but a different value in any position is."""
+    base = _state()
+    g = torch.Generator().manual_seed(1)
+    base['vision_frame_embedding'] = torch.randn(1, 2, 4, generator=g)
+    new = {k: v.clone() for k, v in base.items()}
+    for k in ('itm_head.0.weight', XA + 'lora_A', XA + 'lora_B'):
+        new[k] = new[k] + 0.1
+    e = base['vision_frame_embedding']
+    new['vision_frame_embedding'] = torch.cat([e[:, :1].repeat(1, 4, 1), e[:, 1:].repeat(1, 4, 1)], dim=1)
+    lines, rc = ck.render(base, new)
+    assert rc == 0 and any('2 frame positions at the start, 8 here' in l for l in lines)
+    # the same rule the model applies at load
+    import torch.nn.functional as F
+    assert torch.equal(new['vision_frame_embedding'],
+                       F.interpolate(e.permute(0, 2, 1), 8, mode='nearest').permute(0, 2, 1))
+    moved = dict(new)
+    moved['vision_frame_embedding'] = new['vision_frame_embedding'].clone()
+    moved['vision_frame_embedding'][0, 5, 0] += 1e-4
+    lines, rc = ck.render(base, moved)
+    assert rc == 1 and 'vision_frame_embedding' in '\n'.join(lines)
+    # any other reshaped tensor is still refused
+    other = dict(new)
+    other['contra_head_t.weight'] = torch.zeros(4, 8)
+    assert ck.render(base, other)[1] == 1

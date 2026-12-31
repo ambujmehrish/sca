@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-31-rerank-premise-rhyme",
+ "what": "the reranker premise test on one GPU, moved to IscrC_RHYME_0 at the user's request: the HYMISS job waited 19 h on priority; no test data, nothing trained",
+ "script": "rerank_premise_1gpu.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "collect": true
+}

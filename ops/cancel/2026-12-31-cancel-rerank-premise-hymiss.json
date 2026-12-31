@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-31-cancel-rerank-premise-hymiss",
+ "what": "moved to IscrC_RHYME_0 (2026-12-31-rerank-premise-rhyme) at the user's request: job 671783 was still pending on priority after 19 h; running both would spend the GPU hours twice",
+ "requests": [
+  "2026-12-30-rerank-premise-1gpu"
+ ]
+}

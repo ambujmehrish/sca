@@ -192,14 +192,6 @@
     "state": "CANCELLED"
    },
    {
-    "elapsed": "00:03:35",
-    "end": "2026-12-30T19:17:06",
-    "exit": "1:0",
-    "jobid": "680174",
-    "name": "q_2026-12-30a-episode-oracle",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "00:20:52",
     "end": "2026-12-30T20:43:22",
     "exit": "0:0",
@@ -3513,5 +3505,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T18:45:16"
+ "updated": "2026-12-31T19:46:19"
 }

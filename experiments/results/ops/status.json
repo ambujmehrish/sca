@@ -145,6 +145,13 @@
     "596163"
    ],
    "skipped": {}
+  },
+  "2026-12-31-cancel-rerank-premise-hymiss": {
+   "at": "2026-12-31T10:05:12",
+   "jobs": [
+    "671783"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
@@ -200,6 +207,14 @@
     "jobid": "646900",
     "name": "q_2026-12-29e-answer-sampled-lorentz",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-31T10:05:14",
+    "exit": "0:0",
+    "jobid": "671783",
+    "name": "rr_premise1",
+    "state": "CANCELLED"
    },
    {
     "elapsed": "00:03:35",
@@ -259,7 +274,7 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "671783",
+    "jobid": "709783",
     "name": "rr_premise1",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -268,7 +283,7 @@
     "time_limit": "3:00:00"
    },
    {
-    "elapsed": "1:56:36",
+    "elapsed": "2:32:30",
     "jobid": "229195",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -493,7 +508,8 @@
   "2026-12-29-rerank-headroom",
   "2026-12-29-rerank-premise",
   "2026-12-29-reranker-train-audit",
-  "2026-12-30-rerank-premise-1gpu"
+  "2026-12-30-rerank-premise-1gpu",
+  "2026-12-31-rerank-premise-rhyme"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3327,19 +3343,33 @@
    "waiting_for": null
   },
   "2026-12-30-rerank-premise-1gpu": {
+   "collected": "2026-12-31T10:05:12",
+   "finished": "2026-12-31T10:05:12",
+   "invalid": null,
+   "jobid": "671783",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "CANCELLED"
+   ],
+   "submit_error": null,
+   "submitted": "2026-12-30T14:27:16",
+   "waiting_for": null
+  },
+  "2026-12-31-rerank-premise-rhyme": {
    "collected": null,
    "finished": null,
    "invalid": null,
-   "jobid": "671783",
+   "jobid": "709783",
    "post_error": null,
    "post_output_tail": "",
    "states": [
     "PENDING"
    ],
    "submit_error": null,
-   "submitted": "2026-12-30T14:27:16",
+   "submitted": "2026-12-31T10:05:12",
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T09:29:18"
+ "updated": "2026-12-31T10:05:12"
 }

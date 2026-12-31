@@ -118,6 +118,10 @@ def build_optimizer(model, args, checkpoint_optim):
                              'xenc_train_layers and lora_freeze_multimodal from the config.')
         n_train = n_frozen = 0
         kinds = set()
+        listwise = bool(getattr(args.model_cfg, 'rerank_listwise', False))
+        if listwise:
+            # the ITM head and the cross-attention adapters only (model/rerank_list.py)
+            from model.rerank_list import is_listwise_param as is_reranker_param
         for k, v in model.named_parameters():
             v.requires_grad = is_reranker_param(k)
             if v.requires_grad:
@@ -128,6 +132,11 @@ def build_optimizer(model, args, checkpoint_optim):
                 n_frozen += v.numel()
         need = {'crossattention', 'itm_head', 'hidden_trans_vision_multimodal',
                 'hidden_trans_audio_multimodal'}
+        if listwise:
+            need = {'crossattention', 'itm_head'}
+            if kinds != need:
+                raise RuntimeError('rerank_listwise: exactly %s must train, found %s.'
+                                   % (sorted(need), sorted(kinds)))
         if not need <= kinds:
             raise RuntimeError('sca_rerank_only: expected trainable groups %s, found %s -- the '
                                'parameter naming has drifted.' % (sorted(need), sorted(kinds)))

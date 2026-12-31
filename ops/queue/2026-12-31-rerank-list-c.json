@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-31-rerank-list-c",
+ "what": "list-wise reranker retraining, part 3: held-out clips after training, the gate, and only if it passes the five benchmarks at 8 frames with the final checkpoint",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "env": {
+  "P3_STAGES": "after gate eval"
+ },
+ "after": [
+  "2026-12-31-rerank-list-b"
+ ],
+ "collect": true
+}

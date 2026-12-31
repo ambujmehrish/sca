@@ -194,6 +194,34 @@ class SCA(GRAM):
             raise ValueError('itm_condition_keys is only read with sca_rerank_only; the joint '
                              'recipe takes itm_condition_key (one set).')
 
+        # ---- list-wise reranker training (model/rerank_list.py): the reranker's own task --
+        # the right clip first among the first stage's candidates for a short query -- on the
+        # ITM head and the cross-attention adapters alone.
+        self.rerank_listwise = bool(getattr(cfg, 'rerank_listwise', False))
+        if self.rerank_listwise:
+            from model import rerank_list as RL
+            if not self.rerank_only:
+                raise ValueError('rerank_listwise needs sca_rerank_only (the first stage stays frozen).')
+            if not bool(getattr(cfg, 'use_lora', False)) or int(getattr(cfg, 'lora_r_text', 8)) <= 0:
+                raise ValueError('rerank_listwise trains the cross-attention adapters: it needs '
+                                 'use_lora with lora_r_text > 0, as the reported run has.')
+            self.list_mix = RL.check_mix(dict(getattr(cfg, 'rerank_query_mix', None) or {}))
+            self.list_queries = int(getattr(cfg, 'rerank_list_queries', 0))
+            self.list_k = int(getattr(cfg, 'rerank_list_k', 0))
+            self.list_amb_q = float(getattr(cfg, 'rerank_ambiguous_q', 0.0))
+            self.list_holdout = int(getattr(cfg, 'rerank_holdout_per_mille', -1))
+            self.list_seed = int(getattr(cfg, 'rerank_seed', 0))
+            if self.list_queries < 1 or self.list_k < 1 or not 0.5 <= self.list_amb_q < 1 \
+                    or not 0 <= self.list_holdout < 1000:
+                raise ValueError(
+                    'rerank_listwise needs rerank_list_queries >= 1, rerank_list_k >= 1, '
+                    'rerank_ambiguous_q in [0.5, 1) and rerank_holdout_per_mille in 0..999; got '
+                    '%r, %r, %r, %r' % (self.list_queries, self.list_k, self.list_amb_q, self.list_holdout))
+            LOGGER.info('[RERANK-LIST] queries per GPU %d, candidates %d, query mix %s, sets %s, '
+                        'ambiguous above the %.3f quantile, %d per mille of the clips held out'
+                        % (self.list_queries, self.list_k, self.list_mix, self.itm_condition_keys,
+                           self.list_amb_q, self.list_holdout))
+
         # ---- S* semantic targets (built offline by data/semantic_targets.py) ----
         self.s_star_path = os.path.expandvars(getattr(cfg, 's_star_path', '') or '')
         # A3 ablation arm (S* = I) must be requested EXPLICITLY -- it is never a fallback
@@ -294,6 +322,8 @@ class SCA(GRAM):
             batch.raw_captions = [i for j in batch.raw_captions for i in j]
 
         if self.rerank_only:
+            if self.rerank_listwise:
+                return self._forward_rerank_list(batch)
             return self._forward_rerank_only(batch)
 
         loss_dict = {}
@@ -531,6 +561,74 @@ class SCA(GRAM):
         if self.training:
             self.sca_step += 1
         return {'loss_itm': sum(losses) / len(losses)}
+
+    @torch.no_grad()
+    def _query_text_feats(self, batch, feat_key):
+        """Text embeddings of the batch's query texts as the first stage computes them at
+        inference (the text encoder in evaluation mode)."""
+        was = self.multimodal_encoder.training
+        self.multimodal_encoder.eval()
+        try:
+            return self.batch_get(batch, feat_key).float()
+        finally:
+            self.multimodal_encoder.train(was)
+
+    def _forward_rerank_list(self, batch):
+        """One list-wise step (model/rerank_list.py says why and what each part is)."""
+        from model import rerank_list as RL
+        if self.training:
+            self.vision_encoder.eval()
+            self.audio_encoder.eval()
+        step = int(self.sca_step.item())
+        qtype, view = RL.draw(step, self.list_seed, self.list_mix, self.itm_condition_keys)
+        feat_key, tok_key, raw_key = RL.QUERY_KEYS[qtype]
+        if raw_key not in batch.keys():
+            raise ValueError('rerank_query_mix has %r but the batch carries no %s: the training '
+                             'entry does not provide that text.' % (qtype, raw_key))
+        _, z, present, mods = self.stage1_slots(batch)
+        missing = [m for m in view if m not in mods]
+        if missing:
+            raise ValueError('itm_condition_keys has %r but the batch carries no %s (modalities: %s).'
+                             % (view, '/'.join(missing), ''.join(mods)))
+        feat_q = self._query_text_feats(batch, feat_key)                    # (B, d), no gradient
+        rank = dist.get_rank() if dist.is_initialized() else 0
+        B = z.shape[0]
+        dev = z.device
+        cols = torch.tensor([mods.index(m) for m in view], device=dev)
+        own = rank * B + torch.arange(B, device=dev)
+        with torch.no_grad():
+            z_all, pres_all, feat_q_all = _gather(z), _gather(present), _gather(feat_q)
+            sim = self.stage1_scores(feat_q, z_all[:, cols], pres_all[:, cols])     # (B, P)
+            ambiguous, thr = RL.ambiguous_mask(feat_q @ feat_q_all.T, own, self.list_amb_q)
+            eligible = torch.tensor([not RL.is_heldout(i, self.list_holdout) for i in batch.ids],
+                                    device=dev)
+            g = torch.Generator().manual_seed(self.list_seed * 1000003 + step * 64 + rank)
+            rows, cand, valid = RL.build_lists(sim, ambiguous, own, eligible, self.list_queries,
+                                               self.list_k, generator=g)
+        if rows.numel() == 0:
+            raise RuntimeError('list-wise reranker step %d: no query with a usable candidate on rank '
+                               '%d (batch of %d, %d not held out).' % (step, rank, B, int(eligible.sum())))
+        if self.training:
+            self._cross_encoder_to_training_mode()
+        # the clip side is produced by frozen modules: gathered without gradient
+        cond_all = _gather(self.batch_get(batch, 'condition_feats_%s' % view).detach())
+        tokens = self.batch_get(batch, tok_key)
+        Q, L = cand.shape
+        ids = tokens.input_ids[rows].unsqueeze(1).expand(-1, L, -1).reshape(Q * L, -1)
+        att = tokens.attention_mask[rows].unsqueeze(1).expand(-1, L, -1).reshape(Q * L, -1)
+        output = self.multimodal_encoder.bert(input_ids=ids, attention_mask=att,
+                                              encoder_hidden_states=cond_all[cand.reshape(-1)]).last_hidden_state
+        logits = self.itm_head(output[:, 0].half())
+        loss_list, loss_pair, top1 = RL.list_losses(logits, valid)
+        if rank == 0 and (step % 25 == 0 or not getattr(self, '_list_logged', False)):
+            self._list_logged = True
+            LOGGER.info('[RERANK-LIST] step %d %s/%s: list loss %.4f, pair loss %.4f (unscaled), own clip '
+                        'first in %.1f%% of %d lists, %.1f usable candidates per list, text threshold %.3f'
+                        % (step, qtype, view, loss_list.item(), loss_pair.item(), 100 * top1.item(), Q,
+                           valid[:, 1:].float().sum(dim=1).mean().item(), thr))
+        if self.training:
+            self.sca_step += 1
+        return {'loss_list': self.itm_ratio * loss_list, 'loss_itm': self.itm_ratio * loss_pair}
 
     def _itm_loss(self, batch, feat_t32, mu_M_all, feat_t_all, mu_M, tau, rank, bs):
         """GRAM's hard-negative ITM, with negatives sampled from the centroid similarities

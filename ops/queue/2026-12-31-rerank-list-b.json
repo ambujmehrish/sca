@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-31-rerank-list-b",
+ "what": "list-wise reranker retraining, part 2: one epoch (ITM head and cross-attention adapters only, first stage frozen), then the bit-for-bit weight check",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "02:30:00"
+ },
+ "env": {
+  "P3_STAGES": "train"
+ },
+ "after": [
+  "2026-12-31-rerank-list-a"
+ ],
+ "collect": true
+}

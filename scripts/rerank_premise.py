@@ -6,8 +6,15 @@ depend on which of the clip's texts is the query?
 Launched like run.py, with the phase-2 config (the reported model, the training entry, 8 frames):
 
     PREMISE_NB=<neighbours.pt> PREMISE_OUT=<report.txt> [PREMISE_GROUPS=500] [PREMISE_SEED=0] \
+        [PREMISE_HELDOUT=<per mille>] \
         python3 -m torch.distributed.launch ... scripts/rerank_premise.py \
         --config config/sca/reranker/P2_mined_rerank.json --output_dir <dir>
+
+PREMISE_HELDOUT=<n> samples the clips only from the n per mille that list-wise reranker training
+never uses as queries (model/rerank_list.py::is_heldout): run before and after that training, on
+the same clips and the same texts, it says whether the reranker got better on unseen queries.
+The vision and audio caption scored is the clip's FIRST one (the loader draws one of five at
+random, which would differ between two runs).
 
 For each sampled clip the 51 candidates (itself and its look-alikes, the list the 5 Dec training
 used) are scored against three texts of that clip, exactly as an evaluation scores a query:
@@ -41,12 +48,20 @@ VIEWS = ('va', 'vas')
 CHUNK = 17                    # clips per forward pass: a group of 51 in three passes
 
 
+def first_text(anno, key):
+    """The clip's first text under `key` (a list of alternatives or one string), or None."""
+    v = anno.get(key)
+    if isinstance(v, list):
+        v = v[0] if v else None
+    return str(v) if v else None
+
+
 def sample_groups(members, nbrs, n_groups, seed):
     """n_groups anchors drawn without replacement (sorted, so every rank agrees), each with its
     look-alikes: [[anchor, nb1, ..., nbk], ...] as dataset indices."""
     import random
     if n_groups > len(members):
-        raise ValueError('%d groups asked from %d mined clips' % (n_groups, len(members)))
+        raise ValueError('%d groups asked from %d eligible clips' % (n_groups, len(members)))
     anchors = sorted(random.Random(seed).sample(sorted(members), n_groups))
     groups = [[a] + list(nbrs[a]) for a in anchors]
     for g in groups:
@@ -122,7 +137,15 @@ def main():
         dataset = data_registry[d_cfg.type](d_cfg, args)
     want = dataset_ids(dataset)
     members, nbrs = load_neighbours(nb_path, dataset)
-    groups = sample_groups(members, nbrs, n_groups, seed)
+    heldout = os.environ.get('PREMISE_HELDOUT', '')
+    if heldout:
+        from model.rerank_list import is_heldout
+        pool = [i for i in members if is_heldout(want[i], int(heldout))]
+        LOGGER.info('[PREMISE] %d of %d mined clips are held out (%s per mille)' % (len(pool), len(members), heldout))
+    else:
+        pool = members
+    groups = sample_groups(pool, nbrs, n_groups, seed)
+    annos = dataset.annos
     mine = groups[rank::world]
     batches = [g[i:i + CHUNK] for g in mine for i in range(0, len(g), CHUNK)]
     per_group = len(range(0, len(mine[0]), CHUNK))
@@ -183,6 +206,10 @@ def main():
                     if all(c in mods for c in view):
                         acc['cond'][view].append(m.batch_get(batch, 'condition_feats_%s' % view))
                 if part == 0:                  # the anchor is the first clip of the first chunk
+                    for raw_key, anno_key in (('vision_captions', 'vision_cap'), ('audio_captions', 'audio_cap')):
+                        fixed = first_text(annos[batches[b][0]], anno_key)
+                        if raw_key in batch.keys() and fixed is not None:
+                            batch[raw_key][0] = fixed          # not the loader's random one of five
                     for name, feat_key, tok_key, raw_key in QUERIES:
                         if raw_key not in batch.keys():
                             continue
@@ -207,8 +234,11 @@ def main():
                                % (len(all_rows), len(all_dropped), len(groups)))
         head = ['Reranker premise test on TRAINING clips (no test data, nothing trained).',
                 'checkpoint %s' % args.run_cfg.checkpoint,
-                '%d clips sampled (seed %d), each with its 50 mined look-alikes: 51 candidates, %s frames.'
-                % (len(groups), seed, d_cfg['vision_sample_num']),
+                '%d clips sampled (seed %d)%s, each with its 50 mined look-alikes: 51 candidates, %s frames.'
+                % (len(groups), seed,
+                   ' from the %s per mille held out of reranker training' % heldout if heldout else '',
+                   d_cfg['vision_sample_num']),
+                'vision / audio caption: the clip\'s first one.',
                 '%d groups scored; %d dropped because the loader replaced an unreadable clip %s'
                 % (len(all_rows), len(all_dropped), all_dropped[:5]),
                 'R@1: the clip\'s own text ranks the clip first among the 51 (ties count against it).',

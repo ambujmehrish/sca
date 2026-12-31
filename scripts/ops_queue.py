@@ -55,7 +55,9 @@ NEW_RULES_FROM = "2026-12-02"       # request ids (dated) from here on must name
 #                     with the adapter fix. Gradients now pass through the vision encoder, so a
 #                     run is slower than the 3.4 h of the pre-fix T9; 12 h, and it resumes.
 APPROVED_TRAINING = {"rerank_fix.sh": ("IscrC_HYMISS", 6 * 3600),
-                     "retrain_fixed.sh": ("IscrC_HYMISS", 12 * 3600)}
+                     "retrain_fixed.sh": ("IscrC_HYMISS", 12 * 3600),
+                     # list-wise reranker retraining, approved 31 Dec 2026 ("Go, on RHYME_0")
+                     "rerank_list.sh": ("IscrC_RHYME_0", 4 * 3600)}
 EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind_authors.sh",
                 "hypergram_eval.sh", "frameset_eval.sh", "b_grid_eval.sh", "missing_eval.sh",
                 "pmrl_released.sh",

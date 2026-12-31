@@ -156,8 +156,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12,
-   "RUNNING": 1
+   "PENDING": 12
   },
   "ended_24h": [
    {
@@ -238,6 +237,14 @@
     "exit": "0:0",
     "jobid": "721224",
     "name": "fact-tripwires",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:18:54",
+    "end": "2027-01-01T00:42:22",
+    "exit": "0:0",
+    "jobid": "725705",
+    "name": "q_2026-12-31c-episode-a-flat-pilot",
     "state": "COMPLETED"
    }
   ],
@@ -361,16 +368,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "27:45",
-    "jobid": "725705",
-    "name": "q_2026-12-31c-episode-a-flat-pilot",
-    "nodes": "1",
-    "reason_or_nodelist": "lrdn1944",
-    "start": "2026-12-31T23:23:28",
-    "state": "RUNNING",
-    "time_limit": "3:00:00"
    }
   ]
  },
@@ -3541,5 +3538,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T23:51:12"
+ "updated": "2027-01-01T00:52:33"
 }

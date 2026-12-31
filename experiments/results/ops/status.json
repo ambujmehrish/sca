@@ -255,7 +255,7 @@
     "name": "rerank_list",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T17:43:53",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -375,7 +375,7 @@
     "name": "q_2026-12-31b-episode-a-lorentz-pilot",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T17:43:53",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -3513,5 +3513,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T17:43:49"
+ "updated": "2026-12-31T18:45:16"
 }

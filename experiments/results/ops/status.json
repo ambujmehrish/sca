@@ -365,7 +365,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "10:27",
+    "elapsed": "1:12:17",
     "jobid": "719401",
     "name": "q_2026-12-31b-episode-a-lorentz-pilot",
     "nodes": "1",
@@ -3543,5 +3543,5 @@
    "waiting_for": null
   }
  },
- "updated": "2026-12-31T21:48:03"
+ "updated": "2026-12-31T22:49:54"
 }

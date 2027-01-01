@@ -1,0 +1,19 @@
+data switch check: DATA_ROOT /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset -> /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset
+
+link    /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k -> /leonardo_work/IscrC_HYMISS/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k (created)
+training     vision 150154 clips, 137656 with a file in the copy, 0 differ from scratch
+training     audio  150154 clips, 137636 with a file in the copy, 0 differ from scratch
+msrvtt       vision   1000 clips,   1000 with a file in the copy, 0 differ from scratch
+msrvtt       audio    1000 clips,   1000 with a file in the copy, 0 differ from scratch
+didemo       vision   1003 clips,   1003 with a file in the copy, 0 differ from scratch
+didemo       audio    1003 clips,   1003 with a file in the copy, 0 differ from scratch
+activitynet  vision   4916 clips,   4916 with a file in the copy, 0 differ from scratch
+activitynet  audio    4916 clips,   4684 with a file in the copy, 0 differ from scratch
+vatex        vision    431 clips,    431 with a file in the copy, 0 differ from scratch
+vatex        audio     431 clips,    431 with a file in the copy, 0 differ from scratch
+audiocaps    vision ${WORK_ROOT}/sca_data/AudioCaps_reenc/videos: not under DATA_ROOT, the switch does not move it
+audiocaps    audio  ${WORK_ROOT}/sca_data/AudioCaps_reenc/audios: not under DATA_ROOT, the switch does not move it
+
+COPIES COMPLETE: every clip the reranker training and the five evaluations read is in the copy.
+Nothing was switched. To read from the copy, put this line in sca_env.rc:
+  export DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset

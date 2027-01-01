@@ -156,8 +156,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 11,
-   "RUNNING": 1
+   "PENDING": 11
   },
   "ended_24h": [
    {
@@ -182,22 +181,6 @@
     "exit": "0:0",
     "jobid": "229199",
     "name": "fact-eval-base",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-31T10:05:14",
-    "exit": "0:0",
-    "jobid": "671783",
-    "name": "rr_premise1",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:42:22",
-    "end": "2026-12-31T10:48:17",
-    "exit": "0:0",
-    "jobid": "709783",
-    "name": "rr_premise1",
     "state": "COMPLETED"
    },
    {
@@ -254,6 +237,14 @@
     "exit": "0:0",
     "jobid": "739128",
     "name": "rerank_list",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:55:55",
+    "end": "2027-01-01T10:49:12",
+    "exit": "0:0",
+    "jobid": "752124",
+    "name": "data_switch",
     "state": "COMPLETED"
    }
   ],
@@ -367,16 +358,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "10:16",
-    "jobid": "752124",
-    "name": "data_switch",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2027-01-01T09:53:17",
-    "state": "RUNNING",
-    "time_limit": "1:00:00"
    }
   ]
  },
@@ -3548,19 +3529,19 @@
    "waiting_for": null
   },
   "2027-01-01-check-data-switch": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T10:49:36",
+   "finished": "2027-01-01T10:49:36",
    "invalid": null,
    "jobid": "752124",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2027-01-01T09:53:10",
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T10:03:24"
+ "updated": "2027-01-01T10:49:36"
 }

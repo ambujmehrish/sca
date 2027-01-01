@@ -1,0 +1,13 @@
+{
+ "id": "2027-01-01-audio-farms-copy",
+ "what": "CPU: rebuild the audio symlink farms that PMRL's and HyperGRAM's own loaders need, under the new DATA_ROOT (only matters if a baseline is evaluated again)",
+ "script": "build_audio_farms.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "after": [
+  "2027-01-01-check-data-switch-2"
+ ],
+ "collect": true
+}

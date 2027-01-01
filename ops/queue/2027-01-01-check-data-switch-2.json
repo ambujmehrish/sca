@@ -1,0 +1,10 @@
+{
+ "id": "2027-01-01-check-data-switch-2",
+ "what": "CPU, read-only: confirm the jobs now see DATA_ROOT on the WORK copy (user switched sca_env.rc) and that every file the reranker training and the five evaluations read is there",
+ "script": "check_data_switch.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "collect": true
+}

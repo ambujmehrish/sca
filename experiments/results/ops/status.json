@@ -152,11 +152,20 @@
     "671783"
    ],
    "skipped": {}
+  },
+  "2027-01-01-cancel-premature-switch-checks": {
+   "at": "2027-01-01T18:23:47",
+   "jobs": [
+    "764554",
+    "764555"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 11,
+   "COMPLETING": 1,
+   "PENDING": 14,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -199,6 +208,14 @@
     "jobid": "752124",
     "name": "data_switch",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:42",
+    "end": "2027-01-01T18:23:56",
+    "exit": "0:0",
+    "jobid": "764554",
+    "name": "data_switch",
+    "state": "CANCELLED"
    }
   ],
   "squeue": [
@@ -313,7 +330,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "7:15:55",
+    "elapsed": "7:26:22",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -323,7 +340,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:15:55",
+    "elapsed": "7:26:22",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -331,6 +348,46 @@
     "start": "2027-01-01T10:57:36",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "4:42",
+    "jobid": "764554",
+    "name": "data_switch",
+    "nodes": "1",
+    "reason_or_nodelist": "login08",
+    "start": "2027-01-01T18:19:14",
+    "state": "COMPLETING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "764702",
+    "name": "switch_root",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "15:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "764706",
+    "name": "audio_farms",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "764705",
+    "name": "data_switch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
    }
   ]
  },
@@ -556,7 +613,12 @@
   "2026-12-31-rerank-list-c",
   "2026-12-31-rerank-list-c2",
   "2026-12-31-rerank-premise-rhyme",
-  "2027-01-01-check-data-switch"
+  "2027-01-01-audio-farms-copy",
+  "2027-01-01-audio-farms-copy-2",
+  "2027-01-01-check-data-switch",
+  "2027-01-01-check-data-switch-2",
+  "2027-01-01-check-data-switch-3",
+  "2027-01-01-switch-data-root"
  ],
  "requests": {
   "2026-11-18-audit-vatex": {
@@ -3501,6 +3563,34 @@
    "submitted": "2026-12-31T10:05:12",
    "waiting_for": null
   },
+  "2027-01-01-audio-farms-copy": {
+   "collected": "2027-01-01T18:23:47",
+   "finished": "2027-01-01T18:23:47",
+   "invalid": null,
+   "jobid": "764555",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "CANCELLED"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T18:18:43",
+   "waiting_for": null
+  },
+  "2027-01-01-audio-farms-copy-2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "764706",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T18:23:47",
+   "waiting_for": null
+  },
   "2027-01-01-check-data-switch": {
    "collected": "2027-01-01T10:49:36",
    "finished": "2027-01-01T10:49:36",
@@ -3514,7 +3604,49 @@
    "submit_error": null,
    "submitted": "2027-01-01T09:53:10",
    "waiting_for": null
+  },
+  "2027-01-01-check-data-switch-2": {
+   "collected": "2027-01-01T18:23:47",
+   "finished": "2027-01-01T18:23:47",
+   "invalid": null,
+   "jobid": "764554",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "CANCELLED"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T18:18:43",
+   "waiting_for": null
+  },
+  "2027-01-01-check-data-switch-3": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "764705",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T18:23:47",
+   "waiting_for": null
+  },
+  "2027-01-01-switch-data-root": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "764702",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T18:23:47",
+   "waiting_for": null
   }
  },
- "updated": "2027-01-01T18:13:30"
+ "updated": "2027-01-01T18:23:47"
 }

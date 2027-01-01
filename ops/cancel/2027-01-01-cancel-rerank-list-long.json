@@ -1,0 +1,8 @@
+{
+ "id": "2027-01-01-cancel-rerank-list-long",
+ "what": "the 2.5-hour training job (739129) waited over 24 h on priority; replaced by one-hour jobs (rerank-list-s1, s2, d1, d2), same recipe; running both would train twice in one directory",
+ "requests": [
+  "2026-12-31-rerank-list-b2",
+  "2026-12-31-rerank-list-c2"
+ ]
+}

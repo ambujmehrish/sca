@@ -1,0 +1,17 @@
+{
+ "id": "2027-01-01-rerank-list-s2",
+ "what": "list-wise reranker retraining: resumes the epoch at the saved step and finishes it, then the bit-for-bit weight check",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "env": {
+  "P3_STAGES": "train",
+  "P3_SEGMENT_MINUTES": "50"
+ },
+ "after": [
+  "2027-01-01-rerank-list-s1"
+ ],
+ "collect": true
+}

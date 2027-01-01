@@ -1,0 +1,16 @@
+{
+ "id": "2027-01-01-rerank-list-d1",
+ "what": "list-wise reranker retraining: the retrained model on the same 1,000 held-out clips, then the gate (no benchmark is read)",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "env": {
+  "P3_STAGES": "after gate"
+ },
+ "after": [
+  "2027-01-01-rerank-list-s2"
+ ],
+ "collect": true
+}

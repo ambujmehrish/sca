@@ -1,0 +1,14 @@
+{
+ "id": "2027-01-01-rerank-list-s1",
+ "what": "list-wise reranker retraining, training in 1-hour jobs (the 2.5-hour job has waited 24 h in the queue): first 50 minutes of the epoch, state saved",
+ "script": "rerank_list.sh",
+ "account": "IscrC_RHYME_0",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "env": {
+  "P3_STAGES": "train",
+  "P3_SEGMENT_MINUTES": "50"
+ },
+ "collect": true
+}

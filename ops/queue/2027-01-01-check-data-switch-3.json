@@ -1,0 +1,13 @@
+{
+ "id": "2027-01-01-check-data-switch-3",
+ "what": "CPU, read-only: after the switch, confirm from inside a job that DATA_ROOT is the WORK copy and every file the reranker training and the five evaluations read is there",
+ "script": "check_data_switch.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "after": [
+  "2027-01-01-switch-data-root"
+ ],
+ "collect": true
+}

@@ -1,0 +1,8 @@
+{
+ "id": "2027-01-01-cancel-premature-switch-checks",
+ "what": "queued on the user's first message that DATA_ROOT was switched; it was not. Replaced by the chain switch -> check -> audio farms",
+ "requests": [
+  "2027-01-01-check-data-switch-2",
+  "2027-01-01-audio-farms-copy"
+ ]
+}

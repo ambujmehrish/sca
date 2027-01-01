@@ -161,14 +161,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:27:05",
-    "end": "2026-12-31T15:19:05",
-    "exit": "0:0",
-    "jobid": "719399",
-    "name": "q_2026-12-31b-episode-a-flat-pilot",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:25:27",
     "end": "2026-12-31T23:03:05",
     "exit": "0:0",
@@ -321,7 +313,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "4:12:19",
+    "elapsed": "5:13:52",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -331,7 +323,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:12:19",
+    "elapsed": "5:13:52",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -3524,5 +3516,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T15:09:54"
+ "updated": "2027-01-01T16:11:25"
 }

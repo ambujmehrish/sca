@@ -177,14 +177,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:07:03",
-    "end": "2026-12-31T20:45:24",
-    "exit": "1:0",
-    "jobid": "719557",
-    "name": "rerank_list",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "01:18:54",
     "end": "2027-01-01T00:42:22",
     "exit": "0:0",
@@ -373,7 +365,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "9:17:55",
+    "elapsed": "10:19:39",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -383,7 +375,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:17:55",
+    "elapsed": "10:19:39",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -3651,5 +3643,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T20:15:27"
+ "updated": "2027-01-01T21:17:13"
 }

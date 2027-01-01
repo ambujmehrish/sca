@@ -185,14 +185,6 @@
     "state": "FAILED"
    },
    {
-    "elapsed": "00:09:17",
-    "end": "2026-12-31T14:48:48",
-    "exit": "0:0",
-    "jobid": "721224",
-    "name": "fact-tripwires",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:18:54",
     "end": "2027-01-01T00:42:22",
     "exit": "0:0",
@@ -329,7 +321,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:11:17",
+    "elapsed": "4:12:19",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -339,7 +331,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:11:17",
+    "elapsed": "4:12:19",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -3532,5 +3524,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T14:08:48"
+ "updated": "2027-01-01T15:09:54"
 }

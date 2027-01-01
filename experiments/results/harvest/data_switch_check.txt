@@ -1,6 +1,7 @@
-data switch check: DATA_ROOT /leonardo_scratch/large/userexternal/anag0000/Multimodal_HyperGraph_Dataset -> /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset
+data switch check: DATA_ROOT /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset -> /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset
 
-link    /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k -> /leonardo_work/IscrC_HYMISS/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k (created)
+DATA_ROOT already is /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset: the check compares the copy with itself
+link    /leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k -> /leonardo_work/IscrC_HYMISS/sca_data/Multimodal_HyperGraph_Dataset/vast27m_150k (already there)
 training     vision 150154 clips, 137656 with a file in the copy, 0 differ from scratch
 training     audio  150154 clips, 137636 with a file in the copy, 0 differ from scratch
 msrvtt       vision   1000 clips,   1000 with a file in the copy, 0 differ from scratch

@@ -165,7 +165,7 @@
  "cluster": {
   "counts": {
    "PENDING": 11,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -230,6 +230,14 @@
     "exit": "0:0",
     "jobid": "764705",
     "name": "data_switch",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:27",
+    "end": "2027-01-01T18:33:01",
+    "exit": "0:0",
+    "jobid": "764706",
+    "name": "audio_farms",
     "state": "COMPLETED"
    }
   ],
@@ -345,7 +353,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "7:31:34",
+    "elapsed": "7:36:40",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -355,7 +363,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:31:34",
+    "elapsed": "7:36:40",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -363,16 +371,6 @@
     "start": "2027-01-01T10:57:36",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:36",
-    "jobid": "764706",
-    "name": "audio_farms",
-    "nodes": "1",
-    "reason_or_nodelist": "login08",
-    "start": "2027-01-01T18:28:34",
-    "state": "RUNNING",
-    "time_limit": "1:00:00"
    }
   ]
  },
@@ -3563,14 +3561,14 @@
    "waiting_for": null
   },
   "2027-01-01-audio-farms-copy-2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T18:34:16",
+   "finished": "2027-01-01T18:34:16",
    "invalid": null,
    "jobid": "764706",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2027-01-01T18:23:47",
@@ -3633,5 +3631,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T18:29:09"
+ "updated": "2027-01-01T18:34:16"
 }

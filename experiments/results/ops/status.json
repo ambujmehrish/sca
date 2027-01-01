@@ -160,11 +160,19 @@
     "764555"
    ],
    "skipped": {}
+  },
+  "2027-01-01-cancel-rerank-list-long": {
+   "at": "2027-01-01T22:18:10",
+   "jobs": [
+    "739129",
+    "739130"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 13,
+   "PENDING": 15,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -191,6 +199,14 @@
     "jobid": "739128",
     "name": "rerank_list",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2027-01-01T22:19:04",
+    "exit": "0:0",
+    "jobid": "739129",
+    "name": "rerank_list",
+    "state": "CANCELLED"
    },
    {
     "elapsed": "00:55:55",
@@ -256,13 +272,43 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "739129",
+    "jobid": "773050",
+    "name": "rerank_list",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "773019",
+    "name": "rerank_list",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "773016",
     "name": "rerank_list",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "2:30:00"
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "773056",
+    "name": "rerank_list",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -306,16 +352,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "739130",
-    "name": "rerank_list",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "3:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "725684",
     "name": "fact-wavedec",
     "nodes": "1",
@@ -340,7 +376,7 @@
     "name": "q_2027-01-02a-episode-a-lorentz-ce-pilot",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2027-01-01T22:19:05",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -350,7 +386,7 @@
     "name": "q_2027-01-02a-episode-a-flat-ce-pilot",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2027-01-01T22:19:05",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -360,12 +396,12 @@
     "name": "q_2026-12-28a-policy-ceiling",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2027-01-01T22:19:05",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "10:19:39",
+    "elapsed": "11:21:29",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -375,7 +411,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:19:39",
+    "elapsed": "11:21:29",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -613,6 +649,10 @@
   "2027-01-01-check-data-switch",
   "2027-01-01-check-data-switch-2",
   "2027-01-01-check-data-switch-3",
+  "2027-01-01-rerank-list-d1",
+  "2027-01-01-rerank-list-d2",
+  "2027-01-01-rerank-list-s1",
+  "2027-01-01-rerank-list-s2",
   "2027-01-01-switch-data-root"
  ],
  "requests": {
@@ -3503,14 +3543,14 @@
    "waiting_for": null
   },
   "2026-12-31-rerank-list-b2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T22:18:10",
+   "finished": "2027-01-01T22:18:10",
    "invalid": null,
    "jobid": "739129",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T21:32:53",
@@ -3531,14 +3571,14 @@
    "waiting_for": null
   },
   "2026-12-31-rerank-list-c2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T22:18:10",
+   "finished": "2027-01-01T22:18:10",
    "invalid": null,
    "jobid": "739130",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T21:32:53",
@@ -3628,6 +3668,62 @@
    "submitted": "2027-01-01T18:23:47",
    "waiting_for": null
   },
+  "2027-01-01-rerank-list-d1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "773050",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T22:18:10",
+   "waiting_for": null
+  },
+  "2027-01-01-rerank-list-d2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "773056",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T22:18:10",
+   "waiting_for": null
+  },
+  "2027-01-01-rerank-list-s1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "773016",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T22:18:10",
+   "waiting_for": null
+  },
+  "2027-01-01-rerank-list-s2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "773019",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [
+    "PENDING"
+   ],
+   "submit_error": null,
+   "submitted": "2027-01-01T22:18:10",
+   "waiting_for": null
+  },
   "2027-01-01-switch-data-root": {
    "collected": "2027-01-01T18:29:09",
    "finished": "2027-01-01T18:29:09",
@@ -3643,5 +3739,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T21:17:13"
+ "updated": "2027-01-01T22:18:10"
 }

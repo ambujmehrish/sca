@@ -74,7 +74,7 @@ EVAL_SCRIPTS = {"frames_parity.sh", "rerank_swap.sh", "tva_parity.sh", "barybind
                 "preserve_data.sh", "fusion_diag.sh", "rerank_headroom.sh",
                 "replicator_rerank.sh", "reranker_train_audit.sh",
                 "rerank_premise.sh", "preserve_train_media.sh",
-                "rerank_premise_1gpu.sh"}
+                "rerank_premise_1gpu.sh", "check_data_switch.sh"}
 EVAL_MAX_S = 6 * 3600
 MAX_GPUS_PER_NODE = 4
 MAX_TIME_S = 24 * 3600

@@ -1,0 +1,10 @@
+{
+ "id": "2027-01-01-check-data-switch",
+ "what": "CPU, read-only: do the preserved copies (test clips on WORK, training set on HYMISS work) hold every file the jobs read, same sizes as scratch; links the two copies under one root",
+ "script": "check_data_switch.sh",
+ "account": "IscrC_HYMISS",
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "collect": true
+}

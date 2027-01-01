@@ -353,7 +353,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "7:36:40",
+    "elapsed": "8:17:06",
     "jobid": "753081",
     "name": "q_2027-01-01a-episode-a-lorentz",
     "nodes": "1",
@@ -363,7 +363,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:36:40",
+    "elapsed": "8:17:06",
     "jobid": "753077",
     "name": "q_2027-01-01a-episode-a-flat",
     "nodes": "1",
@@ -3631,5 +3631,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-01T18:34:16"
+ "updated": "2027-01-01T19:14:41"
 }

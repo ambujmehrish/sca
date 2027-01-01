@@ -1,0 +1,5 @@
+before: DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset
+unchanged: /leonardo_work/AIFAC_S07_041/sca_env.rc already sets DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset
+after : DATA_ROOT=/leonardo_work/AIFAC_S07_041/sca_data/Multimodal_HyperGraph_Dataset (as a new job sees it)
+SWITCH OK
+EXIT=0 DONE 18:24:43

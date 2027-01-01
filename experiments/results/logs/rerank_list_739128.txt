@@ -1,0 +1,120 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+stages: smoke before
+   (workdir_pretrain/fixed_p3_listwise was claimed by job 719557, which is no longer queued -- taking it over)
+sca -> workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+start (reported SCALAR, final checkpoint): /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+config                                   : config/sca/reranker/P3_listwise.json
+== [smoke] START 02:07:01
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+  2%|▏         | 1/60 [00:06<06:28,  6.58s/it]/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+/leonardo_work/AIFAC_S07_041/sca/utils/build_optimizer.py:332: UserWarning: This overload of add_ is deprecated:
+	add_(Number alpha, Tensor other)
+Consider using one of the following signatures instead:
+	add_(Tensor other, *, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  exp_avg.mul_(beta1).add_(1.0 - beta1, grad)
+01/01/2027 02:09:28 - INFO - __main__ -   [RERANK-LIST] step 5375 vision/va: list loss 1.8180, pair loss 1.7053 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.777
+01/01/2027 02:10:48 - INFO - __main__ -   [RERANK-LIST] step 5400 vision/va: list loss 1.8320, pair loss 0.8785 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.736
+01/01/2027 02:12:00 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.3124510943889618, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.060274120420217514, 'loss_ret%tv%ta--finetune_area/total_loss': 0.3727252185344696}
+ 83%|████████▎ | 50/60 [02:52<00:32,  3.22s/it]01/01/2027 02:12:01 - INFO - __main__ -   [SPEED] step 50 of 60: 4.05 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 18.3 GiB
+01/01/2027 02:12:30 - INFO - __main__ -   [RERANK-LIST] step 5425 audio/va: list loss 2.6737, pair loss 0.4297 (unscaled), own clip first in 8.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.928
+100%|██████████| 60/60 [03:38<00:00,  5.43s/it]100%|██████████| 60/60 [03:38<00:00,  3.64s/it]
+01/01/2027 02:12:55 - INFO - __main__ -   [SAVE] final checkpoint at step 60
+[GRAD] trainable tensors with gradient after the first backward: crossattention 48/48, itm_head 6/6
+[HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51
+[LoRA] multimodal_encoder: 24 of 24 adapter B tensors received gradient
+[LoRA] multimodal_encoder: r=8, wrapped 48 layers
+[RERANK-LIST] queries per GPU 12, candidates 15, query mix [('audio', 0.2), ('caption', 0.3), ('vision', 0.5)], sets ['va', 'vas'], ambiguous above the 0.990 quantile, 15 per mille of the clips held out
+[RERANK-LIST] step 5369 caption/va: list loss 1.5906, pair loss 1.0524 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.598
+[RERANK-LIST] step 5375 vision/va: list loss 1.8180, pair loss 1.7053 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.777
+[RERANK-LIST] step 5400 vision/va: list loss 1.8320, pair loss 0.8785 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.736
+[RERANK-LIST] step 5425 audio/va: list loss 2.6737, pair loss 0.4297 (unscaled), own clip first in 8.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.928
+[RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+[RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+[RERANK-ONLY] training 888578 parameters in ['crossattention', 'itm_head']; 1375656492 frozen
+[SPEED] step 50 of 60: 4.05 s/step over the last 25 steps, 0.01 h of training steps left, peak GPU memory 18.3 GiB
+list-wise reranker training: tensors that differ between
+  /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+  workdir_pretrain/fixed_p3_smoke/ckpt/model_step_60.pt
+
+itm_head                      6 tensors changed,     593666 parameters
+cross-attention adapters     48 tensors changed,     294912 parameters
+total                        54 tensors,     888578 parameters updated in all
+allowed to train but unchanged: 0 []
+changed outside the ITM head and the cross-attention adapters: 0 []
+missing in one file or reshaped: 0 []
+vision_frame_embedding: stored for 2 frame positions at the start, 8 here (resampled by the loader); compared after the same resampling
+OK: every first-stage weight is bit-identical to the reported model
+== [smoke] OK 02:13:56
+== [before] START 02:13:56
+R@1: the clip's own text ranks the clip first among the 51 (ties count against it).
+For scale (harvest/rerank_headroom.txt): on MSR-VTT the reranker is right on 54.9 of the 92.7% of queries whose clip is among its 50 candidates, i.e. on 59% of them.
+
+query           set   groups | first stage R@1   reranker R@1 | reranker R@5    rr right,    rr wrong, | p(own clip) p(best other)
+                             |                               |                  s1 wrong     s1 right |       mean         mean
+caption         va      1000 |            8.3           27.4 |         49.4         20.8          1.7 |      0.886        0.991
+caption         vas     1000 |           84.9           95.9 |         98.3         11.1          0.1 |      0.996        0.991
+vision caption  va      1000 |           33.9           44.5 |         69.0         14.7          4.1 |      0.874        0.879
+vision caption  vas     1000 |           34.3           43.1 |         68.4         14.2          5.4 |      0.856        0.864
+audio caption   va      1000 |           11.4           12.8 |         34.0          7.6          6.2 |      0.454        0.665
+audio caption   vas     1000 |            9.7           12.9 |         34.4          8.6          5.4 |      0.428        0.670
+
+the three texts of the first groups (to read the task by eye):
+  caption:        Luckily, in 1987 when Franklin was born, his parents did not immediately kill him, as his mother was dressed as a clown and someone was saying 'you've had a nice time.'
+  vision caption: a lady is holding a baby wearing a clown costume, holding the baby's hands and the baby is painted red and white.
+  audio caption:  someone is saying " you't have a nice time.
+
+  caption:        A man is demonstrating how to play a soft flute by changing the intensity of his breathing, causing the flute to become louder and softer, and sharper and flatter.
+  vision caption: a woman is demonstrating how to use a play softer to help her do her.
+  audio caption:  male voice is speaking.
+
+  caption:        We will do this now, the first problem. Sometimes you have to get out of the woods, sometimes where you are at where you are in in life in your in your situation.
+  vision caption: a man is giving a lecture
+  audio caption:  a voice is being recorded.
+
+Reranker premise test on TRAINING clips (no test data, nothing trained).
+checkpoint /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+1000 clips sampled (seed 0) from the 15 per mille held out of reranker training, each with its 50 mined look-alikes: 51 candidates, 8 frames.
+vision / audio caption: the clip's first one.
+1000 groups scored; 0 dropped because the loader replaced an unreadable clip []
+R@1: the clip's own text ranks the clip first among the 51 (ties count against it).
+For scale (harvest/rerank_headroom.txt): on MSR-VTT the reranker is right on 54.9 of the 92.7% of queries whose clip is among its 50 candidates, i.e. on 59% of them.
+
+query           set   groups | first stage R@1   reranker R@1 | reranker R@5    rr right,    rr wrong, | p(own clip) p(best other)
+                             |                               |                  s1 wrong     s1 right |       mean         mean
+caption         va      1000 |            8.3           27.4 |         49.4         20.8          1.7 |      0.886        0.991
+caption         vas     1000 |           84.9           95.9 |         98.3         11.1          0.1 |      0.996        0.991
+vision caption  va      1000 |           33.9           44.5 |         69.0         14.7          4.1 |      0.874        0.879
+vision caption  vas     1000 |           34.3           43.1 |         68.4         14.2          5.4 |      0.856        0.864
+audio caption   va      1000 |           11.4           12.8 |         34.0          7.6          6.2 |      0.454        0.665
+audio caption   vas     1000 |            9.7           12.9 |         34.4          8.6          5.4 |      0.428        0.670
+
+the three texts of the first groups (to read the task by eye):
+  caption:        Luckily, in 1987 when Franklin was born, his parents did not immediately kill him, as his mother was dressed as a clown and someone was saying 'you've had a nice time.'
+  vision caption: a lady is holding a baby wearing a clown costume, holding the baby's hands and the baby is painted red and white.
+  audio caption:  someone is saying " you't have a nice time.
+
+  caption:        A man is demonstrating how to play a soft flute by changing the intensity of his breathing, causing the flute to become louder and softer, and sharper and flatter.
+  vision caption: a woman is demonstrating how to use a play softer to help her do her.
+  audio caption:  male voice is speaking.
+
+  caption:        We will do this now, the first problem. Sometimes you have to get out of the woods, sometimes where you are at where you are in in life in your in your situation.
+  vision caption: a man is giving a lecture
+  audio caption:  a voice is being recorded.
+
+== [before] OK 02:42:28
+== [train] not in this job
+== [after] not in this job
+== [eval] not in this job
+EXIT=0 DONE 02:42:28

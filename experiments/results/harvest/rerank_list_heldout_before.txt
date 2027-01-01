@@ -1,0 +1,30 @@
+Reranker premise test on TRAINING clips (no test data, nothing trained).
+checkpoint /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+1000 clips sampled (seed 0) from the 15 per mille held out of reranker training, each with its 50 mined look-alikes: 51 candidates, 8 frames.
+vision / audio caption: the clip's first one.
+1000 groups scored; 0 dropped because the loader replaced an unreadable clip []
+R@1: the clip's own text ranks the clip first among the 51 (ties count against it).
+For scale (harvest/rerank_headroom.txt): on MSR-VTT the reranker is right on 54.9 of the 92.7% of queries whose clip is among its 50 candidates, i.e. on 59% of them.
+
+query           set   groups | first stage R@1   reranker R@1 | reranker R@5    rr right,    rr wrong, | p(own clip) p(best other)
+                             |                               |                  s1 wrong     s1 right |       mean         mean
+caption         va      1000 |            8.3           27.4 |         49.4         20.8          1.7 |      0.886        0.991
+caption         vas     1000 |           84.9           95.9 |         98.3         11.1          0.1 |      0.996        0.991
+vision caption  va      1000 |           33.9           44.5 |         69.0         14.7          4.1 |      0.874        0.879
+vision caption  vas     1000 |           34.3           43.1 |         68.4         14.2          5.4 |      0.856        0.864
+audio caption   va      1000 |           11.4           12.8 |         34.0          7.6          6.2 |      0.454        0.665
+audio caption   vas     1000 |            9.7           12.9 |         34.4          8.6          5.4 |      0.428        0.670
+
+the three texts of the first groups (to read the task by eye):
+  caption:        Luckily, in 1987 when Franklin was born, his parents did not immediately kill him, as his mother was dressed as a clown and someone was saying 'you've had a nice time.'
+  vision caption: a lady is holding a baby wearing a clown costume, holding the baby's hands and the baby is painted red and white.
+  audio caption:  someone is saying " you't have a nice time.
+
+  caption:        A man is demonstrating how to play a soft flute by changing the intensity of his breathing, causing the flute to become louder and softer, and sharper and flatter.
+  vision caption: a woman is demonstrating how to use a play softer to help her do her.
+  audio caption:  male voice is speaking.
+
+  caption:        We will do this now, the first problem. Sometimes you have to get out of the woods, sometimes where you are at where you are in in life in your in your situation.
+  vision caption: a man is giving a lecture
+  audio caption:  a voice is being recorded.
+

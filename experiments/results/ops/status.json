@@ -200,38 +200,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:04:42",
-    "end": "2027-01-01T18:23:56",
-    "exit": "0:0",
-    "jobid": "764554",
-    "name": "data_switch",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:10",
-    "end": "2027-01-01T18:24:45",
-    "exit": "0:0",
-    "jobid": "764702",
-    "name": "switch_root",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:02:23",
-    "end": "2027-01-01T18:28:00",
-    "exit": "0:0",
-    "jobid": "764705",
-    "name": "data_switch",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:27",
-    "end": "2027-01-01T18:33:01",
-    "exit": "0:0",
-    "jobid": "764706",
-    "name": "audio_farms",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:22:24",
     "end": "2027-01-02T10:06:37",
     "exit": "0:0",
@@ -3744,5 +3712,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-02T17:49:06"
+ "updated": "2027-01-02T18:50:39"
 }

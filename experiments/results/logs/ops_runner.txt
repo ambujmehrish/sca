@@ -8829,3 +8829,9 @@ collector: committed locally (local results (runner))
 2027-01-02T01:38:36 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=3
 2027-01-02T01:43:40 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=3
 2027-01-02T01:48:44 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=3
+2027-01-02T01:53:47 submitted=0 finished=1 collected=1 invalid=0 | cluster: PENDING=14 RUNNING=2
+2027-01-02T01:58:59 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=2
+2027-01-02T02:04:01 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=2
+2027-01-02T02:09:05 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=2
+2027-01-02T02:14:08 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=2
+2027-01-02T02:19:11 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=14 RUNNING=2

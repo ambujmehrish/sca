@@ -284,7 +284,7 @@
     "name": "rerank_list",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2027-01-02T11:36:56",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -379,7 +379,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "23:57",
+    "elapsed": "1:25:38",
     "jobid": "792879",
     "name": "q_2027-01-02b-episode-diag",
     "nodes": "1",
@@ -3707,5 +3707,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-02T11:36:53"
+ "updated": "2027-01-02T12:38:05"
 }

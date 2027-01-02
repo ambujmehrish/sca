@@ -379,7 +379,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:25:38",
+    "elapsed": "2:27:32",
     "jobid": "792879",
     "name": "q_2027-01-02b-episode-diag",
     "nodes": "1",
@@ -3707,5 +3707,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-02T12:38:05"
+ "updated": "2027-01-02T13:40:27"
 }

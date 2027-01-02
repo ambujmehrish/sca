@@ -1,0 +1,10 @@
+activitynet  8 frames: 4916 of 4917 test clips (1 excluded) -> benchmark_eval/derived/activitynet_test_fs8.json  sha256 875804cd0dc23d29
+activitynet 32 frames: 4843 of 4917 test clips (74 excluded) -> benchmark_eval/derived/activitynet_test_fs32.json  sha256 4d7fc589f71c3c36
+stages: train
+   (workdir_pretrain/fixed_p3_listwise was claimed by job 739128, which is no longer queued -- taking it over)
+sca -> workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+start (reported SCALAR, final checkpoint): /leonardo_scratch/large/userexternal/amehrish/sca_runs/workdir_pretrain/fixed_t9_qweight_only/ckpt/model_step_5369.pt
+config                                   : config/sca/reranker/P3_listwise.json
+== [smoke] not in this job
+== [before] not in this job
+== [train] START 00:57:05  (in segments of 50 min)

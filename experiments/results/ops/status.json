@@ -172,7 +172,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12
+   "PENDING": 16
   },
   "ended_24h": [
    {
@@ -374,6 +374,46 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "802689",
+    "name": "q_2027-01-02d-episode-diag-region",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "802681",
+    "name": "q_2027-01-02c-episode-selector-pilot",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "3:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "802676",
+    "name": "q_2027-01-02c-episode-a-lorentz-region-pilot",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "3:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "802669",
+    "name": "q_2027-01-02c-episode-a-flat-region-pilot",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "3:00:00"
    },
    {
     "elapsed": "0:00",
@@ -3704,5 +3744,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-02T16:46:57"
+ "updated": "2027-01-02T17:49:06"
 }

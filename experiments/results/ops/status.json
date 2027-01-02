@@ -172,7 +172,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12
+   "PENDING": 12,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -182,14 +183,6 @@
     "jobid": "739129",
     "name": "rerank_list",
     "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:55:55",
-    "end": "2027-01-01T10:49:12",
-    "exit": "0:0",
-    "jobid": "752124",
-    "name": "data_switch",
-    "state": "COMPLETED"
    },
    {
     "elapsed": "17:37:42",
@@ -291,7 +284,7 @@
     "name": "rerank_list",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2027-01-02T11:36:56",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -384,6 +377,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "23:57",
+    "jobid": "792879",
+    "name": "q_2027-01-02b-episode-diag",
+    "nodes": "1",
+    "reason_or_nodelist": "lrdn2999",
+    "start": "2027-01-02T11:12:59",
+    "state": "RUNNING",
+    "time_limit": "6:00:00"
    }
   ]
  },
@@ -3704,5 +3707,5 @@
    "waiting_for": null
   }
  },
- "updated": "2027-01-02T10:35:28"
+ "updated": "2027-01-02T11:36:53"
 }

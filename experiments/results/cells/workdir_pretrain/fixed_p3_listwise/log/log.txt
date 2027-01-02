@@ -187,3 +187,40 @@
 01/02/2027 01:22:33 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.20361267030239105, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.020380189642310143, 'loss_ret%tv%ta--finetune_area/total_loss': 0.22399285435676575}
 01/02/2027 01:22:34 - INFO - __main__ -   [SPEED] step 350 of 1075: 4.27 s/step over the last 25 steps, 0.86 h of training steps left, peak GPU memory 18.3 GiB
 01/02/2027 01:23:03 - INFO - __main__ -   [RERANK-LIST] step 5725 caption/va: list loss 0.8128, pair loss 0.1055 (unscaled), own clip first in 75.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.617
+01/02/2027 01:24:08 - INFO - __main__ -   [SPEED] step 375 of 1075: 3.77 s/step over the last 25 steps, 0.73 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:24:40 - INFO - __main__ -   [RERANK-LIST] step 5750 vision/va: list loss 1.5232, pair loss 0.1722 (unscaled), own clip first in 58.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.747
+01/02/2027 01:26:09 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.15085430443286896, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.018689624965190887, 'loss_ret%tv%ta--finetune_area/total_loss': 0.16954392194747925}
+01/02/2027 01:26:10 - INFO - __main__ -   [SPEED] step 400 of 1075: 4.86 s/step over the last 25 steps, 0.91 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:26:27 - INFO - __main__ -   [RERANK-LIST] step 5775 vision/va: list loss 0.6225, pair loss 0.0969 (unscaled), own clip first in 91.7% of 12 lists, 15.0 usable candidates per list, text threshold 0.613
+01/02/2027 01:27:57 - INFO - __main__ -   [SPEED] step 425 of 1075: 4.28 s/step over the last 25 steps, 0.77 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:28:28 - INFO - __main__ -   [RERANK-LIST] step 5800 audio/va: list loss 2.9506, pair loss 0.2613 (unscaled), own clip first in 8.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.938
+01/02/2027 01:29:34 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.12990154325962067, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.0167104322463274, 'loss_ret%tv%ta--finetune_area/total_loss': 0.14661197364330292}
+01/02/2027 01:29:35 - INFO - __main__ -   [SPEED] step 450 of 1075: 3.92 s/step over the last 25 steps, 0.68 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:30:05 - INFO - __main__ -   [RERANK-LIST] step 5825 caption/va: list loss 0.8432, pair loss 0.1284 (unscaled), own clip first in 83.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.627
+01/02/2027 01:31:20 - INFO - __main__ -   [SPEED] step 475 of 1075: 4.21 s/step over the last 25 steps, 0.70 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:31:54 - INFO - __main__ -   [RERANK-LIST] step 5850 vision/va: list loss 1.9213, pair loss 0.1871 (unscaled), own clip first in 33.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.614
+01/02/2027 01:32:57 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.14629779756069183, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.01532215066254139, 'loss_ret%tv%ta--finetune_area/total_loss': 0.16161994636058807}
+01/02/2027 01:32:58 - INFO - __main__ -   [SPEED] step 500 of 1075: 3.91 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:33:27 - INFO - __main__ -   [RERANK-LIST] step 5875 vision/va: list loss 1.4983, pair loss 0.1825 (unscaled), own clip first in 41.7% of 12 lists, 15.0 usable candidates per list, text threshold 0.843
+01/02/2027 01:34:41 - INFO - __main__ -   [SPEED] step 525 of 1075: 4.11 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:35:11 - INFO - __main__ -   [RERANK-LIST] step 5900 caption/vas: list loss 0.0060, pair loss 0.0586 (unscaled), own clip first in 100.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.636
+01/02/2027 01:36:23 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.08959148824214935, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.012360362336039543, 'loss_ret%tv%ta--finetune_area/total_loss': 0.10195185244083405}
+01/02/2027 01:36:24 - INFO - __main__ -   [SPEED] step 550 of 1075: 4.12 s/step over the last 25 steps, 0.60 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:36:52 - INFO - __main__ -   [RERANK-LIST] step 5925 audio/vas: list loss 3.2412, pair loss 0.2987 (unscaled), own clip first in 0.0% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+01/02/2027 01:38:13 - INFO - __main__ -   [SPEED] step 575 of 1075: 4.36 s/step over the last 25 steps, 0.61 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:38:41 - INFO - __main__ -   [RERANK-LIST] step 5950 vision/vas: list loss 1.2334, pair loss 0.1483 (unscaled), own clip first in 58.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.693
+01/02/2027 01:39:57 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 2.4933374334068503e-06, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.0008015210623852909, 'loss_ret%tv%ta--finetune_area/total_loss': 0.0008040143875405192}
+01/02/2027 01:39:58 - INFO - __main__ -   [SPEED] step 600 of 1075: 4.21 s/step over the last 25 steps, 0.56 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:40:20 - INFO - __main__ -   [RERANK-LIST] step 5975 caption/va: list loss 0.7632, pair loss 0.1228 (unscaled), own clip first in 75.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.650
+01/02/2027 01:41:42 - INFO - __main__ -   [SPEED] step 625 of 1075: 4.15 s/step over the last 25 steps, 0.52 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:42:14 - INFO - __main__ -   [RERANK-LIST] step 6000 audio/va: list loss 2.3082, pair loss 0.2163 (unscaled), own clip first in 25.0% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+01/02/2027 01:43:29 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 1.0867692026295117e-06, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.0005179367726668715, 'loss_ret%tv%ta--finetune_area/total_loss': 0.0005190235679037869}
+01/02/2027 01:43:29 - INFO - __main__ -   [SPEED] step 650 of 1075: 4.30 s/step over the last 25 steps, 0.51 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:43:54 - INFO - __main__ -   [RERANK-LIST] step 6025 caption/va: list loss 0.8832, pair loss 0.1202 (unscaled), own clip first in 66.7% of 12 lists, 15.0 usable candidates per list, text threshold 0.615
+01/02/2027 01:45:16 - INFO - __main__ -   [SPEED] step 675 of 1075: 4.28 s/step over the last 25 steps, 0.48 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:45:47 - INFO - __main__ -   [RERANK-LIST] step 6050 vision/vas: list loss 0.9914, pair loss 0.1341 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.661
+01/02/2027 01:46:57 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.2120317667722702, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02252742275595665, 'loss_ret%tv%ta--finetune_area/total_loss': 0.23455919325351715}
+01/02/2027 01:46:58 - INFO - __main__ -   [SPEED] step 700 of 1075: 4.05 s/step over the last 25 steps, 0.42 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:47:26 - INFO - __main__ -   [RERANK-LIST] step 6075 audio/va: list loss 2.5218, pair loss 0.2239 (unscaled), own clip first in 33.3% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+01/02/2027 01:48:38 - INFO - __main__ -   [SPEED] step 725 of 1075: 4.02 s/step over the last 25 steps, 0.39 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:49:07 - INFO - __main__ -   [SEGMENT] stopped at step 728 of 1075 after 50 min; state saved, resume to continue

@@ -8,3 +8,47 @@ config                                   : config/sca/reranker/P3_listwise.json
 == [smoke] not in this job
 == [before] not in this job
 == [train] START 00:57:05  (in segments of 50 min)
+ 49%|████▉     | 525/1075 [35:44<31:07,  3.40s/it]01/02/2027 01:34:41 - INFO - __main__ -   [SPEED] step 525 of 1075: 4.11 s/step over the last 25 steps, 0.63 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:35:11 - INFO - __main__ -   [RERANK-LIST] step 5900 caption/vas: list loss 0.0060, pair loss 0.0586 (unscaled), own clip first in 100.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.636
+01/02/2027 01:36:23 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.08959148824214935, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.012360362336039543, 'loss_ret%tv%ta--finetune_area/total_loss': 0.10195185244083405}
+ 51%|█████     | 550/1075 [37:28<26:47,  3.06s/it]01/02/2027 01:36:24 - INFO - __main__ -   [SPEED] step 550 of 1075: 4.12 s/step over the last 25 steps, 0.60 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:36:52 - INFO - __main__ -   [RERANK-LIST] step 5925 audio/vas: list loss 3.2412, pair loss 0.2987 (unscaled), own clip first in 0.0% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+[h264 @ 0x55e97eab8300] Missing reference picture, default is 65562
+[h264 @ 0x55e97ffccf40] Missing reference picture, default is 65562
+ 53%|█████▎    | 575/1075 [39:16<27:27,  3.29s/it]01/02/2027 01:38:13 - INFO - __main__ -   [SPEED] step 575 of 1075: 4.36 s/step over the last 25 steps, 0.61 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:38:41 - INFO - __main__ -   [RERANK-LIST] step 5950 vision/vas: list loss 1.2334, pair loss 0.1483 (unscaled), own clip first in 58.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.693
+01/02/2027 01:39:57 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 2.4933374334068503e-06, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.0008015210623852909, 'loss_ret%tv%ta--finetune_area/total_loss': 0.0008040143875405192}
+ 56%|█████▌    | 600/1075 [41:02<37:20,  4.72s/it]01/02/2027 01:39:58 - INFO - __main__ -   [SPEED] step 600 of 1075: 4.21 s/step over the last 25 steps, 0.56 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:40:20 - INFO - __main__ -   [RERANK-LIST] step 5975 caption/va: list loss 0.7632, pair loss 0.1228 (unscaled), own clip first in 75.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.650
+ 58%|█████▊    | 625/1075 [42:46<30:02,  4.01s/it]01/02/2027 01:41:42 - INFO - __main__ -   [SPEED] step 625 of 1075: 4.15 s/step over the last 25 steps, 0.52 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:42:14 - INFO - __main__ -   [RERANK-LIST] step 6000 audio/va: list loss 2.3082, pair loss 0.2163 (unscaled), own clip first in 25.0% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+01/02/2027 01:43:29 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 1.0867692026295117e-06, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.0005179367726668715, 'loss_ret%tv%ta--finetune_area/total_loss': 0.0005190235679037869}
+ 60%|██████    | 650/1075 [44:33<34:35,  4.88s/it]01/02/2027 01:43:29 - INFO - __main__ -   [SPEED] step 650 of 1075: 4.30 s/step over the last 25 steps, 0.51 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:43:54 - INFO - __main__ -   [RERANK-LIST] step 6025 caption/va: list loss 0.8832, pair loss 0.1202 (unscaled), own clip first in 66.7% of 12 lists, 15.0 usable candidates per list, text threshold 0.615
+ 63%|██████▎   | 675/1075 [46:20<32:14,  4.84s/it]01/02/2027 01:45:16 - INFO - __main__ -   [SPEED] step 675 of 1075: 4.28 s/step over the last 25 steps, 0.48 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:45:47 - INFO - __main__ -   [RERANK-LIST] step 6050 vision/vas: list loss 0.9914, pair loss 0.1341 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.661
+01/02/2027 01:46:57 - INFO - __main__ -   {'loss_ret%tv%ta--finetune_area/loss_list': 0.2120317667722702, 'loss_ret%tv%ta--finetune_area/loss_itm': 0.02252742275595665, 'loss_ret%tv%ta--finetune_area/total_loss': 0.23455919325351715}
+ 65%|██████▌   | 700/1075 [48:01<21:05,  3.38s/it]01/02/2027 01:46:58 - INFO - __main__ -   [SPEED] step 700 of 1075: 4.05 s/step over the last 25 steps, 0.42 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:47:26 - INFO - __main__ -   [RERANK-LIST] step 6075 audio/va: list loss 2.5218, pair loss 0.2239 (unscaled), own clip first in 33.3% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+ 67%|██████▋   | 725/1075 [49:42<19:36,  3.36s/it]01/02/2027 01:48:38 - INFO - __main__ -   [SPEED] step 725 of 1075: 4.02 s/step over the last 25 steps, 0.39 h of training steps left, peak GPU memory 18.3 GiB
+01/02/2027 01:49:07 - INFO - __main__ -   [SEGMENT] stopped at step 728 of 1075 after 50 min; state saved, resume to continue
+ 68%|██████▊   | 728/1075 [50:11<23:55,  4.14s/it]
+[HARD-BATCH] 137628 clips with mined neighbours, 1075 global batches of 128 per epoch, groups of 51
+[RERANK-ONLY] gradient checkpointing on in the cross-encoder (1 layer stack)
+[RERANK-LIST] queries per GPU 12, candidates 15, query mix [('audio', 0.2), ('caption', 0.3), ('vision', 0.5)], sets ['va', 'vas'], ambiguous above the 0.990 quantile, 15 per mille of the clips held out
+[RERANK-ONLY] training 888578 parameters in ['crossattention', 'itm_head']; 1375656492 frozen
+[SEGMENT] this process trains for at most 50 min, then saves and stops (steps 0..1075 left)
+[RERANK-ONLY] cross-encoder in training mode (dropout on), 1 layer stack checkpointed
+[RERANK-LIST] step 5369 caption/va: list loss 1.5906, pair loss 1.0524 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.598
+[GRAD] trainable tensors with gradient after the first backward: crossattention 48/48, itm_head 6/6
+[RERANK-LIST] step 5450 vision/vas: list loss 1.5343, pair loss 0.4486 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.730
+[RERANK-LIST] step 5550 vision/va: list loss 2.1730, pair loss 0.3328 (unscaled), own clip first in 41.7% of 12 lists, 15.0 usable candidates per list, text threshold 0.750
+[RERANK-LIST] step 5650 audio/vas: list loss 2.7747, pair loss 0.2372 (unscaled), own clip first in 33.3% of 12 lists, 15.0 usable candidates per list, text threshold 1.000
+[RERANK-LIST] step 5750 vision/va: list loss 1.5232, pair loss 0.1722 (unscaled), own clip first in 58.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.747
+[RERANK-LIST] step 5850 vision/va: list loss 1.9213, pair loss 0.1871 (unscaled), own clip first in 33.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.614
+[RERANK-LIST] step 5950 vision/vas: list loss 1.2334, pair loss 0.1483 (unscaled), own clip first in 58.3% of 12 lists, 15.0 usable candidates per list, text threshold 0.693
+[RERANK-LIST] step 6050 vision/vas: list loss 0.9914, pair loss 0.1341 (unscaled), own clip first in 50.0% of 12 lists, 15.0 usable candidates per list, text threshold 0.661
+[SEGMENT] stopped at step 728 of 1075 after 50 min; state saved, resume to continue
+training clips replaced by the loader: 0
+== [train] SEGMENT DONE 01:49:51: training not finished yet, the next train job continues
+EXIT=0 DONE 01:49:51
